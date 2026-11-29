@@ -14,6 +14,11 @@ import { DatenschutzDialog } from '../components/DatenschutzDialog';
 import { CollapsibleSection } from '../components/Collapsible';
 import { SportBadge } from '../components/SportBadge';
 import { useSport } from '../context/SportContext';
+// C20: Daten & Backup.
+import { BackupSettings } from '../components/BackupSettings';
+import { takeRestoredNotice } from '../lib/backup';
+import { formatDateTime } from '../lib/time';
+import { CheckCircle2 } from 'lucide-react';
 
 export function Settings() {
   const [impressumOpen, setImpressumOpen] = useState(false);
@@ -21,10 +26,14 @@ export function Settings() {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const { sport } = useSport();
+  // C20: Nach dem Wiederherstellen (Neuladen) einmalig bestätigen, aus welchem Backup die Daten stammen.
+  const [restoredFrom] = useState(() => takeRestoredNotice());
 
   // C8: Link „Kernziele festlegen/Bearbeiten“ von der Startseite (#kernziele) springt direkt zur Karte.
   useEffect(() => {
     if (hash === '#kernziele') document.getElementById('kernziele')?.scrollIntoView({ behavior: 'smooth' });
+    // C20: Hinweis „Zeit für ein Backup“ auf der Startseite springt zum Bereich „Daten & Backup“.
+    if (hash === '#backup') document.getElementById('backup')?.scrollIntoView({ behavior: 'smooth' });
   }, [hash]);
 
   return (
@@ -33,6 +42,13 @@ export function Settings() {
         <h1 className="font-display text-3xl font-extrabold text-ink">Einstellungen</h1>
         <p className="text-sm text-muted">Passe TrainerPro an deine Bedürfnisse an.</p>
       </header>
+
+      {restoredFrom && (
+        <p role="status" className="-mt-3 flex items-center gap-2 text-sm text-muted">
+          <CheckCircle2 size={16} className="shrink-0 text-accent" aria-hidden="true" />
+          Backup vom {formatDateTime(restoredFrom)} wiederhergestellt.
+        </p>
+      )}
 
       {/* C8: Kernziele über „Sportart“, weil die Sportart-Auswahl sehr lang ist (Abstimmung im Team). */}
       {/* C15: Alle Bereiche anfangs geschlossen – nur der Sprung von der Startseite öffnet die Kernziele. */}
@@ -53,6 +69,10 @@ export function Settings() {
         {/* C1: Auswahl aus 25 Sportarten plus eigene Sportarten hinzufügen/löschen. */}
         <SportPicker />
       </CollapsibleSection>
+
+      {/* C20: Daten & Backup – als letzte Klapp-Karte, anfangs zu (wie alle Bereiche, C15). Offen, wenn man über den
+          Backup-Hinweis der Startseite (#backup) oder direkt nach dem Wiederherstellen kommt. */}
+      <BackupSettings defaultOpen={hash === '#backup' || Boolean(restoredFrom)} />
 
       {/* C10: Einführung erneut ansehen – runder Sekundär-Button im Stil von „Heute“ im Kalender (C6). */}
       <button

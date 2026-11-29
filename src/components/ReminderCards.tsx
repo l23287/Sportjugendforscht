@@ -5,7 +5,7 @@
 // Live: Die Zeit wird alle 30 s und beim Zurückwechseln zur App neu geprüft – die Karte erscheint/verschwindet von selbst.
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlarmClock, CalendarCheck, ChevronRight, X } from 'lucide-react';
+import { AlarmClock, CalendarCheck, ChevronRight, HardDriveDownload, X } from 'lucide-react';
 import { useAppData } from '../context/AppDataContext';
 import { useSport } from '../context/SportContext';
 import { SportBadge } from './SportBadge';
@@ -13,6 +13,8 @@ import { computeReminders, pruneDismissed, type DayPlan, type TimedReminder } fr
 import { loadJSON, saveJSON } from '../lib/storage';
 import { toDateKey } from '../lib/dateKey';
 import type { Sport, SportId } from '../types';
+// C20: Backup-Hinweis nach 30 Tagen ohne Backup.
+import { backupReminderDue, snoozeBackupReminder } from '../lib/backup';
 
 const DISMISSED_KEY = 'reminderDismissed';
 
@@ -63,7 +65,12 @@ export function ReminderCards() {
     navigate(`/plaene/${planId}`);
   };
 
-  if (reminders.timed.length === 0 && reminders.today.length === 0) return null;
+  // C20: Backup-Hinweis („Später“ verschiebt ihn um 7 Tage). Neu geprüft bei jedem Zeit-Takt.
+  const [backupSnoozed, setBackupSnoozed] = useState(false);
+  const backup = useMemo(() => backupReminderDue(now), [now]);
+  const showBackup = backup.due && !backupSnoozed;
+
+  if (reminders.timed.length === 0 && reminders.today.length === 0 && !showBackup) return null;
   // Für Screenreader nur beim Erscheinen ansagen – nicht bei jedem Minuten-Update.
   const announce = reminders.timed.map((r) => `Erinnerung: ${r.planName} um ${r.time}`).join('. ');
 
@@ -77,6 +84,16 @@ export function ReminderCards() {
       ))}
       {reminders.today.length > 0 && (
         <DayCard plans={reminders.today} sportOf={sportOf} onOpen={open} onDismiss={() => dismiss(reminders.todayKey)} />
+      )}
+      {showBackup && (
+        <BackupCard
+          daysSince={backup.daysSince}
+          onOpen={() => navigate('/einstellungen#backup')}
+          onDismiss={() => {
+            snoozeBackupReminder();
+            setBackupSnoozed(true);
+          }}
+        />
       )}
     </section>
   );
@@ -167,6 +184,35 @@ function DayCard({
       </div>
       <button type="button" onClick={onDismiss} aria-label="Hinweis für heute ausblenden" title="Ausblenden" className={`${closeClass} self-start sm:self-center`}>
         <X size={16} />
+      </button>
+    </div>
+  );
+}
+
+// C20: Hinweis „Zeit für ein Backup“ – gleiche Kartenform wie die Erinnerungen, aber NEUTRAL (Fläche/Rand der App,
+// Symbol in Primär-Blau), weil er nicht dringend ist. ✕ = „Später erinnern“ (in 7 Tagen).
+function BackupCard({ daysSince, onOpen, onDismiss }: { daysSince: number | null; onOpen: () => void; onDismiss: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-3xl border border-border bg-surface p-4 sm:flex-nowrap">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-accent" aria-hidden="true">
+        <HardDriveDownload size={20} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-2">Zeit für ein Backup</p>
+        {/* Kurz gehalten – am Handy ohne lange Umbrüche (im Test nachgebessert). */}
+        <p className="font-semibold text-ink">{daysSince === null ? 'Noch kein Backup' : `Letztes Backup vor ${daysSince} Tagen`}</p>
+        <p className="text-sm text-muted">Sichere deine Daten als Datei.</p>
+      </div>
+      <button type="button" onClick={onDismiss} aria-label="Später an das Backup erinnern" title="Später erinnern" className={closeClass}>
+        <X size={16} />
+      </button>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-primary to-primary-dark px-5 text-sm font-semibold text-white transition hover:brightness-110 sm:w-auto"
+      >
+        Zum Backup
+        <ChevronRight size={16} aria-hidden="true" />
       </button>
     </div>
   );

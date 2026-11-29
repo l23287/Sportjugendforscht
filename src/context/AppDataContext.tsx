@@ -18,6 +18,8 @@ import type {
 } from '../types';
 import { generateId } from '../lib/id';
 import { loadJSON, saveJSON } from '../lib/storage';
+// C20: Zähler für die Backup-Übersicht.
+import { countBackup, type BackupCounts } from '../lib/backup';
 // C4: Umrechnung gespeicherter Übungen von Minuten auf Sekunden.
 import { migrateDurationSeconds } from '../lib/time';
 // C5: Pläne/Übungen werden nach der aktiven Sportart getrennt.
@@ -92,6 +94,8 @@ interface AppDataContextValue {
   /** C19: Pläne und Abschluss-Protokoll über ALLE Sportarten – nur für Erinnerungen auf der Startseite. */
   allPlans: TrainingPlan[];
   allExerciseLog: ExerciseLogEntry[];
+  /** C20: Anzahl aller Daten (alle Sportarten) – Übersicht „Enthalten“ im Bereich „Daten & Backup“. */
+  backupCounts: BackupCounts;
   /** C13: Notizen der AKTIVEN Sportart (über ihre Pläne getrennt). */
   exerciseNotes: ExerciseNote[];
   addExerciseNote: (planId: string, exerciseId: string, text: string) => GoalResult;
@@ -286,6 +290,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       // C19: Für Erinnerungen über alle Sportarten.
       allPlans: plans,
       allExerciseLog: exerciseLog,
+      // C20: aus dem aktuellen Zustand (nicht aus dem Speicher) – so stimmt die Übersicht sofort nach jeder Änderung.
+      backupCounts: countBackup({ plans, exercises, exerciseLog, exerciseNotes, coreGoals, serveSessions, stopwatchValues }),
       // C13: Notizen – Sportart kommt vom Plan; leere Notizen werden nicht gespeichert.
       exerciseNotes: exerciseNotes.filter((n) => n.sportId === activeSportId),
       addExerciseNote: (planId, exerciseId, text) => {
