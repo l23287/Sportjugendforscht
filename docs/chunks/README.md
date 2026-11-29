@@ -79,8 +79,9 @@ Läuft weiter auf dem Branch `phase-1` und wird in diesem Ordner dokumentiert.
 | C18 | Favoriten: bis zu 5 meistgenutzte Übungen (Pläne + Ausführungen der letzten 8 Wochen) oben im Übungspool, leicht blau hervorgehoben | ✅ umgesetzt | 22.11.2026 | [C18.md](C18.md) |
 | C19 | Erinnerungen auf der Startseite: 15 Min. vor bis 15 Min. nach Beginn, Tageshinweis für Pläne ohne Uhrzeit, über alle Sportarten, wegklickbar | ✅ umgesetzt | 29.11.2026 | [C19.md](C19.md) |
 | C20 | Backup aller Daten als JSON (Einstellungen) inkl. Wiederherstellen („aktuelle Daten werden ersetzt“, vorher Sicherung) und Backup-Hinweis nach 30 Tagen | ✅ umgesetzt | 29.11.2026 | [C20.md](C20.md) |
+| C20a | Erneuter Test von C20 (Handywechsel, Altformat, Abbrechen, Tastatur – 34 Prüfungen); Fix: Escape schließt jetzt alle Dialoge | ✅ umgesetzt | 29.11.2026 | [C20a.md](C20a.md) |
 
-**Flowstate D ist abgeschlossen.** Alle Chunks (C16–C20) plus die Nachbesserung C16a sind auf `phase-1` umgesetzt.
+**Flowstate D ist abgeschlossen.** Alle Chunks (C16–C20) plus die Nachbesserungen C16a und C20a sind auf `phase-1` umgesetzt.
 
 ### Für später vorgemerkt (Flowstate D)
 

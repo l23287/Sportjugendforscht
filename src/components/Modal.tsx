@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+// C20a: Escape schließt den Dialog.
+import { useEscapeKey } from '../hooks/useEscapeKey';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -9,6 +11,8 @@ interface ModalProps {
 }
 
 export function Modal({ open, title, onClose, children }: ModalProps) {
+  // C20a: Escape wirkt wie „Schließen“ bzw. „Abbrechen“ (vor dem frühen return – Hook-Regeln).
+  useEscapeKey(open, onClose);
   if (!open) return null;
 
   return (

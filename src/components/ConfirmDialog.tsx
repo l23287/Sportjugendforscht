@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+// C20a: Escape schließt den Dialog.
+import { useEscapeKey } from '../hooks/useEscapeKey';
 import { PrimaryButton } from './PrimaryButton';
 
 interface ConfirmDialogProps {
@@ -20,6 +22,8 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  // C20a: Escape wirkt wie „Schließen“ bzw. „Abbrechen“ (vor dem frühen return – Hook-Regeln).
+  useEscapeKey(open, onCancel);
   if (!open) return null;
 
   return (
