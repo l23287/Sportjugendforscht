@@ -89,6 +89,9 @@ interface AppDataContextValue {
   streakActivity: Map<DateKey, number>;
   /** C14: Erster protokollierter Tag (alle Sportarten) – Beginn der Verlaufsdaten. */
   trackingStartKey: DateKey | null;
+  /** C19: Pläne und Abschluss-Protokoll über ALLE Sportarten – nur für Erinnerungen auf der Startseite. */
+  allPlans: TrainingPlan[];
+  allExerciseLog: ExerciseLogEntry[];
   /** C13: Notizen der AKTIVEN Sportart (über ihre Pläne getrennt). */
   exerciseNotes: ExerciseNote[];
   addExerciseNote: (planId: string, exerciseId: string, text: string) => GoalResult;
@@ -280,6 +283,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       },
       streakActivity,
       trackingStartKey,
+      // C19: Für Erinnerungen über alle Sportarten.
+      allPlans: plans,
+      allExerciseLog: exerciseLog,
       // C13: Notizen – Sportart kommt vom Plan; leere Notizen werden nicht gespeichert.
       exerciseNotes: exerciseNotes.filter((n) => n.sportId === activeSportId),
       addExerciseNote: (planId, exerciseId, text) => {

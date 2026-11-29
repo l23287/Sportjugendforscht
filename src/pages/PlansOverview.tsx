@@ -19,6 +19,8 @@ import { StreakBadge } from '../components/StreakBadge';
 import { SportBadge } from '../components/SportBadge';
 // C17: Pläne duplizieren.
 import { DuplicatePlanDialog } from '../components/DuplicatePlanDialog';
+// C19: Erinnerungen vor Trainingsbeginn.
+import { ReminderCards } from '../components/ReminderCards';
 
 export function PlansOverview() {
   const { plans, exercises, deletePlan } = useAppData();
@@ -74,6 +76,10 @@ export function PlansOverview() {
           </PrimaryButton>
         </div>
       </header>
+
+      {/* C19: Erinnerungen ganz oben unter der Begrüßung, über der Suche – 15 Min. vor bis 15 Min. nach Beginn sowie
+          ein allgemeiner Hinweis für heutige Pläne ohne Uhrzeit (über alle Sportarten). */}
+      <ReminderCards />
 
       {/* C8a: Suchleiste über den Kernzielen (Abstimmung im Team) – Suche bleibt das erste Werkzeug der Seite. */}
       <SearchInput value={query} onChange={setQuery} placeholder="Pläne durchsuchen…" className="max-w-md" />
