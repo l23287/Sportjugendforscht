@@ -18,7 +18,7 @@ export function AppShell() {
           <SportPill />
         </header>
         {/* C2a: Oberer Abstand am Desktop von pt-8 auf pt-2 reduziert, da die Kopfzeile darüber liegt. */}
-        <main className="mx-auto max-w-6xl px-4 pt-2 pb-28 md:px-8 md:pb-12 md:pt-2">
+        <main className="mx-auto max-w-6xl px-4 pt-2 pb-32 md:px-8 md:pb-12 md:pt-2">
           <Outlet />
         </main>
       </div>
