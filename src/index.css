@@ -21,6 +21,9 @@
   --color-accent-dark: #0369a1;
   --color-sun: #7dd3fc;
   --color-danger: #f87171;
+  /* C14: Flammenfarbe – AUSSCHLIESSLICH für den Flammenstreak (Flamme, Streak-Zahl, Aktivitäts-Kalender).
+     Einzige warme Akzentfarbe in der sonst blauen App; Kontrast ≥ 5,5:1 auf allen App-Hintergründen. */
+  --color-flame: #fb923c;
 
   --color-ink: #eef2fb;
   --color-muted: #a1b1d1;
@@ -89,4 +92,13 @@
 ::-webkit-scrollbar-thumb {
   background: var(--color-surface-2);
   border-radius: 999px;
+}
+
+/* C10: „Bewegung reduzieren“ (Systemeinstellung) respektieren – Einblendungen und schwebende Hintergrund-Blobs
+   werden dann ohne Animation dargestellt. Gilt für die ganze App, auch für die Einführung. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-blob-float {
+    animation: none;
+  }
 }

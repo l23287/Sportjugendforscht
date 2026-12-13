@@ -1,12 +1,9 @@
 import { NavLink } from 'react-router-dom';
 import { NAV_ITEMS } from '../lib/nav';
-import { SPORT_EMOJI } from '../lib/sport';
-import { useSport } from '../context/SportContext';
 import { TrainerProMark } from './Logo';
 
+// C2a: Sporticon wird nicht mehr unter dem Logo angezeigt, sondern oben rechts (siehe AppShell/SportPill).
 export function Sidebar() {
-  const { sport } = useSport();
-
   return (
     <aside className="hidden shrink-0 py-6 pl-6 md:block md:w-64 lg:w-72">
       <div className="sticky top-6 flex h-[calc(100dvh-3rem)] flex-col gap-8 rounded-3xl border border-border bg-surface p-5">
@@ -16,9 +13,7 @@ export function Sidebar() {
           </div>
           <div className="min-w-0">
             <p className="font-display text-lg font-extrabold leading-none text-ink">TrainerPro</p>
-            <p className="mt-1.5 truncate text-xs text-muted-2">
-              {SPORT_EMOJI[sport]} {sport}
-            </p>
+            {/* C2a: Sportart-Zeile unter dem Logo entfernt – das Sporticon sitzt jetzt oben rechts. */}
           </div>
         </div>
 

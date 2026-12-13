@@ -1,9 +1,14 @@
+// C20a: Escape schließt den Dialog.
+import { useEscapeKey } from '../hooks/useEscapeKey';
+
 interface ImpressumDialogProps {
   open: boolean;
   onClose: () => void;
 }
 
 export function ImpressumDialog({ open, onClose }: ImpressumDialogProps) {
+  // C20a: Escape wirkt wie „Schließen“ (vor dem frühen return – Hook-Regeln).
+  useEscapeKey(open, onClose);
   if (!open) return null;
 
   return (

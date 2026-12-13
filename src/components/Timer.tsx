@@ -1,15 +1,37 @@
-import { useEffect, useState } from 'react';
-import { Pause, Play, RotateCcw, X } from 'lucide-react';
-import { formatCountdown } from '../lib/time';
+import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, Pause, Play, RotateCcw, X } from 'lucide-react';
+// C4: formatDuration für die Gesamtdauer in Uhrform.
+import { formatCountdown, formatDuration } from '../lib/time';
+import { useAppData } from '../context/AppDataContext';
+// C13: Notiz während der Ausführung (wird bei jedem Schließen automatisch gespeichert).
+import { useExecutionNote } from '../hooks/useExecutionNote';
+import { ExecutionNote } from './ExecutionNote';
 import type { Exercise } from '../types';
 
 interface TimerProps {
   exercise: Exercise;
+  /** C11: Plan, aus dem die Übung gestartet wurde (für das Protokoll). */
+  planId?: string | null;
   onClose: () => void;
 }
 
-export function Timer({ exercise, onClose }: TimerProps) {
-  const totalSeconds = exercise.durationMinutes * 60;
+export function Timer({ exercise, planId = null, onClose }: TimerProps) {
+  // C11: Abgelaufene Übung als beendet protokollieren – Grundlage für den Flammenstreak (C14).
+  const { logExerciseCompleted } = useAppData();
+  // C13: Notiz-Entwurf; handleClose speichert ihn auf JEDEM Schließweg, bevor der Dialog schließt.
+  const note = useExecutionNote(planId, exercise.id);
+  const handleClose = () => {
+    note.save();
+    onClose();
+  };
+  // C13: Escape am Fenster ruft immer die AKTUELLE Schließ-Funktion (mit aktuellem Notiz-Entwurf) auf,
+  //      ohne die Tastatur-Abfrage bei jedem Neuzeichnen neu anzumelden.
+  const closeRef = useRef(handleClose);
+  useEffect(() => {
+    closeRef.current = handleClose;
+  });
+  // C4: Dauer liegt bereits sekundengenau vor (vorher Minuten × 60).
+  const totalSeconds = exercise.durationSeconds;
   const [remaining, setRemaining] = useState(totalSeconds);
   const [running, setRunning] = useState(true);
 
@@ -34,20 +56,34 @@ export function Timer({ exercise, onClose }: TimerProps) {
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') closeRef.current();
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, []);
 
   const isDone = remaining === 0;
+
+  // C11: Genau ein Eintrag pro abgelaufenem Durchlauf (nach „Neu starten“ wieder möglich). Die Merk-Variable
+  //      verhindert Doppeleinträge, wenn sich andere Abhängigkeiten ändern.
+  const loggedRun = useRef(false);
+  useEffect(() => {
+    if (!isDone) {
+      loggedRun.current = false;
+      return;
+    }
+    if (!loggedRun.current && totalSeconds > 0) {
+      loggedRun.current = true;
+      logExerciseCompleted(exercise.id, planId, null);
+    }
+  }, [isDone, totalSeconds, exercise.id, planId, logExerciseCompleted]);
   const progress = totalSeconds === 0 ? 1 : 1 - remaining / totalSeconds;
   const circumference = 2 * Math.PI * 45;
 
   return (
     <div
       className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onClick={onClose}
+      onClick={handleClose}
       role="presentation"
     >
       <div
@@ -59,7 +95,7 @@ export function Timer({ exercise, onClose }: TimerProps) {
       >
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           aria-label="Schließen"
           className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg-soft text-muted transition hover:text-ink"
         >
@@ -99,7 +135,7 @@ export function Timer({ exercise, onClose }: TimerProps) {
         {isDone ? (
           <p className="mb-6 font-semibold text-accent">Übung abgeschlossen! 🎉</p>
         ) : (
-          <p className="mb-6 text-sm text-muted">Gesamtdauer: {exercise.durationMinutes} Min.</p>
+          <p className="mb-6 text-sm text-muted">Gesamtdauer: {formatDuration(exercise.durationSeconds) /* C4 */}</p>
         )}
 
         <div className="flex gap-3">
@@ -127,12 +163,34 @@ export function Timer({ exercise, onClose }: TimerProps) {
           )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="h-14 flex-1 rounded-2xl border border-border font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
           >
             Schließen
           </button>
         </div>
+
+        {/* C13: Notiz zur Übung – erscheint später im Plandetail.
+            C14: Davor „Als erledigt markieren“ in derselben Reihe – im Training endet eine Übung oft vor dem Countdown.
+            Setzt den Timer auf 0; dadurch wird die Übung genau wie bei Ablauf einmal protokolliert (zählt für den Streak). */}
+        <ExecutionNote
+          note={note}
+          leading={
+            !isDone && (
+              <button
+                type="button"
+                onClick={() => {
+                  setRunning(false);
+                  setRemaining(0);
+                }}
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-bg-soft px-4 text-sm font-semibold text-ink transition hover:bg-surface-2"
+              >
+                <CheckCircle2 size={16} className="text-accent" aria-hidden="true" />
+                Als erledigt
+              </button>
+            )
+          }
+        />
       </div>
     </div>
   );

@@ -1,10 +1,34 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Plus, X } from 'lucide-react';
 import { Modal } from './Modal';
 import { PrimaryButton } from './PrimaryButton';
 import { inputClass, labelClass, selectClass, textareaClass } from '../lib/formStyles';
+// C4: Sekundengenaue Dauer – Standardwert, Prüfung und Formatierung.
+import { DEFAULT_DURATION_SECONDS, parseDurationInput, splitSeconds } from '../lib/time';
 import { DIFFICULTIES } from '../types';
 import type { Difficulty, Exercise, ExerciseInput } from '../types';
+// C9: Schalter „Schwierigkeitsgrad“.
+import { useTrainerFeatures } from '../context/TrainerFeaturesContext';
+// C11: Sätze, Gewichte und Satzpause (nur bei Gym).
+import { useSport } from '../context/SportContext';
+import { hasStrengthTraining } from '../lib/sport';
+import {
+  DEFAULT_STRENGTH,
+  MAX_SETS,
+  parseRepsInput,
+  parseRestInput,
+  parseWeightInput,
+  restToInputs,
+  weightToInput,
+} from '../lib/strength';
+import type { StrengthSpec } from '../types';
+
+// C11: Ein Satz im Formular – als Text, damit Felder leer sein dürfen und nichts still bereinigt wird (Lehre aus C4).
+interface SetRow {
+  reps: string;
+  weight: string;
+}
+const toRows = (spec: StrengthSpec): SetRow[] => spec.sets.map((set) => ({ reps: String(set.reps), weight: weightToInput(set.weightKg) }));
 
 interface ExerciseFormModalProps {
   open: boolean;
@@ -17,19 +41,41 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [goal, setGoal] = useState('');
-  const [durationMinutes, setDurationMinutes] = useState(15);
-  const [difficulty, setDifficulty] = useState<Difficulty>('Anfänger');
+  // C4: Zwei Felder (Min. / Sek.) statt einem Minutenfeld. Als Text gespeichert, damit ein Feld auch leer sein darf.
+  const [durationMin, setDurationMin] = useState('15');
+  const [durationSec, setDurationSec] = useState('00');
+  // C9: null = „ohne Angabe“.
+  const [difficulty, setDifficulty] = useState<Difficulty | null>('Anfänger');
+  const { features } = useTrainerFeatures();
   const [error, setError] = useState('');
+  // C11: Sätze nur bei Gym erfassen; bei anderen Sportarten bleibt eine evtl. vorhandene Vorlage unverändert.
+  const { sport } = useSport();
+  const showStrength = hasStrengthTraining(sport);
+  const [setRows, setSetRows] = useState<SetRow[]>(toRows(DEFAULT_STRENGTH));
+  const [restMin, setRestMin] = useState('1');
+  const [restSec, setRestSec] = useState('30');
 
   useEffect(() => {
     if (!open) return;
     setName(exercise?.name ?? '');
     setDescription(exercise?.description ?? '');
     setGoal(exercise?.goal ?? '');
-    setDurationMinutes(exercise?.durationMinutes ?? 15);
-    setDifficulty(exercise?.difficulty ?? 'Anfänger');
+    // C4: Beim Bearbeiten aus den gespeicherten Sekunden befüllen (z. B. 90 s → 1 Min. 30 Sek.).
+    const { hours, minutes, seconds } = splitSeconds(exercise?.durationSeconds ?? DEFAULT_DURATION_SECONDS);
+    setDurationMin(String(hours * 60 + minutes));
+    setDurationSec(String(seconds).padStart(2, '0'));
+    // C9: Bearbeiten → gespeicherten Wert behalten (auch wenn ausgeblendet, damit nichts verloren geht).
+    //     Neue Übung → bei eingeschaltetem Schalter wie bisher „Anfänger“, sonst „ohne Angabe“ (null) –
+    //     kein stilles „Anfänger“, das nach dem Wiedereinschalten falsch wäre.
+    setDifficulty(exercise ? exercise.difficulty : features.difficulty ? 'Anfänger' : null);
+    // C11: Vorlage der Übung oder Standard (3 × 10, Körpergewicht, Pause 1:30).
+    const spec = exercise?.strength ?? DEFAULT_STRENGTH;
+    setSetRows(toRows(spec));
+    const rest = restToInputs(spec.restSeconds);
+    setRestMin(rest.min);
+    setRestSec(rest.sec);
     setError('');
-  }, [open, exercise]);
+  }, [open, exercise, features.difficulty]);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -37,22 +83,42 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
       setError('Bitte gib einen Namen für die Übung ein.');
       return;
     }
-    if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
-      setError('Die Dauer muss größer als 0 Minuten sein.');
+    // C4: Prüfung von Minuten/Sekunden (ganze Zahlen, Sek. 0–59, > 0, max. 3 Std.).
+    const duration = parseDurationInput(durationMin, durationSec);
+    if (!duration.ok) {
+      setError(duration.error);
       return;
+    }
+    // C11: Sätze prüfen – Fehlermeldung nennt den betroffenen Satz.
+    let strength: StrengthSpec | null = exercise?.strength ?? null;
+    if (showStrength) {
+      const sets = [];
+      for (const [index, row] of setRows.entries()) {
+        const reps = parseRepsInput(row.reps);
+        if (!reps.ok) return setError(`Satz ${index + 1}: ${reps.error}`);
+        const weight = parseWeightInput(row.weight);
+        if (!weight.ok) return setError(`Satz ${index + 1}: ${weight.error}`);
+        sets.push({ reps: reps.value, weightKg: weight.value });
+      }
+      const rest = parseRestInput(restMin, restSec);
+      if (!rest.ok) return setError(rest.error);
+      strength = { sets, restSeconds: rest.value };
     }
     onSubmit({
       name: name.trim(),
       description: description.trim(),
       goal: goal.trim(),
-      durationMinutes,
+      durationSeconds: duration.seconds,
       difficulty,
+      strength,
     });
   }
 
   return (
     <Modal open={open} title={exercise ? 'Übung bearbeiten' : 'Neue Übung'} onClose={onClose}>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {/* C4: noValidate – sonst blockiert die Browser-Prüfung (pattern) das Absenden mit einer eigenen Sprechblase
+          und unsere einheitlich gestaltete Fehlermeldung erscheint nicht. Geprüft wird in parseDurationInput. */}
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
         <div>
           <label className={labelClass} htmlFor="exercise-name">
             Name
@@ -90,38 +156,182 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
             placeholder="z. B. Schlagpräzision"
           />
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className={labelClass} htmlFor="exercise-duration">
-              Dauer (Minuten)
-            </label>
-            <input
-              id="exercise-duration"
-              type="number"
-              min={1}
-              className={inputClass}
-              value={durationMinutes}
-              onChange={(event) => setDurationMinutes(Number(event.target.value))}
-            />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="exercise-difficulty">
-              Schwierigkeitsgrad
-            </label>
-            <select
-              id="exercise-difficulty"
-              className={selectClass}
-              value={difficulty}
-              onChange={(event) => setDifficulty(event.target.value as Difficulty)}
-            >
-              {DIFFICULTIES.map((level) => (
-                <option key={level} value={level}>
-                  {level}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* C4: Am Handy untereinander (Dauer braucht zwei Felder), ab sm wie bisher nebeneinander.
+            C9: Ohne Schwierigkeitsgrad nimmt „Dauer“ die ganze Zeile ein (keine leere Spalte). */}
+        <div className={`grid grid-cols-1 gap-4 ${features.difficulty ? 'sm:grid-cols-2' : ''}`}>
+          {/* C4: Dauer als zwei Felder „Min.“ und „Sek.“ – Zahlentastatur am Handy (inputMode="numeric").
+              Eingaben werden bewusst NICHT still bereinigt: „1,5“ würde sonst unbemerkt zu „15“ Minuten.
+              Ungültige Zeichen meldet stattdessen parseDurationInput beim Speichern. */}
+          <fieldset>
+            <legend className={labelClass}>Dauer</legend>
+            <div className="flex items-center gap-2">
+              <div className="relative flex-1">
+                <input
+                  id="exercise-duration-min"
+                  aria-label="Dauer Minuten"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={3}
+                  className={`${inputClass} pr-12 text-right tabular-nums`}
+                  value={durationMin}
+                  onChange={(event) => setDurationMin(event.target.value)}
+                  placeholder="0"
+                />
+                <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-muted-2">
+                  Min.
+                </span>
+              </div>
+              <span className="font-display text-xl font-bold text-muted-2" aria-hidden="true">
+                :
+              </span>
+              <div className="relative flex-1">
+                <input
+                  id="exercise-duration-sec"
+                  aria-label="Dauer Sekunden"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={2}
+                  className={`${inputClass} pr-12 text-right tabular-nums`}
+                  value={durationSec}
+                  onChange={(event) => setDurationSec(event.target.value)}
+                  // C4: Einstellige Sekunden beim Verlassen auf zwei Stellen ergänzen (5 → 05), passend zur Uhrform.
+                  onBlur={() => setDurationSec((value) => (value.length === 1 ? value.padStart(2, '0') : value))}
+                  placeholder="00"
+                />
+                <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-muted-2">
+                  Sek.
+                </span>
+              </div>
+            </div>
+          </fieldset>
+          {/* C9: Nur bei eingeschalteter Trainer-Funktion; zusätzlich Option „Ohne Angabe“. */}
+          {features.difficulty && (
+            <div>
+              <label className={labelClass} htmlFor="exercise-difficulty">
+                Schwierigkeitsgrad
+              </label>
+              <select
+                id="exercise-difficulty"
+                className={selectClass}
+                value={difficulty ?? ''}
+                onChange={(event) => setDifficulty(event.target.value ? (event.target.value as Difficulty) : null)}
+              >
+                <option value="">Ohne Angabe</option>
+                {DIFFICULTIES.map((level) => (
+                  <option key={level} value={level}>
+                    {level}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
+
+        {/* C11: Sätze & Gewichte – nur bei Gym. Aufbau wie die übrigen Felder (inputClass, Einheit grau im Feld),
+            Satznummer im Kreis wie bei „Ausgewählte Übungen“, „Satz hinzufügen“ als runder Sekundär-Button. */}
+        {showStrength && (
+          <fieldset className="flex flex-col gap-3">
+            <legend className={labelClass}>Sätze &amp; Gewichte</legend>
+            <ol className="flex flex-col gap-2">
+              {setRows.map((row, index) => (
+                <li key={index} className="flex items-center gap-2">
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-accent"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  <div className="relative min-w-0 flex-1">
+                    <input
+                      aria-label={`Satz ${index + 1} Wiederholungen`}
+                      type="text"
+                      inputMode="numeric"
+                      className={`${inputClass} h-12 pr-12 text-right tabular-nums`}
+                      value={row.reps}
+                      onChange={(event) =>
+                        setSetRows((prev) => prev.map((r, i) => (i === index ? { ...r, reps: event.target.value } : r)))
+                      }
+                    />
+                    <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-2">Wdh.</span>
+                  </div>
+                  <div className="relative min-w-0 flex-1">
+                    <input
+                      aria-label={`Satz ${index + 1} Gewicht in kg (leer = Körpergewicht)`}
+                      type="text"
+                      inputMode="decimal"
+                      className={`${inputClass} h-12 pr-10 text-right tabular-nums`}
+                      value={row.weight}
+                      placeholder="KG"
+                      onChange={(event) =>
+                        setSetRows((prev) => prev.map((r, i) => (i === index ? { ...r, weight: event.target.value } : r)))
+                      }
+                    />
+                    <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-2">kg</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSetRows((prev) => prev.filter((_, i) => i !== index))}
+                    disabled={setRows.length === 1}
+                    aria-label={`Satz ${index + 1} entfernen`}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-danger/10 hover:text-danger disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-muted"
+                  >
+                    <X size={16} />
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <button
+                type="button"
+                onClick={() => setSetRows((prev) => [...prev, { ...prev[prev.length - 1] }])}
+                disabled={setRows.length >= MAX_SETS}
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-ink transition hover:bg-surface-2 disabled:opacity-40"
+              >
+                <Plus size={16} className="text-accent" aria-hidden="true" />
+                Satz hinzufügen
+              </button>
+              <span className="text-xs text-muted-2">
+                {setRows.length >= MAX_SETS ? `Maximal ${MAX_SETS} Sätze.` : 'Gewicht leer = Körpergewicht'}
+              </span>
+            </div>
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
+              <p className={labelClass} id="exercise-rest-label">
+                Satzpause
+              </p>
+              <div className="flex items-center gap-2" role="group" aria-labelledby="exercise-rest-label">
+                <div className="relative flex-1">
+                  <input
+                    aria-label="Satzpause Minuten"
+                    type="text"
+                    inputMode="numeric"
+                    className={`${inputClass} h-12 pr-12 text-right tabular-nums`}
+                    value={restMin}
+                    onChange={(event) => setRestMin(event.target.value)}
+                  />
+                  <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-muted-2">Min.</span>
+                </div>
+                <span className="font-display text-xl font-bold text-muted-2" aria-hidden="true">
+                  :
+                </span>
+                <div className="relative flex-1">
+                  <input
+                    aria-label="Satzpause Sekunden"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    className={`${inputClass} h-12 pr-12 text-right tabular-nums`}
+                    value={restSec}
+                    onChange={(event) => setRestSec(event.target.value)}
+                    onBlur={() => setRestSec((value) => (value.length === 1 ? value.padStart(2, '0') : value))}
+                  />
+                  <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-muted-2">Sek.</span>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        )}
 
         {error && <p className="text-sm font-medium text-danger">{error}</p>}
 
