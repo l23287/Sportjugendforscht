@@ -1,20 +1,30 @@
+// ====================================================================================================
+// Datei: src/components/ServeSessionCard.tsx
+// Zweck: Karte einer abgeschlossenen Aufschlag-Session im Verlauf.
+// Chunks in dieser Datei: Basis
+// ====================================================================================================
+
+// [Basis] Symbole, Datentyp, Auswertung, Datumsformat und Icon-Knopf.
 import { Crosshair, Ruler, Tag, Trash2 } from 'lucide-react';
 import type { ServeSession } from '../types';
 import { computeServeSessionSummary } from '../lib/serveStats';
 import { formatDateTime } from '../lib/time';
 import { IconButton } from './IconButton';
 
+// [Basis] Eingaben: Session sowie Funktionen für Ansehen und Löschen.
 interface ServeSessionCardProps {
   session: ServeSession;
   onView: () => void;
   onDelete: () => void;
 }
 
+// [Basis] Baustein für die Karte; Quote und Zahlen aus der Session berechnen.
 export function ServeSessionCard({ session, onView, onDelete }: ServeSessionCardProps) {
   const { total, good, successRate } = computeServeSessionSummary(session);
 
   return (
     <div className="flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5">
+      {/* [Basis] Kopf: Symbol und Datum. */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-[0_8px_18px_rgba(37,99,235,0.3)]">
           <Crosshair size={20} />
@@ -22,6 +32,7 @@ export function ServeSessionCard({ session, onView, onDelete }: ServeSessionCard
         <span className="text-xs text-muted-2">{formatDateTime(session.startedAt)}</span>
       </div>
 
+      {/* [Basis] Ziel der Session: Länge, Platzierung, optional Aufschlagart. */}
       <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-2">
         <span className="inline-flex items-center gap-1">
           <Ruler size={13} /> {session.length}
@@ -36,6 +47,7 @@ export function ServeSessionCard({ session, onView, onDelete }: ServeSessionCard
         )}
       </div>
 
+      {/* [Basis] Ergebnis: Anzahl, davon gut, Quote in Prozent. */}
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted">
           {total} Aufschläge · {good} gut
@@ -43,6 +55,7 @@ export function ServeSessionCard({ session, onView, onDelete }: ServeSessionCard
         <p className="font-display text-xl font-extrabold text-ink">{successRate}%</p>
       </div>
 
+      {/* [Basis] Knöpfe Ergebnis ansehen und Löschen. */}
       <div className="mt-1 flex items-center gap-2">
         <button
           type="button"

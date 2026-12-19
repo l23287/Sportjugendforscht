@@ -1,11 +1,18 @@
-// C6: Kalenderlogik (ohne UI) – Monatsraster, Termine je Tag und deutsche Beschriftungen.
+// ====================================================================================================
+// Datei: src/lib/calendar.ts
+// Zweck: Kalenderlogik ohne Oberfläche: Monatsraster, Termine je Tag, deutsche Beschriftungen.
+// Chunks in dieser Datei: C6 · C7
+// ====================================================================================================
+
+// [C6] Kalenderlogik (ohne UI) – Monatsraster, Termine je Tag und deutsche Beschriftungen.
 // Bewusst getrennt von der Seite, damit C7 (Uhrzeit + Wiederholungen) nur `getCalendarEntries()` erweitern muss.
+// [C6 · C7] Datentyp und Datumshilfen.
 import type { TrainingPlan } from '../types';
 import { parseDateKey, toDateKey, type DateKey } from './dateKey';
-// C7: Termine (inkl. Wiederholungen) berechnen.
+// [C7] Termine (inkl. Wiederholungen) berechnen.
 import { occurrencesInRange } from './recurrence';
 
-/** C6: Ein Tag im Monatsraster. */
+/** [C6] Ein Tag im Monatsraster. */
 export interface CalendarDay {
   key: DateKey;
   dayOfMonth: number;
@@ -13,11 +20,11 @@ export interface CalendarDay {
   inMonth: boolean;
 }
 
-/** C6: Wochentage, Woche beginnt am Montag (deutsche Konvention, DIN 1355 / ISO 8601). */
+/** [C6] Wochentage, Woche beginnt am Montag (deutsche Konvention, DIN 1355 / ISO 8601). */
 export const WEEKDAY_LABELS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
 /**
- * C6: Monatsraster mit immer 6 Wochen (42 Tage), damit die Höhe beim Blättern nicht springt.
+ * [C6] Monatsraster mit immer 6 Wochen (42 Tage), damit die Höhe beim Blättern nicht springt.
  * `month` ist 0-basiert (0 = Januar) wie bei `Date`.
  */
 export function getMonthGrid(year: number, month: number): CalendarDay[] {
@@ -34,8 +41,8 @@ export function getMonthGrid(year: number, month: number): CalendarDay[] {
 }
 
 /**
- * C6: Termine im Zeitraum [fromKey, toKey] nach Tag gruppiert.
- * C7: Ein Plan kann jetzt mehrere Termine haben (Wiederholung) – berechnet über occurrencesInRange().
+ * [C6] Termine im Zeitraum [fromKey, toKey] nach Tag gruppiert.
+ * [C7] Ein Plan kann jetzt mehrere Termine haben (Wiederholung) – berechnet über occurrencesInRange().
  *     Sortierung je Tag: zuerst nach Uhrzeit (Pläne ohne Uhrzeit am Ende), dann nach Name.
  */
 export function getCalendarEntries(plans: TrainingPlan[], fromKey: DateKey, toKey: DateKey): Map<DateKey, TrainingPlan[]> {
@@ -53,12 +60,12 @@ export function getCalendarEntries(plans: TrainingPlan[], fromKey: DateKey, toKe
   return entries;
 }
 
-/** C6: „November 2026“ */
+/** [C6] „November 2026“ */
 export function formatMonthTitle(year: number, month: number): string {
   return new Date(year, month, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 }
 
-/** C6: „Montag, 16. November 2026“ – für Überschrift des gewählten Tages und Screenreader. */
+/** [C6] „Montag, 16. November 2026“ – für Überschrift des gewählten Tages und Screenreader. */
 export function formatLongDay(key: DateKey): string {
   return parseDateKey(key).toLocaleDateString('de-DE', {
     weekday: 'long',
@@ -68,7 +75,7 @@ export function formatLongDay(key: DateKey): string {
   });
 }
 
-/** C6: Monat um `delta` verschieben (über Jahresgrenzen hinweg). */
+/** [C6] Monat um `delta` verschieben (über Jahresgrenzen hinweg). */
 export function shiftMonth(year: number, month: number, delta: number): { year: number; month: number } {
   const date = new Date(year, month + delta, 1);
   return { year: date.getFullYear(), month: date.getMonth() };

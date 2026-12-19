@@ -1,34 +1,49 @@
-// C8: Neue Komponente – Kernziele in den Einstellungen festlegen (bis zu drei je Sportart).
+// ====================================================================================================
+// Datei: src/components/CoreGoalsSettings.tsx
+// Zweck: Einstellungs-Karte „Kernziele“: bis zu drei Ziele je Sportart anlegen, sortieren, abhaken,
+// bearbeiten, löschen.
+// Chunks in dieser Datei: C8 · C15
+// ====================================================================================================
+
+// [C8] Neue Komponente – Kernziele in den Einstellungen festlegen (bis zu drei je Sportart).
 // Gleicher Kartenstil wie „Sportart“; Liste wie „Ausgewählte Übungen“ im Planformular (Nummer, ↑/↓);
 // Bearbeiten im Dialog wie beim Übungsformular; Löschen mit Bestätigung wie überall in der App.
+// [C8] React-Bausteine und Symbole.
 import { useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowUp, Check, Pencil, Plus, Trash2 } from 'lucide-react';
+// [C8] App-Daten und aktive Sportart.
 import { useAppData } from '../context/AppDataContext';
 import { useSport } from '../context/SportContext';
+// [C8 · C15] Bausteine für Knöpfe, Dialoge und Abzeichen.
 import { IconButton } from './IconButton';
 import { PrimaryButton } from './PrimaryButton';
 import { Modal } from './Modal';
 import { ConfirmDialog } from './ConfirmDialog';
 import { CoreGoalBadge } from './CoreGoalBadge';
-// C15: Einheitliche Klapp-Karte.
+// [C15] Einheitliche Klapp-Karte.
 import { CollapsibleSection } from './Collapsible';
+// [C8 · C15] Formular-Stile, Grenzen und Helfer.
 import { inputClass, labelClass } from '../lib/formStyles';
 import { CORE_GOAL_MAX_LENGTH, MAX_CORE_GOALS } from '../lib/coreGoals';
 import { isDateKey } from '../lib/dateKey';
 import type { CoreGoal } from '../types';
 
-// C15: `defaultOpen` – geöffnet, wenn man über den Link der Startseite kommt.
+// [C15] `defaultOpen` – geöffnet, wenn man über den Link der Startseite kommt.
 export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  // [C8] Kernziele und Funktionen zum Ändern aus dem App-Speicher.
   const { goals, addGoal, updateGoal, toggleGoalAchieved, deleteGoal, moveGoal } = useAppData();
   const { sport } = useSport();
+  // [C8] Zustände: neues Ziel (Text, Datum, Fehler), bearbeitetes Ziel, Ziel zum Löschen.
   const [text, setText] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<{ goal: CoreGoal; text: string; dueDate: string; error: string } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<CoreGoal | null>(null);
 
+  // [C8] Höchstzahl erreicht?
   const isFull = goals.length >= MAX_CORE_GOALS;
 
+  // [C8] Neues Kernziel anlegen; Felder danach leeren.
   function handleAdd(event: FormEvent) {
     event.preventDefault();
     const result = addGoal({ text, dueDate: isDateKey(dueDate) ? dueDate : null });
@@ -38,6 +53,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
     setError('');
   }
 
+  // [C8 · C15] Bearbeitetes Kernziel speichern; bei Fehler Meldung im Dialog.
   function handleSaveEdit(event: FormEvent) {
     event.preventDefault();
     if (!editing) return;
@@ -51,7 +67,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
 
   return (
     <>
-    {/* C15: Karte ein-/ausklappbar, anfangs geschlossen (Abstimmung im Team). Ausnahme: Sprung von der Startseite
+    {/* [C15] Karte ein-/ausklappbar, anfangs geschlossen (Abstimmung im Team). Ausnahme: Sprung von der Startseite
         („Kernziele festlegen/Bearbeiten“, #kernziele) öffnet sie direkt. Dialoge liegen außerhalb des Klappbereichs. */}
     <CollapsibleSection
       id="kernziele"
@@ -61,6 +77,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
       defaultOpen={defaultOpen}
     >
 
+      {/* [C8] Liste der vorhandenen Kernziele. */}
       {goals.length > 0 && (
         <ol className="flex flex-col gap-2">
           {goals.map((goal, index) => (
@@ -69,7 +86,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
               className="flex flex-col gap-3 rounded-2xl border border-border bg-bg-soft p-3 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 items-start gap-3">
-                {/* C8: Nummer wie bei „Ausgewählte Übungen“; erreichte Ziele mit Häkchen. */}
+                {/* [C8] Nummer wie bei „Ausgewählte Übungen“; erreichte Ziele mit Häkchen. */}
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
                     goal.achieved ? 'bg-accent text-[#04263f]' : 'bg-primary-soft text-accent'
@@ -78,6 +95,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
                 >
                   {goal.achieved ? <Check size={16} strokeWidth={3} /> : index + 1}
                 </span>
+                {/* [C8] Text und Datums-Abzeichen. */}
                 <div className="min-w-0 flex-1">
                   <p className={`break-words font-semibold ${goal.achieved ? 'text-muted' : 'text-ink'}`}>{goal.text}</p>
                   <div className="mt-1 empty:hidden">
@@ -85,6 +103,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
                   </div>
                 </div>
               </div>
+              {/* [C8] Knöpfe: hoch, runter, erreicht, bearbeiten, löschen. */}
               <div className="flex shrink-0 items-center gap-1.5 self-end sm:self-auto">
                 <IconButton
                   icon={<ArrowUp size={16} />}
@@ -119,13 +138,15 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
         </ol>
       )}
 
+      {/* [C8] Voll → Hinweis, sonst Formular für ein neues Ziel. */}
       {isFull ? (
-        // C8: Obergrenze sichtbar machen statt den Button kommentarlos zu verstecken.
+        // [C8] Obergrenze sichtbar machen statt den Button kommentarlos zu verstecken.
         <p className="rounded-2xl border border-dashed border-border px-4 py-3 text-sm text-muted">
           Maximal drei Kernziele. Entferne oder ändere eines, um ein neues festzulegen.
         </p>
       ) : (
         <form onSubmit={handleAdd} noValidate className="flex flex-col gap-3">
+          {/* [C8 · C15] Felder Text und Zieldatum. */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_200px]">
             <div>
               <label className={labelClass} htmlFor="core-goal-text">
@@ -169,6 +190,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
 
     </CollapsibleSection>
 
+      {/* [C8] Dialog „Kernziel bearbeiten“. */}
       <Modal open={editing !== null} title="Kernziel bearbeiten" onClose={() => setEditing(null)}>
         {editing && (
           <form onSubmit={handleSaveEdit} noValidate className="flex flex-col gap-4">
@@ -213,6 +235,7 @@ export function CoreGoalsSettings({ defaultOpen = false }: { defaultOpen?: boole
         )}
       </Modal>
 
+      {/* [C8 · C15] Sicherheitsabfrage vor dem Löschen. */}
       <ConfirmDialog
         open={pendingDelete !== null}
         title="Kernziel löschen?"

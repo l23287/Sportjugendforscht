@@ -1,12 +1,21 @@
-// C9: Ein-/ausschaltbare Trainer-Funktionen. Eine zentrale Liste – neue Schalter werden nur hier ergänzt,
+// ====================================================================================================
+// Datei: src/lib/trainerFeatures.ts
+// Zweck: Liste der abschaltbaren Trainer-Funktionen (Zielgruppe, Schwierigkeitsgrad) mit Standardwerten.
+// Chunks in dieser Datei: C9
+// ====================================================================================================
+
+// [C9] Ein-/ausschaltbare Trainer-Funktionen. Eine zentrale Liste – neue Schalter werden nur hier ergänzt,
 // Einstellungs-Karte und Speicherung übernehmen sie automatisch.
+// [C9] Symbole und Typ für Symbole.
 import { Gauge, Users } from 'lucide-react';
 import type { ComponentType } from 'react';
 
+// [C9] Namen der Schalter und ihr Zustand (ein/aus).
 export type TrainerFeatureKey = 'targetGroup' | 'difficulty';
 
 export type TrainerFeatures = Record<TrainerFeatureKey, boolean>;
 
+// [C9] Beschreibung eines Schalters für die Einstellungen.
 export interface TrainerFeatureDefinition {
   key: TrainerFeatureKey;
   label: string;
@@ -14,6 +23,7 @@ export interface TrainerFeatureDefinition {
   icon: ComponentType<{ size?: number; className?: string }>;
 }
 
+// [C9] Die Schalter mit Text und Symbol.
 export const TRAINER_FEATURES: TrainerFeatureDefinition[] = [
   {
     key: 'targetGroup',
@@ -29,10 +39,10 @@ export const TRAINER_FEATURES: TrainerFeatureDefinition[] = [
   },
 ];
 
-// C9: Standard = alles eingeschaltet → für bestehende Nutzer:innen sieht die App unverändert aus.
+// [C9] Standard = alles eingeschaltet → für bestehende Nutzer:innen sieht die App unverändert aus.
 export const DEFAULT_TRAINER_FEATURES: TrainerFeatures = { targetGroup: true, difficulty: true };
 
-/** C9: Gespeicherte Schalter defensiv einlesen; fehlende/ungültige Werte → Standard (eingeschaltet). */
+/** [C9] Gespeicherte Schalter defensiv einlesen; fehlende/ungültige Werte → Standard (eingeschaltet). */
 export function sanitizeTrainerFeatures(value: unknown): TrainerFeatures {
   const result = { ...DEFAULT_TRAINER_FEATURES };
   if (!value || typeof value !== 'object') return result;

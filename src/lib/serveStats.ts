@@ -1,6 +1,14 @@
+// ====================================================================================================
+// Datei: src/lib/serveStats.ts
+// Zweck: Auswertung des Aufschlagtrainings (Quote und Verlauf).
+// Chunks in dieser Datei: Basis
+// ====================================================================================================
+
+// [Basis] Datentypen der Aufschläge und des Liniendiagramms.
 import type { ServeAttempt, ServeSession } from '../types';
 import type { LineChartPoint } from '../components/LineChart';
 
+// [Basis] Trefferquote nach jedem Aufschlag – Punkte für das Liniendiagramm.
 export function computeServeProgress(attempts: ServeAttempt[]): LineChartPoint[] {
   let goodCount = 0;
   return attempts.map((attempt, index) => {
@@ -9,6 +17,7 @@ export function computeServeProgress(attempts: ServeAttempt[]): LineChartPoint[]
   });
 }
 
+// [Basis] Zusammenfassung einer Session.
 export interface ServeSessionSummary {
   total: number;
   good: number;
@@ -16,6 +25,7 @@ export interface ServeSessionSummary {
   successRate: number;
 }
 
+// [Basis] Gut, schlecht, gesamt und Quote in Prozent berechnen.
 export function computeServeSessionSummary(session: ServeSession): ServeSessionSummary {
   const total = session.attempts.length;
   const good = session.attempts.filter((attempt) => attempt.result === 'gut').length;

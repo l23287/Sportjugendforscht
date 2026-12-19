@@ -1,7 +1,14 @@
-// C10: Neue Komponente – Mini-Vorschauen echter App-Bausteine für die Einführung (Entwurf: Claude Design, siehe
+// ====================================================================================================
+// Datei: src/components/OnboardingPreviews.tsx
+// Zweck: Kleine, nur dekorative Vorschauen echter App-Bausteine für die Schritte der Einführung.
+// Chunks in dieser Datei: C10
+// ====================================================================================================
+
+// [C10] Neue Komponente – Mini-Vorschauen echter App-Bausteine für die Einführung (Entwurf: Claude Design, siehe
 // docs/chunks/C10.md). Statt Deko-Grafiken zeigen sie, wie Übungen, Pläne, Kalender und Kernziele später aussehen –
 // mit denselben Farben, Badges und Formen wie in der App. Inhalte sind sportartneutrale Beispiele.
 // Die Vorschauen sind rein dekorativ (aria-hidden) – der Text daneben erklärt alles.
+// [C10] Symbole und dieselben Helfer wie in der echten App.
 import { Check, Clock, Dumbbell, Repeat } from 'lucide-react';
 import { WEEKDAY_LABELS, getMonthGrid } from '../lib/calendar';
 import { parseDateKey, todayKey } from '../lib/dateKey';
@@ -9,12 +16,14 @@ import { PLAN_STATUS_META, PLAN_STATUS_ORDER, getPlanStatus } from '../lib/planS
 import { addDays, weekdayOf } from '../lib/recurrence';
 import { formatDate } from '../lib/time';
 
+// [C10] Gemeinsamer Kartenstil der Vorschauen.
 const cardClass = 'rounded-3xl border border-border bg-surface p-4 shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:p-5';
 
-/** C10: Schritt 2 – Übungskarte + Dauer-Eingabe „Min. : Sek.“ (C4). */
+/** [C10] Schritt 2 – Übungskarte + Dauer-Eingabe „Min. : Sek.“ (C4). */
 export function ExercisePreview() {
   return (
     <div className="flex flex-col gap-4" aria-hidden="true">
+      {/* [C10] Beispiel-Übungskarte. */}
       <div className={`${cardClass} flex flex-col gap-3`}>
         <div className="flex items-start justify-between">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-dark text-[#04263f]">
@@ -30,6 +39,7 @@ export function ExercisePreview() {
           <Clock size={13} /> 1:30 Min.
         </span>
       </div>
+      {/* [C10] Beispiel-Eingabe der Dauer. */}
       <div className="flex flex-col gap-2 px-1">
         <span className="text-sm font-medium text-muted">Dauer</span>
         <div className="flex items-center gap-2">
@@ -46,10 +56,11 @@ export function ExercisePreview() {
   );
 }
 
-/** C10: Schritt 3 – Plankarte „Heute“ mit Übungsliste + Timer-Ring. */
+/** [C10] Schritt 3 – Plankarte „Heute“ mit Übungsliste + Timer-Ring. */
 export function PlanPreview() {
   return (
     <div className="flex flex-col items-center gap-5" aria-hidden="true">
+      {/* [C10] Beispiel-Plankarte mit Übungsliste. */}
       <div className={`${cardClass} w-full border-accent/60`}>
         <div className="flex items-center justify-between gap-2">
           <p className="font-display text-lg font-bold text-ink">Techniktraining</p>
@@ -72,7 +83,7 @@ export function PlanPreview() {
           ))}
         </ol>
       </div>
-      {/* C10: Timer-Ring im Stil des Übungs-Timers (Fortschritt im Primärblau). */}
+      {/* [C10] Timer-Ring im Stil des Übungs-Timers (Fortschritt im Primärblau). */}
       <div
         className="flex h-36 w-36 items-center justify-center rounded-full"
         style={{ background: 'conic-gradient(var(--color-primary) 0 62%, var(--color-surface-2) 62% 100%)' }}
@@ -87,14 +98,15 @@ export function PlanPreview() {
 }
 
 /**
- * C10: Schritt 4 – Mini-Kalender des AKTUELLEN Monats mit einer Beispiel-Serie (Mo + Do). Tage ohne Rahmen,
+ * [C10] Schritt 4 – Mini-Kalender des AKTUELLEN Monats mit einer Beispiel-Serie (Mo + Do). Tage ohne Rahmen,
  * Statuspunkte und Legende genau wie im Kalender (C6a); berechnet mit denselben Helfern wie die Kalenderseite.
  */
 export function CalendarPreview() {
+  // [C10] Heutiges Datum und Monatsraster.
   const today = todayKey();
   const now = parseDateKey(today);
   const grid = getMonthGrid(now.getFullYear(), now.getMonth());
-  // C10: Fünf Wochen reichen für die Vorschau, wenn die sechste nur Folgemonat ist.
+  // [C10] Fünf Wochen reichen für die Vorschau, wenn die sechste nur Folgemonat ist.
   const days = grid.slice(35).every((d) => !d.inMonth) ? grid.slice(0, 35) : grid;
   const title = now.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 
@@ -102,11 +114,13 @@ export function CalendarPreview() {
     <div className="flex flex-col gap-3" aria-hidden="true">
       <div className={`${cardClass} flex flex-col gap-2.5`}>
         <p className="text-center font-display text-base font-bold text-ink">{title}</p>
+        {/* [C10] Wochentag-Kopfzeile. */}
         <div className="grid grid-cols-7 text-center text-[11px] font-semibold text-muted-2">
           {WEEKDAY_LABELS.map((label) => (
             <span key={label}>{label}</span>
           ))}
         </div>
+        {/* [C10] Tage; Beispiel-Termine montags und donnerstags. */}
         <div className="grid grid-cols-7 gap-y-0.5">
           {days.map((day) => {
             const wd = weekdayOf(day.key);
@@ -128,6 +142,7 @@ export function CalendarPreview() {
             );
           })}
         </div>
+        {/* [C10] Legende der Statusfarben. */}
         <div className="flex justify-center gap-4 border-t border-border pt-2.5 text-[11px] text-muted">
           {PLAN_STATUS_ORDER.map((status) => (
             <span key={status} className="inline-flex items-center gap-1.5">
@@ -137,6 +152,7 @@ export function CalendarPreview() {
           ))}
         </div>
       </div>
+      {/* [C10] Beispiel-Serie unter dem Kalender. */}
       <p className="flex items-center gap-2 px-1 text-[13px] text-muted">
         <Repeat size={14} />
         <span>
@@ -147,9 +163,9 @@ export function CalendarPreview() {
   );
 }
 
-/** C10: Schritt 5 – drei Kernziel-Kacheln wie auf der Startseite (C8): offen, Datum vorbei (grau), erreicht. */
+/** [C10] Schritt 5 – drei Kernziel-Kacheln wie auf der Startseite (C8): offen, Datum vorbei (grau), erreicht. */
 export function GoalsPreview() {
-  // C10: Beispieldaten relativ zu heute, damit „ausstehend“ (blau) und „vorbei“ (grau) immer stimmen.
+  // [C10] Beispieldaten relativ zu heute, damit „ausstehend“ (blau) und „vorbei“ (grau) immer stimmen.
   const today = todayKey();
   const goals = [
     { text: 'Trainingsbeteiligung auf 80 % steigern', badge: `bis ${formatDate(addDays(today, 45))}`, badgeClass: PLAN_STATUS_META.ausstehend.badgeClass },

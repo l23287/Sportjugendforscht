@@ -1,7 +1,16 @@
+/* ================================================================================================== */
+/* Datei: src/index.css
+   Zweck: Globale Stile: Schriften, Farbpalette (Design-Tokens), Grundstile und Animationen.
+   Chunks in dieser Datei: Basis · C10 · C14 */
+/* ================================================================================================== */
+
+/* [Basis] Schriften und Tailwind laden. */
 @import "./fonts.css";
 @import "tailwindcss";
 
+/* [Basis] Design-Tokens: werden zu Tailwind-Klassen wie bg-surface oder text-ink. */
 @theme {
+  /* [Basis · C14] Schriften: Display für Überschriften, Sans für Fließtext. */
   --font-display: "Baloo 2", "Plus Jakarta Sans", sans-serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;
 
@@ -21,15 +30,17 @@
   --color-accent-dark: #0369a1;
   --color-sun: #7dd3fc;
   --color-danger: #f87171;
-  /* C14: Flammenfarbe – AUSSCHLIESSLICH für den Flammenstreak (Flamme, Streak-Zahl, Aktivitäts-Kalender).
+  /* [C14] Flammenfarbe – AUSSCHLIESSLICH für den Flammenstreak (Flamme, Streak-Zahl, Aktivitäts-Kalender).
      Einzige warme Akzentfarbe in der sonst blauen App; Kontrast ≥ 5,5:1 auf allen App-Hintergründen. */
   --color-flame: #fb923c;
 
+  /* [Basis] Textfarben: Haupttext und zwei gedämpfte Stufen. */
   --color-ink: #eef2fb;
   --color-muted: #a1b1d1;
   --color-muted-2: #7887a8;
 }
 
+/* [Basis] Grundstile für html, body und Überschriften. */
 @layer base {
   html {
     color-scheme: dark;
@@ -51,6 +62,7 @@
   }
 }
 
+/* [Basis] Langsames Schweben der Hintergrund-Blobs. */
 @keyframes blob-float {
   0%,
   100% {
@@ -65,6 +77,7 @@
   animation: blob-float 9s ease-in-out infinite;
 }
 
+/* [Basis] Sanftes Einblenden von Inhalten. */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -80,6 +93,7 @@
   animation: fade-in 0.2s ease-out;
 }
 
+/* [Basis · C10] Schmale, runde Scrollleisten im App-Stil. */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -94,7 +108,7 @@
   border-radius: 999px;
 }
 
-/* C10: „Bewegung reduzieren“ (Systemeinstellung) respektieren – Einblendungen und schwebende Hintergrund-Blobs
+/* [C10] „Bewegung reduzieren“ (Systemeinstellung) respektieren – Einblendungen und schwebende Hintergrund-Blobs
    werden dann ohne Animation dargestellt. Gilt für die ganze App, auch für die Einführung. */
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,

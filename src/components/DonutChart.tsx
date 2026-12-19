@@ -1,5 +1,13 @@
+// ====================================================================================================
+// Datei: src/components/DonutChart.tsx
+// Zweck: Ringdiagramm (Donut) für Statistiken, mit Legende und Hervorhebung beim Überfahren.
+// Chunks in dieser Datei: Basis
+// ====================================================================================================
+
+// [Basis] Zustand für das gerade überfahrene Segment.
 import { useState } from 'react';
 
+// [Basis] Ein Segment: ID, Beschriftung, Wert und Farbe.
 export interface DonutSlice {
   id: string;
   label: string;
@@ -7,21 +15,25 @@ export interface DonutSlice {
   color: string;
 }
 
+// [Basis] Eingaben: Segmente und der Text unter der Gesamtzahl.
 interface DonutChartProps {
   data: DonutSlice[];
   totalLabel?: string;
 }
 
+// [Basis] Maße des Diagramms; GAP = kleine Lücke zwischen den Segmenten.
 const SIZE = 200;
 const RADIUS = 80;
 const STROKE_WIDTH = 26;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const GAP = 3;
 
+// [Basis] Das Diagramm.
 export function DonutChart({ data, totalLabel = 'Einsätze' }: DonutChartProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const total = data.reduce((sum, slice) => sum + slice.value, 0);
 
+  // [Basis] Für jedes Segment Länge und Startpunkt auf dem Kreis berechnen (aufsummiert).
   let cumulative = 0;
   const segments = data.map((slice) => {
     const rawLength = total === 0 ? 0 : (slice.value / total) * CIRCUMFERENCE;
@@ -32,10 +44,12 @@ export function DonutChart({ data, totalLabel = 'Einsätze' }: DonutChartProps) 
     return { ...slice, length, offset, percentage };
   });
 
+  // [Basis] Links der Ring, rechts die Legende.
   return (
     <div className="flex flex-col items-center gap-8 sm:flex-row sm:justify-center">
       <div className="relative h-52 w-52 shrink-0">
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full -rotate-90" aria-hidden="true">
+          {/* [Basis] Grauer Hintergrundring. */}
           <circle
             cx={SIZE / 2}
             cy={SIZE / 2}
@@ -44,6 +58,7 @@ export function DonutChart({ data, totalLabel = 'Einsätze' }: DonutChartProps) 
             stroke="var(--color-surface-2)"
             strokeWidth={STROKE_WIDTH}
           />
+          {/* [Basis] Farbige Segmente als gestrichelte Kreislinien; nicht überfahrene werden blasser. */}
           {segments.map((segment) => (
             <circle
               key={segment.id}
@@ -67,12 +82,14 @@ export function DonutChart({ data, totalLabel = 'Einsätze' }: DonutChartProps) 
             </circle>
           ))}
         </svg>
+        {/* [Basis] Gesamtzahl in der Mitte. */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="font-display text-3xl font-extrabold text-ink">{total}</span>
           <span className="text-xs text-muted-2">{totalLabel}</span>
         </div>
       </div>
 
+      {/* [Basis] Legende mit Wert und Prozent; Überfahren hebt auch das Segment hervor. */}
       <ul className="flex w-full flex-col gap-1 sm:max-w-xs">
         {segments.map((segment) => (
           <li

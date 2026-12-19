@@ -1,13 +1,23 @@
+/* ================================================================================================== */
+/* Datei: src/fonts.css
+   Zweck: Lädt die Schriften lokal: Baloo 2 (Überschriften), Plus Jakarta Sans (Fließtext), Kanit (nur
+   Logo-Schriftzug).
+   Chunks in dieser Datei: Basis */
+/* ================================================================================================== */
+
 /* Self-gehostete Google Fonts (statt Live-Laden von fonts.googleapis.com) */
+/* [Basis] Baloo 2 = --font-display, für Überschriften. */
 @import '@fontsource/baloo-2/latin-500.css';
 @import '@fontsource/baloo-2/latin-600.css';
 @import '@fontsource/baloo-2/latin-700.css';
 @import '@fontsource/baloo-2/latin-800.css';
 
+/* [Basis] Plus Jakarta Sans = --font-sans, für Fließtext. */
 @import '@fontsource/plus-jakarta-sans/latin-400.css';
 @import '@fontsource/plus-jakarta-sans/latin-400-italic.css';
 @import '@fontsource/plus-jakarta-sans/latin-500.css';
 @import '@fontsource/plus-jakarta-sans/latin-600.css';
 @import '@fontsource/plus-jakarta-sans/latin-700.css';
 
+/* [Basis] Kanit 900 kursiv – nur für den Schriftzug im Logo (Logo.tsx). */
 @import '@fontsource/kanit/latin-900-italic.css';

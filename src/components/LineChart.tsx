@@ -1,5 +1,13 @@
+// ====================================================================================================
+// Datei: src/components/LineChart.tsx
+// Zweck: Liniendiagramm für das Aufschlagtraining: Trefferquote im Verlauf, Punkte grün/rot je Aufschlag.
+// Chunks in dieser Datei: Basis
+// ====================================================================================================
+
+// [Basis] Zustand für den überfahrenen Punkt.
 import { useState } from 'react';
 
+// [Basis] Ein Punkt: Nummer des Aufschlags, Quote in % und gut/schlecht.
 export interface LineChartPoint {
   x: number;
   y: number;
@@ -10,6 +18,7 @@ interface LineChartProps {
   points: LineChartPoint[];
 }
 
+// [Basis] Zeichenfläche, Ränder und Hilfslinien (0–100 %).
 const WIDTH = 600;
 const HEIGHT = 220;
 const PADDING_X = 16;
@@ -19,6 +28,7 @@ const GRID_VALUES = [0, 25, 50, 75, 100];
 // damit die Prozent-Labels auf Höhe der SVG-Gridlines sitzen.
 const RENDERED_HEIGHT_PX = 208;
 
+// [Basis] Glatte Kurve durch alle Punkte (Catmull-Rom → Bézier-Kurven).
 function buildSmoothPath(coords: { x: number; y: number }[]): string {
   if (coords.length === 0) return '';
   if (coords.length === 1) return `M ${coords[0].x} ${coords[0].y}`;
@@ -38,15 +48,18 @@ function buildSmoothPath(coords: { x: number; y: number }[]): string {
   return d;
 }
 
+// [Basis] Das Diagramm.
 export function LineChart({ points }: LineChartProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
+  // [Basis] Innere Maße und Abstand der Prozent-Beschriftung.
   const innerWidth = WIDTH - PADDING_X * 2;
   const innerHeight = HEIGHT - PADDING_Y * 2;
   const maxIndex = Math.max(1, points.length - 1);
   const baseline = PADDING_Y + innerHeight;
   const labelPadding = (PADDING_Y / HEIGHT) * RENDERED_HEIGHT_PX;
 
+  // [Basis] Umrechnung: Aufschlag-Nummer → x, Prozent → y (oben = 100 %).
   function toX(index: number) {
     return PADDING_X + (points.length <= 1 ? innerWidth / 2 : (index / maxIndex) * innerWidth);
   }
@@ -54,6 +67,7 @@ export function LineChart({ points }: LineChartProps) {
     return PADDING_Y + innerHeight - (value / 100) * innerHeight;
   }
 
+  // [Basis] Linie und darunterliegende Fläche berechnen.
   const coords = points.map((point, index) => ({ x: toX(index), y: toY(point.y) }));
   const linePath = buildSmoothPath(coords);
   const areaPath =
@@ -62,6 +76,7 @@ export function LineChart({ points }: LineChartProps) {
       : '';
 
   return (
+    // [Basis] Links die Prozent-Beschriftung, rechts das Diagramm.
     <div className="flex gap-3">
       <div
         className="flex h-52 shrink-0 flex-col justify-between text-right text-[11px] text-muted-2"
@@ -74,6 +89,7 @@ export function LineChart({ points }: LineChartProps) {
 
       <div className="min-w-0 flex-1">
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-52 w-full" preserveAspectRatio="none" aria-hidden="true">
+          {/* [Basis] Hilfslinien (0 % durchgezogen, sonst gestrichelt). */}
           {GRID_VALUES.map((value) => (
             <line
               key={value}
@@ -87,6 +103,7 @@ export function LineChart({ points }: LineChartProps) {
             />
           ))}
 
+          {/* [Basis] Farbverläufe für Linie und Fläche. */}
           <defs>
             <linearGradient id="serve-line-gradient" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="var(--color-primary)" />
@@ -98,8 +115,10 @@ export function LineChart({ points }: LineChartProps) {
             </linearGradient>
           </defs>
 
+          {/* [Basis] Fläche unter der Linie. */}
           {areaPath && <path d={areaPath} fill="url(#serve-area-gradient)" stroke="none" />}
 
+          {/* [Basis] Die Linie. */}
           <path
             d={linePath}
             fill="none"
@@ -110,6 +129,7 @@ export function LineChart({ points }: LineChartProps) {
             style={{ filter: 'drop-shadow(0 4px 8px rgba(56,189,248,0.35))' }}
           />
 
+          {/* [Basis] Punkte je Aufschlag; vergrößern sich beim Überfahren. */}
           {points.map((point, index) => (
             <circle
               key={point.x}
@@ -130,6 +150,7 @@ export function LineChart({ points }: LineChartProps) {
           ))}
         </svg>
 
+        {/* [Basis] Beschriftung der x-Achse. */}
         <div className="mt-2 flex justify-between text-xs text-muted-2">
           <span>Aufschlag 1</span>
           <span>Aufschlag {points.length}</span>

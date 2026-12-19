@@ -2,12 +2,41 @@
 
 Jede Weiterentwicklung von TrainerPro ist in **Chunks** eingeteilt. Für jeden Chunk gilt:
 
-- **Code-Kommentare:** Jede Änderung im Code ist mit `C<n>:` markiert (z. B. `// C1: …` bzw. `{/* C1: … */}` in JSX).
-  Suche nach allen Änderungen eines Chunks: `grep -rn "C1:" src`
+- **Code-Kommentare:** Jede Änderung im Code ist mit einer Marke in eckigen Klammern gekennzeichnet (siehe
+  „Markierung im Code“ unten), z. B. `// [C1] …` bzw. `{/* [C1] … */}` in JSX. Bis C20a lautete die Schreibweise `C<n>:`.
+  Suche nach allen Stellen eines Chunks: `grep -rnE "\[([^]]*[ ·])?C1([ ·][^]]*)?\]" src`
 - **Zusammenfassung:** Pro Chunk eine Datei `docs/chunks/C<n>.md` (Ziel, Änderungen, Dateien, Tests).
 - **Nachbesserungen** zu einem Chunk bekommen einen Buchstaben (z. B. `C2a`) und eine eigene Doku-Datei.
 - **Git:** Pro Chunk ein Commit mit der Nachricht `C<n>: <Kurzbeschreibung>`.
 - **Branch:** Entwicklungsphase 1 („Flowstate A“) läuft auf dem Branch `phase-1`; `main` bleibt stabil.
+
+## Markierung im Code
+
+Seit dem 19.12.2026 hat jede Code-Datei einen Kommentar zu jeder Datei, jeder Funktion, jedem Baustein und jedem
+Abschnitt. Diese Kommentare erklären, wofür der Code da ist, und nennen die Chunks, aus denen er stammt.
+
+**Dateikopf** – ganz oben in jeder Datei:
+
+```ts
+// ====================================================================================================
+// Datei: src/lib/backup.ts
+// Zweck: Backup: alle Daten als JSON-Datei exportieren, Dateien prüfen und wiederherstellen, …
+// Chunks in dieser Datei: C20
+// ====================================================================================================
+```
+
+**Marken** vor einem Abschnitt geben an, aus welchen Chunks seine Zeilen stammen. Ermittelt wurde das mit `git blame`.
+
+| Marke | Bedeutung |
+|-------|-----------|
+| `[C7]` | Code aus Chunk C7 (Nachbesserungen entsprechend, z. B. `[C7a]`) |
+| `[Basis]` | Code aus dem Ausgangsstand vor C1 („Codestand vom …“) |
+| `[Nachtrag]` | Fehlerbehebung vom 13.12.2026 nach C20a (Escape für Datenschutz/Impressum, Handy-Navigation, Pakete) |
+| `[Basis · C5 · C9]` | Der Abschnitt enthält Zeilen aus mehreren Chunks |
+
+Die bisherigen Erklärungen der Form `C<n>: …` sind erhalten geblieben und tragen jetzt ebenfalls die Marke `[C<n>]`.
+In CSS-Dateien stehen die Kommentare als `/* … */`, in `index.html` als `<!-- … -->`.
+Konfigurationsdateien (JSON, `netlify.toml`, `public/_headers`) haben keine neuen Kommentare.
 
 ## Flowstate A (Phase 1)
 

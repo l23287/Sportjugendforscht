@@ -1,19 +1,27 @@
-// C8: Regeln für Kernziele – Obergrenze, Textlänge, Prüfung und defensives Einlesen aus dem Speicher.
+// ====================================================================================================
+// Datei: src/lib/coreGoals.ts
+// Zweck: Regeln für Kernziele: Obergrenze, Textlänge, Prüfung, sicheres Einlesen.
+// Chunks in dieser Datei: C8
+// ====================================================================================================
+
+// [C8] Regeln für Kernziele – Obergrenze, Textlänge, Prüfung und defensives Einlesen aus dem Speicher.
 import type { CoreGoal } from '../types';
 import { isDateKey } from './dateKey';
 
+// [C8] Höchstens 3 Kernziele je Sportart, je höchstens 80 Zeichen.
 export const MAX_CORE_GOALS = 3;
 export const CORE_GOAL_MAX_LENGTH = 80;
 
+// [C8] Vereinheitlichter Text zum Vergleichen (Groß-/Kleinschreibung und Leerzeichen egal).
 const normalize = (text: string) => text.trim().replace(/\s+/g, ' ').toLocaleLowerCase('de-DE');
 
-/** C8: Text bereinigen (trimmen, Mehrfach-Leerzeichen zusammenfassen). */
+/** [C8] Text bereinigen (trimmen, Mehrfach-Leerzeichen zusammenfassen). */
 export function cleanGoalText(text: string): string {
   return text.trim().replace(/\s+/g, ' ');
 }
 
 /**
- * C8: Prüft einen Kernziel-Text gegen die übrigen Ziele derselben Sportart.
+ * [C8] Prüft einen Kernziel-Text gegen die übrigen Ziele derselben Sportart.
  * `ignoreId` = das Ziel, das gerade bearbeitet wird (darf seinen eigenen Text behalten).
  */
 export function validateGoalText(text: string, goals: CoreGoal[], ignoreId?: string): string | null {
@@ -26,7 +34,7 @@ export function validateGoalText(text: string, goals: CoreGoal[], ignoreId?: str
   return null;
 }
 
-/** C8: Gespeicherte Kernziele prüfen; je Sportart höchstens MAX_CORE_GOALS (die ersten in der gespeicherten Reihenfolge). */
+/** [C8] Gespeicherte Kernziele prüfen; je Sportart höchstens MAX_CORE_GOALS (die ersten in der gespeicherten Reihenfolge). */
 export function sanitizeCoreGoals(value: unknown): CoreGoal[] {
   if (!Array.isArray(value)) return [];
   const perSport = new Map<string, number>();

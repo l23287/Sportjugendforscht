@@ -1,16 +1,25 @@
-// C14a: Zahl = Tage in Folge.
-// C14: Kleine Flamme mit Zahl für die Startseite (Begrüßungszeile). Gleiche Farbregel wie die Streak-Karte:
+// ====================================================================================================
+// Datei: src/components/StreakBadge.tsx
+// Zweck: Kleine Flamme mit der Zahl der Tage in Folge auf der Startseite; führt zur Statistik.
+// Chunks in dieser Datei: C14 · C14a
+// ====================================================================================================
+
+// [C14a] Zahl = Tage in Folge.
+// [C14] Kleine Flamme mit Zahl für die Startseite (Begrüßungszeile). Gleiche Farbregel wie die Streak-Karte:
 // orange nur bei laufender Serie, sonst grau. Führt zur Statistik-Seite.
+// [C14] Router-Link, Flammen-Symbol, App-Daten und Streak-Berechnung.
 import { Link } from 'react-router-dom';
 import { Flame } from 'lucide-react';
 import { useAppData } from '../context/AppDataContext';
 import { computeStreak } from '../lib/streak';
 import { todayKey } from '../lib/dateKey';
 
+// [C14] Aktuelle Serie aus dem Trainingsprotokoll berechnen; orange nur, wenn sie läuft.
 export function StreakBadge() {
   const { streakActivity } = useAppData();
   const { current } = computeStreak(streakActivity, todayKey());
   const active = current > 0;
+  // [C14 · C14a] Link zur Statistik-Seite mit verständlicher Beschriftung für Screenreader.
   return (
     <Link
       to="/statistiken"
@@ -20,6 +29,7 @@ export function StreakBadge() {
         active ? 'bg-flame/15 text-flame' : 'bg-surface-2 text-muted-2'
       }`}
     >
+      {/* [C14] Flamme (gefüllt bei laufender Serie) und Zahl der Tage. */}
       <Flame size={14} fill={active ? 'currentColor' : 'none'} aria-hidden="true" />
       {current}
     </Link>

@@ -1,7 +1,17 @@
+// ====================================================================================================
+// Datei: src/components/PrimaryButton.tsx
+// Zweck: Standard-Knopf der App in vier Varianten (blau, hellblau, schlicht, rot).
+// Chunks in dieser Datei: Basis
+// ====================================================================================================
+
+// [Basis] Typen für Button-Eigenschaften und Inhalt.
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
+// [Basis] Mögliche Varianten.
 type Variant = 'solid' | 'accent' | 'ghost' | 'danger';
 
+// [Basis] Eingaben: Variante, Symbol, volle Breite, ganz runde Form und alle üblichen Button-
+// Eigenschaften.
 interface PrimaryButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   icon?: ReactNode;
@@ -9,6 +19,7 @@ interface PrimaryButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   pill?: boolean;
 }
 
+// [Basis] Styling je Variante (Farben, Schatten, Hover).
 const variantClasses: Record<Variant, string> = {
   solid:
     'text-white bg-gradient-to-br from-primary to-primary-dark shadow-[0_10px_25px_rgba(37,99,235,0.35)] hover:brightness-110 active:brightness-95',
@@ -18,6 +29,7 @@ const variantClasses: Record<Variant, string> = {
   danger: 'text-danger bg-transparent hover:bg-danger/10',
 };
 
+// [Basis] Baustein für den Knopf: Grundform plus Variante, dann Symbol und Text.
 export function PrimaryButton({
   variant = 'solid',
   icon,

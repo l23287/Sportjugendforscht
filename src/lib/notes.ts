@@ -1,13 +1,21 @@
-// C13: Regeln für Notizen zu Übungen (Ausführung → Plandetail).
+// ====================================================================================================
+// Datei: src/lib/notes.ts
+// Zweck: Regeln für Notizen zu Übungen: Länge, Prüfung, Sortierung, sicheres Einlesen.
+// Chunks in dieser Datei: C13
+// ====================================================================================================
+
+// [C13] Regeln für Notizen zu Übungen (Ausführung → Plandetail).
 import type { ExerciseNote } from '../types';
 
+// [C13] Höchstlänge einer Notiz.
 export const MAX_NOTE_LENGTH = 500;
 
-/** C13: Text bereinigen – Ränder trimmen, Zeilenumbrüche bleiben erhalten (Notizen dürfen mehrzeilig sein). */
+/** [C13] Text bereinigen – Ränder trimmen, Zeilenumbrüche bleiben erhalten (Notizen dürfen mehrzeilig sein). */
 export function cleanNoteText(text: string): string {
   return text.replace(/\r\n/g, '\n').trim();
 }
 
+// [C13] Prüft eine Notiz; liefert eine Fehlermeldung oder null.
 export function validateNoteText(text: string): string | null {
   const cleaned = cleanNoteText(text);
   if (!cleaned) return 'Die Notiz ist leer.';
@@ -15,14 +23,14 @@ export function validateNoteText(text: string): string | null {
   return null;
 }
 
-/** C13: Notizen einer Übung in einem Plan, neueste zuerst. */
+/** [C13] Notizen einer Übung in einem Plan, neueste zuerst. */
 export function notesForExercise(notes: ExerciseNote[], planId: string, exerciseId: string): ExerciseNote[] {
   return notes
     .filter((n) => n.planId === planId && n.exerciseId === exerciseId)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-/** C13: Gespeicherte Notizen defensiv einlesen (ungültige verwerfen, zu lange kürzen). */
+/** [C13] Gespeicherte Notizen defensiv einlesen (ungültige verwerfen, zu lange kürzen). */
 export function sanitizeNotes(value: unknown): ExerciseNote[] {
   if (!Array.isArray(value)) return [];
   const result: ExerciseNote[] = [];

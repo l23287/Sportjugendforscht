@@ -1,45 +1,59 @@
+// ====================================================================================================
+// Datei: src/components/Timer.tsx
+// Zweck: Countdown-Timer für eine Übung (Vollbild-Dialog) mit Pause, Neustart, „Als erledigt“ und Notiz.
+// Chunks in dieser Datei: Basis · C4 · C11 · C13 · C14
+// ====================================================================================================
+
+// [C4 · C11 · C14] React-Bausteine und Symbole.
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Pause, Play, RotateCcw, X } from 'lucide-react';
-// C4: formatDuration für die Gesamtdauer in Uhrform.
+// [C4] formatDuration für die Gesamtdauer in Uhrform.
 import { formatCountdown, formatDuration } from '../lib/time';
+// [Basis · C11 · C13] App-Daten (für das Protokoll).
 import { useAppData } from '../context/AppDataContext';
-// C13: Notiz während der Ausführung (wird bei jedem Schließen automatisch gespeichert).
+// [C13] Notiz während der Ausführung (wird bei jedem Schließen automatisch gespeichert).
 import { useExecutionNote } from '../hooks/useExecutionNote';
 import { ExecutionNote } from './ExecutionNote';
 import type { Exercise } from '../types';
 
+// [Basis · C11] Eingaben: Übung, Plan und Schließen-Funktion.
 interface TimerProps {
   exercise: Exercise;
-  /** C11: Plan, aus dem die Übung gestartet wurde (für das Protokoll). */
+  /** [C11] Plan, aus dem die Übung gestartet wurde (für das Protokoll). */
   planId?: string | null;
   onClose: () => void;
 }
 
+// [C11 · C13] Der Timer.
 export function Timer({ exercise, planId = null, onClose }: TimerProps) {
-  // C11: Abgelaufene Übung als beendet protokollieren – Grundlage für den Flammenstreak (C14).
+  // [C11] Abgelaufene Übung als beendet protokollieren – Grundlage für den Flammenstreak (C14).
   const { logExerciseCompleted } = useAppData();
-  // C13: Notiz-Entwurf; handleClose speichert ihn auf JEDEM Schließweg, bevor der Dialog schließt.
+  // [C13] Notiz-Entwurf; handleClose speichert ihn auf JEDEM Schließweg, bevor der Dialog schließt.
   const note = useExecutionNote(planId, exercise.id);
+  // [C4 · C13] Schließen: Notiz speichern, dann Dialog zu.
   const handleClose = () => {
     note.save();
     onClose();
   };
-  // C13: Escape am Fenster ruft immer die AKTUELLE Schließ-Funktion (mit aktuellem Notiz-Entwurf) auf,
+  // [C13] Escape am Fenster ruft immer die AKTUELLE Schließ-Funktion (mit aktuellem Notiz-Entwurf) auf,
   //      ohne die Tastatur-Abfrage bei jedem Neuzeichnen neu anzumelden.
   const closeRef = useRef(handleClose);
   useEffect(() => {
     closeRef.current = handleClose;
   });
-  // C4: Dauer liegt bereits sekundengenau vor (vorher Minuten × 60).
+  // [C4] Dauer liegt bereits sekundengenau vor (vorher Minuten × 60).
   const totalSeconds = exercise.durationSeconds;
+  // [Basis] Restzeit in Sekunden und ob der Timer läuft.
   const [remaining, setRemaining] = useState(totalSeconds);
   const [running, setRunning] = useState(true);
 
+  // [Basis] Neue Übung → Timer zurücksetzen und starten.
   useEffect(() => {
     setRemaining(totalSeconds);
     setRunning(true);
   }, [exercise.id, totalSeconds]);
 
+  // [Basis] Jede Sekunde herunterzählen; bei 0 anhalten.
   useEffect(() => {
     if (!running) return undefined;
     const intervalId = window.setInterval(() => {
@@ -54,6 +68,7 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
     return () => window.clearInterval(intervalId);
   }, [running]);
 
+  // [Basis · C11 · C13] Escape schließt den Timer.
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') closeRef.current();
@@ -64,7 +79,7 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
 
   const isDone = remaining === 0;
 
-  // C11: Genau ein Eintrag pro abgelaufenem Durchlauf (nach „Neu starten“ wieder möglich). Die Merk-Variable
+  // [C11] Genau ein Eintrag pro abgelaufenem Durchlauf (nach „Neu starten“ wieder möglich). Die Merk-Variable
   //      verhindert Doppeleinträge, wenn sich andere Abhängigkeiten ändern.
   const loggedRun = useRef(false);
   useEffect(() => {
@@ -77,15 +92,18 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
       logExerciseCompleted(exercise.id, planId, null);
     }
   }, [isDone, totalSeconds, exercise.id, planId, logExerciseCompleted]);
+  // [Basis] Fortschritt (0–1) und Umfang des Kreises für den Ring.
   const progress = totalSeconds === 0 ? 1 : 1 - remaining / totalSeconds;
   const circumference = 2 * Math.PI * 45;
 
   return (
+    // [Basis · C13] Dunkler Hintergrund; Klick daneben schließt.
     <div
       className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={handleClose}
       role="presentation"
     >
+      {/* [Basis] Dialogkarte (Klicks darin schließen nicht). */}
       <div
         className="relative w-full max-w-sm rounded-3xl border border-border bg-surface p-8 text-center"
         onClick={(event) => event.stopPropagation()}
@@ -93,6 +111,7 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
         aria-modal="true"
         aria-label={`Timer für ${exercise.name}`}
       >
+        {/* [Basis · C13] Schließen-Kreuz. */}
         <button
           type="button"
           onClick={handleClose}
@@ -102,9 +121,11 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
           <X size={16} />
         </button>
 
+        {/* [Basis] Name der Übung. */}
         <p className="text-sm font-medium text-muted-2">Übung</p>
         <h3 className="mt-1 px-6 font-display text-xl font-bold text-ink">{exercise.name}</h3>
 
+        {/* [Basis] Fortschrittsring mit Restzeit in der Mitte. */}
         <div className="relative mx-auto my-8 flex h-56 w-56 items-center justify-center">
           <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90">
             <circle cx="50" cy="50" r="45" fill="none" stroke="var(--color-surface-2)" strokeWidth="8" />
@@ -132,12 +153,14 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
           </span>
         </div>
 
+        {/* [Basis · C4] Fertig-Meldung oder Gesamtdauer. */}
         {isDone ? (
           <p className="mb-6 font-semibold text-accent">Übung abgeschlossen! 🎉</p>
         ) : (
           <p className="mb-6 text-sm text-muted">Gesamtdauer: {formatDuration(exercise.durationSeconds) /* C4 */}</p>
         )}
 
+        {/* [Basis · C13 · C14] Neu starten bzw. Pause/Fortsetzen, daneben Schließen. */}
         <div className="flex gap-3">
           {isDone ? (
             <button
@@ -170,7 +193,7 @@ export function Timer({ exercise, planId = null, onClose }: TimerProps) {
           </button>
         </div>
 
-        {/* C13: Notiz zur Übung – erscheint später im Plandetail.
+        {/* [C13] Notiz zur Übung – erscheint später im Plandetail.
             C14: Davor „Als erledigt markieren“ in derselben Reihe – im Training endet eine Übung oft vor dem Countdown.
             Setzt den Timer auf 0; dadurch wird die Übung genau wie bei Ablauf einmal protokolliert (zählt für den Streak). */}
         <ExecutionNote

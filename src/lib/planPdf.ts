@@ -1,9 +1,17 @@
-// C16: Trainingsplan als PDF (A4 hochkant) – komplett im Browser erzeugt, nichts wird hochgeladen.
+// ====================================================================================================
+// Datei: src/lib/planPdf.ts
+// Zweck: Erzeugt einen Trainingsplan als druckfreundliche A4-PDF direkt im Browser.
+// Chunks in dieser Datei: C16
+// ====================================================================================================
+
+// [C16] Trainingsplan als PDF (A4 hochkant) – komplett im Browser erzeugt, nichts wird hochgeladen.
 // Bewusst ein PAPIER-Layout statt App-Design (Abstimmung im Team): weißer Grund, dunkle Schrift, wenig Farbe –
 // gut lesbar, tintensparend, zum Aushängen oder Verteilen. Farbakzente nur: TrainerPro-Blau im Kopf und ein schmaler
 // Streifen in der Sportfarbe (Emojis kann die PDF-Standardschrift nicht darstellen).
 // jsPDF wird erst beim Antippen nachgeladen (dynamischer Import) – der App-Start bleibt unverändert schnell.
+// [C16] Nur der Typ von jsPDF (die Bibliothek selbst wird später nachgeladen).
 import type { jsPDF as JsPDF } from 'jspdf';
+// [C16] Datentypen und Helfer.
 import type { Exercise, Sport, TrainingPlan } from '../types';
 import { formatDate, formatDuration } from './time';
 import { summarizeStrength } from './strength';
@@ -11,11 +19,12 @@ import { describeRecurrence, weekdayOf, WEEKDAY_SHORT } from './recurrence';
 import { getPlanSchedule } from './planStatus';
 import { todayKey } from './dateKey';
 
+// [C16] Was zum Erzeugen gebraucht wird.
 export interface PlanPdfInput {
   plan: TrainingPlan;
   exercises: Exercise[];
   sport: Pick<Sport, 'name' | 'color'>;
-  /** C9: Trainer-Funktionen – ausgeschaltete Angaben erscheinen auch im PDF nicht. */
+  /** [C9] Trainer-Funktionen – ausgeschaltete Angaben erscheinen auch im PDF nicht. */
   showTargetGroup: boolean;
   showDifficulty: boolean;
 }
@@ -35,11 +44,12 @@ const HEAD_BG: RGB = [241, 245, 249];
 const BLUE: RGB = [37, 99, 235];
 type RGB = [number, number, number];
 
+// [C16] Umrechnung Punkt → Millimeter und Zeilenhöhe zu einer Schriftgröße.
 const PT_TO_MM = 0.3528;
 const lineHeight = (pt: number) => pt * PT_TO_MM * 1.35;
 
 /**
- * C16: Die PDF-Standardschrift (Helvetica, WinAnsi) kennt Umlaute, ß, „“, – und ·, aber keine Emojis oder Pfeile.
+ * [C16] Die PDF-Standardschrift (Helvetica, WinAnsi) kennt Umlaute, ß, „“, – und ·, aber keine Emojis oder Pfeile.
  * Bekannte Zeichen werden ersetzt, alles andere Nicht-Darstellbare entfernt – sonst erschiene Zeichensalat.
  */
 export function pdfText(text: string): string {
@@ -64,7 +74,7 @@ export function pdfText(text: string): string {
     .trim();
 }
 
-/** C16: Dateiname aus Planname und (nächstem) Termin, nur unproblematische ASCII-Zeichen. */
+/** [C16] Dateiname aus Planname und (nächstem) Termin, nur unproblematische ASCII-Zeichen. */
 export function planPdfFileName(plan: Pick<TrainingPlan, 'name' | 'date' | 'recurrence'>, today: string = todayKey()): string {
   const base =
     plan.name
@@ -79,6 +89,7 @@ export function planPdfFileName(plan: Pick<TrainingPlan, 'name' | 'date' | 'recu
   return date ? `${base}_${date}.pdf` : `${base}.pdf`;
 }
 
+// [C16] Farbe „#rrggbb“ in RGB-Zahlen umwandeln (ungültig → Blau).
 function hexToRgb(hex: string): RGB {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return BLUE;
@@ -86,9 +97,10 @@ function hexToRgb(hex: string): RGB {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
+// [C16] Datum mit Wochentag, z. B. „Mo, 21.12.2026“.
 const longDate = (key: string) => `${WEEKDAY_SHORT[weekdayOf(key)]}, ${formatDate(key)}`;
 
-/** C16: Eckdaten des Plans als Bezeichnung/Wert-Paare (leere werden weggelassen). */
+/** [C16] Eckdaten des Plans als Bezeichnung/Wert-Paare (leere werden weggelassen). */
 export function planPdfFacts(input: PlanPdfInput, today: string = todayKey()): [string, string][] {
   const { plan, exercises, showTargetGroup } = input;
   const facts: [string, string][] = [];
@@ -108,6 +120,7 @@ export function planPdfFacts(input: PlanPdfInput, today: string = todayKey()): [
   return facts;
 }
 
+// [C16] jsPDF erst jetzt laden, Dokument bauen und als Datei speichern.
 export async function downloadPlanPdf(input: PlanPdfInput): Promise<void> {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -115,10 +128,11 @@ export async function downloadPlanPdf(input: PlanPdfInput): Promise<void> {
   doc.save(planPdfFileName(input.plan));
 }
 
-/** C16: Baut das Dokument (getrennt vom Speichern – so auch testbar). */
+/** [C16] Baut das Dokument (getrennt vom Speichern – so auch testbar). */
 export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
   const { plan, exercises, sport, showDifficulty } = input;
   const today = todayKey();
+  // [C16] Kleine Helfer: Textfarbe, Schrift setzen, Text umbrechen.
   const setColor = (c: RGB) => doc.setTextColor(c[0], c[1], c[2]);
   const font = (size: number, style: 'normal' | 'bold' = 'normal', color: RGB = INK) => {
     doc.setFont('helvetica', style);
@@ -126,6 +140,7 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
     setColor(color);
   };
   const wrap = (text: string, width: number) => doc.splitTextToSize(pdfText(text), width) as string[];
+  // [C16] Metadaten der PDF.
   doc.setProperties({ title: pdfText(plan.name), subject: `Trainingsplan ${pdfText(sport.name)}`, creator: 'TrainerPro' });
 
   // ---- Kopf ------------------------------------------------------------------------------------------------------
@@ -146,6 +161,7 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
   doc.rect(MARGIN, y, CONTENT_W, 1.2, 'F');
   y += 9;
 
+  // [C16] Planname groß (bei Bedarf mehrzeilig).
   font(22, 'bold');
   for (const line of wrap(plan.name, CONTENT_W)) {
     doc.text(line, MARGIN, y);
@@ -164,6 +180,7 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
     y += lines.length * lineHeight(9.5) + 1.2;
   }
 
+  // [C16] Beschreibung (mit Seitenumbruch bei Bedarf).
   if (plan.description.trim()) {
     y += 2;
     font(10, 'normal', MUTED);
@@ -189,12 +206,14 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
   const colLevel = PAGE_W - MARGIN - levelW;
   const nameW = colDur - colName - 4;
 
+  // [C16] Häkchen-Symbol im Tabellenkopf.
   const drawCheckIcon = (x: number, yy: number) => {
     doc.setDrawColor(MUTED[0], MUTED[1], MUTED[2]);
     doc.setLineWidth(0.4);
     doc.line(x, yy, x + 1.2, yy + 1.2);
     doc.line(x + 1.2, yy + 1.2, x + 3.4, yy - 1.4);
   };
+  // [C16] Tabellenkopf zeichnen.
   const drawHeader = () => {
     doc.setFillColor(HEAD_BG[0], HEAD_BG[1], HEAD_BG[2]);
     doc.rect(MARGIN, y, CONTENT_W, 8, 'F');
@@ -207,6 +226,7 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
     y += 8;
   };
 
+  // [C16] Keine Übungen → Hinweis, sonst Tabelle.
   if (exercises.length === 0) {
     font(10, 'normal', MUTED);
     doc.text('Dieser Plan enthält noch keine Übungen.', MARGIN, y + 4);
@@ -228,6 +248,7 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
       const detailCount = details.reduce((n, d) => n + d.lines.length, 0);
       const rowH = 4 + nameLines.length * lineHeight(10.5) + detailCount * lineHeight(8.5) + (detailCount ? 1 : 0) + 2.5;
 
+      // [C16] Passt die Zeile nicht mehr auf die Seite → neue Seite.
       if (y + rowH > BOTTOM_LIMIT) {
         doc.addPage();
         y = MARGIN;
@@ -242,6 +263,7 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
       doc.setDrawColor(LIGHT[0], LIGHT[1], LIGHT[2]);
       doc.setLineWidth(0.35);
       doc.roundedRect(colCheck + 1, top + 3, 4.2, 4.2, 0.8, 0.8, 'S');
+      // [C16] Nummer, Name und Details der Übung.
       font(10, 'bold', MUTED);
       doc.text(`${index + 1}.`, colNr, top + 6.5);
       font(10.5, 'bold', INK);
@@ -258,12 +280,14 @@ export function buildPlanPdf(doc: JsPDF, input: PlanPdfInput): void {
           ty += lineHeight(8.5);
         }
       }
+      // [C16] Dauer und ggf. Niveau.
       font(10, 'normal', INK);
       doc.text(pdfText(formatDuration(exercise.durationSeconds)), colDur, top + 6.5);
       if (showDifficulty) {
         font(9, 'normal', MUTED);
         doc.text(exercise.difficulty ? pdfText(exercise.difficulty) : '–', colLevel, top + 6.5);
       }
+      // [C16] Trennlinie unter der Zeile.
       y = top + rowH;
       doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
       doc.setLineWidth(0.3);

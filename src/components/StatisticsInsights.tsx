@@ -1,6 +1,14 @@
-// C14: Neue Statistik-Bereiche („markante Werte“) für die aktive Sportart. Alle im bestehenden Statistik-Stil:
+// ====================================================================================================
+// Datei: src/components/StatisticsInsights.tsx
+// Zweck: Karten der erweiterten Statistik: Zeiträume, Planerfüllung, Kernziele, Bestwerte, lange nicht
+// trainiert.
+// Chunks in dieser Datei: C14 · C14a
+// ====================================================================================================
+
+// [C14] Neue Statistik-Bereiche („markante Werte“) für die aktive Sportart. Alle im bestehenden Statistik-Stil:
 // Kacheln wie StatTile, Karten mit h2 wie „Meist genutzte Übungen“, Fortschrittsbalken wie „Übungen nach
 // Schwierigkeitsgrad“. Blau bleibt die Farbe der Kennzahlen – Orange gehört nur dem Streak.
+// [C14] Typen, Symbole, Kachel-Baustein und Formatierungs-Helfer.
 import type { ReactNode } from 'react';
 import { CalendarCheck, Clock, Hourglass, Target, Timer as TimerIcon, TrendingUp, Trophy } from 'lucide-react';
 import { StatTile } from './StatTile';
@@ -10,8 +18,10 @@ import { formatWeight } from '../lib/strength';
 import type { GymProgress, StaleResult, StopwatchBest } from '../lib/insights';
 import { PLAN_STATUS_META } from '../lib/planStatus';
 
+// [C14] Gemeinsamer Kartenstil.
 const cardClass = 'flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5';
 
+// [C14] Kartenüberschrift mit Symbol und optionalem Zusatz rechts.
 function CardTitle({ icon, children, aside }: { icon: ReactNode; children: ReactNode; aside?: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3">
@@ -26,6 +36,7 @@ function CardTitle({ icon, children, aside }: { icon: ReactNode; children: React
   );
 }
 
+// [C14] Gestrichelter Hinweis, wenn noch keine Daten da sind.
 function EmptyLine({ children }: { children: ReactNode }) {
   return <p className="rounded-2xl border border-dashed border-border px-4 py-3 text-sm text-muted">{children}</p>;
 }
@@ -38,7 +49,7 @@ export function PeriodTiles({
   week: { count: number; seconds: number };
   month: { count: number; seconds: number };
 }) {
-  // C14: Kurze Beschriftungen – zweispaltig auf dem Handy ohne Umbruch.
+  // [C14] Kurze Beschriftungen – zweispaltig auf dem Handy ohne Umbruch.
   return (
     <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
       <StatTile icon={<CalendarCheck size={20} />} label="Übungen · Woche" value={week.count} />
@@ -59,10 +70,12 @@ export function PlanFulfillmentCard({
   fulfilled: number;
   sinceLabel: string | null;
 }) {
+  // [C14] Anteil gehaltener Termine in Prozent.
   const percent = scheduled === 0 ? 0 : Math.round((fulfilled / scheduled) * 100);
   return (
     <section className={cardClass} aria-label="Planerfüllung">
       <CardTitle icon={<CalendarCheck size={18} />}>Planerfüllung</CardTitle>
+      {/* [C14] Noch kein Verlauf / keine Termine / Ergebnis mit Balken. */}
       {sinceLabel === null ? (
         <EmptyLine>Sobald du Übungen aus geplanten Terminen beendest, siehst du hier, wie viele Termine du gehalten hast.</EmptyLine>
       ) : scheduled === 0 ? (
@@ -94,11 +107,12 @@ export function GoalsCard({ achieved, total }: { achieved: number; total: number
         <EmptyLine>Noch keine Kernziele festgelegt (Einstellungen › Kernziele).</EmptyLine>
       ) : (
         <>
+          {/* [C14] Anzahl erreichter Kernziele. */}
           <p className="font-display text-3xl font-extrabold text-ink">
             {achieved} von {total}
             <span className="ml-2 font-sans text-sm font-medium text-muted">erreicht</span>
           </p>
-          {/* C14: Je Ziel ein Segment – erreicht in der „Erreicht“-Farbe aus C8. */}
+          {/* [C14] Je Ziel ein Segment – erreicht in der „Erreicht“-Farbe aus C8. */}
           <div className="flex gap-1.5" aria-hidden="true">
             {Array.from({ length: total }, (_, i) => (
               <span key={i} className={`h-3 flex-1 rounded-full ${i < achieved ? 'bg-accent' : 'bg-bg-soft'}`} />
@@ -112,6 +126,7 @@ export function GoalsCard({ achieved, total }: { achieved: number; total: number
 
 /** C14 (5 + 6): Persönliche Bestwerte – Stoppuhr je Name, bei Gym Maximalgewicht und Steigerung je Übung. */
 export function BestsCard({ stopwatch, gym, showGym }: { stopwatch: StopwatchBest[]; gym: GymProgress[]; showGym: boolean }) {
+  // [C14] Leer, wenn es weder Stoppuhr- noch (bei Gym) Gewichtswerte gibt.
   const empty = stopwatch.length === 0 && (!showGym || gym.length === 0);
   return (
     <section className={cardClass} aria-label="Persönliche Bestwerte">
@@ -124,6 +139,7 @@ export function BestsCard({ stopwatch, gym, showGym }: { stopwatch: StopwatchBes
         </EmptyLine>
       ) : (
         <div className="flex flex-col gap-4">
+          {/* [C14] Gym: je Übung Steigerung und Bestwert. */}
           {showGym && gym.length > 0 && (
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-2">Gewichte</p>
@@ -141,6 +157,7 @@ export function BestsCard({ stopwatch, gym, showGym }: { stopwatch: StopwatchBes
                             : `${formatWeight(g.firstKg)} → ${formatWeight(g.lastKg)} · ${g.sessions} Ausführungen`}
                         </span>
                       </span>
+                      {/* [C14] Abzeichen mit der Gewichtsänderung (+ / −). */}
                       {g.sessions >= 2 && delta !== 0 && (
                         <span
                           className={`inline-flex shrink-0 items-center gap-1 rounded-2xl px-2.5 py-0.5 text-xs font-semibold ${
@@ -152,6 +169,7 @@ export function BestsCard({ stopwatch, gym, showGym }: { stopwatch: StopwatchBes
                           {formatWeight(Math.abs(delta))}
                         </span>
                       )}
+                      {/* [C14] Bestwert rechts. */}
                       <span className="shrink-0 text-right">
                         <span className="block font-display text-lg font-extrabold tabular-nums text-ink">{formatWeight(g.bestKg)}</span>
                         <span className="block text-[11px] text-muted-2">Bestwert</span>
@@ -162,6 +180,7 @@ export function BestsCard({ stopwatch, gym, showGym }: { stopwatch: StopwatchBes
               </ul>
             </div>
           )}
+          {/* [C14 · C14a] Stoppuhr: Bestzeit je Name. */}
           {stopwatch.length > 0 && (
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-2">Stoppuhr</p>
@@ -189,8 +208,9 @@ export function BestsCard({ stopwatch, gym, showGym }: { stopwatch: StopwatchBes
 export function StaleCard({ result }: { result: StaleResult }) {
   return (
     <section className={cardClass} aria-label="Übungen lange nicht trainiert">
-      {/* C14a: Titel nennt jetzt ausdrücklich „Übungen“ (Abstimmung im Team). */}
+      {/* [C14a] Titel nennt jetzt ausdrücklich „Übungen“ (Abstimmung im Team). */}
       <CardTitle icon={<Hourglass size={18} />}>Übungen lange nicht trainiert</CardTitle>
+      {/* [C14] Noch zu wenig Verlauf / alles trainiert / Liste der Übungen. */}
       {!result.available ? (
         <EmptyLine>
           {result.availableFrom
@@ -209,7 +229,7 @@ export function StaleCard({ result }: { result: StaleResult }) {
                   {lastDone ? `Zuletzt am ${formatDate(lastDone)}` : 'Noch nie beendet'}
                 </span>
               </span>
-              {/* C14: neutral grau wie „Vergangen“ (C6a) – ein Hinweis, kein Fehler. */}
+              {/* [C14] neutral grau wie „Vergangen“ (C6a) – ein Hinweis, kein Fehler. */}
               <span className={`shrink-0 rounded-2xl px-2.5 py-0.5 text-xs font-semibold ${PLAN_STATUS_META.vergangen.badgeClass}`}>
                 {daysSince} Tage
               </span>

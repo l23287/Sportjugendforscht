@@ -1,17 +1,25 @@
-// C8: Neue Komponente – Kernziele auf der Startseite (Trainingspläne).
+// ====================================================================================================
+// Datei: src/components/CoreGoalsPanel.tsx
+// Zweck: Kernziele auf der Startseite: Liste zum Abhaken, Link zu den Einstellungen.
+// Chunks in dieser Datei: C8
+// ====================================================================================================
+
+// [C8] Neue Komponente – Kernziele auf der Startseite (Trainingspläne).
 // Flache Kacheln (am Handy untereinander, ab sm nebeneinander), damit die Pläne nicht weit nach unten rutschen.
 // Abhaken direkt hier; Festlegen/Bearbeiten in den Einstellungen.
+// [C8] Router-Link, Symbole, App-Daten, aktive Sportart und Ziel-Abzeichen.
 import { Link } from 'react-router-dom';
 import { Check, Target } from 'lucide-react';
 import { useAppData } from '../context/AppDataContext';
 import { useSport } from '../context/SportContext';
 import { CoreGoalBadge } from './CoreGoalBadge';
 
+// [C8] Baustein für den Bereich; Ziele der aktiven Sportart.
 export function CoreGoalsPanel() {
   const { goals, toggleGoalAchieved } = useAppData();
   const { sport } = useSport();
 
-  // C8: Ohne Kernziele ein dezenter Hinweis mit Link (Abstimmung im Team) – gleicher gestrichelter Stil wie andere
+  // [C8] Ohne Kernziele ein dezenter Hinweis mit Link (Abstimmung im Team) – gleicher gestrichelter Stil wie andere
   // leere Zustände, aber nur eine Zeile hoch.
   if (goals.length === 0) {
     return (
@@ -25,6 +33,7 @@ export function CoreGoalsPanel() {
     );
   }
 
+  // [C8] Mit Zielen: Überschrift, Link „Bearbeiten“ und die Zielliste.
   return (
     <section aria-labelledby="core-goals-title" className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
@@ -35,6 +44,7 @@ export function CoreGoalsPanel() {
           Bearbeiten
         </Link>
       </div>
+      {/* [C8] Je nach Anzahl ein-, zwei- oder dreispaltig. */}
       <ol className={`grid grid-cols-1 gap-3 ${goals.length > 1 ? 'sm:grid-cols-2' : ''} ${goals.length > 2 ? 'xl:grid-cols-3' : ''}`}>
         {goals.map((goal, index) => (
           <li
@@ -43,7 +53,7 @@ export function CoreGoalsPanel() {
               goal.achieved ? 'border-accent/40' : 'border-border'
             }`}
           >
-            {/* C8: Nummer = Rangfolge; Klick hakt ab. Erreicht = gefüllter Akzent-Kreis mit Häkchen. */}
+            {/* [C8] Nummer = Rangfolge; Klick hakt ab. Erreicht = gefüllter Akzent-Kreis mit Häkchen. */}
             <button
               type="button"
               onClick={() => toggleGoalAchieved(goal.id)}
@@ -65,6 +75,7 @@ export function CoreGoalsPanel() {
                 </>
               )}
             </button>
+            {/* [C8] Zieltext und Abzeichen (Datum oder „Erreicht“). */}
             <div className="min-w-0 flex-1">
               <p className={`break-words text-sm font-semibold leading-snug ${goal.achieved ? 'text-muted' : 'text-ink'}`}>
                 {goal.text}

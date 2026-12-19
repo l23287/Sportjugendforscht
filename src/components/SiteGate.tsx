@@ -1,15 +1,26 @@
+// ====================================================================================================
+// Datei: src/components/SiteGate.tsx
+// Zweck: Passwort-Sperre vor der ganzen App: erst nach richtigem Passwort wird die App gezeigt.
+// Chunks in dieser Datei: Basis
+// ====================================================================================================
+
+// [Basis] React-Bausteine und Symbol.
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Lock } from 'lucide-react';
+// [Basis] Bausteine der Anmeldeseite.
 import { PrimaryButton } from './PrimaryButton';
 import { BlobBackground } from './BlobBackground';
 import { TrainerProLockup } from './Logo';
 import { ImpressumDialog } from './ImpressumDialog';
 import { DatenschutzDialog } from './DatenschutzDialog';
+// [Basis] Formular-Stile, Hash-Funktion und der gespeicherte Passwort-Hash.
 import { inputClass, labelClass } from '../lib/formStyles';
 import { hashPassword } from '../lib/password';
 import { SITE_PASSWORD_HASH } from '../lib/siteGate';
 
+// [Basis] Sperre: zeigt `children` (die App) erst nach Freischaltung.
 export function SiteGate({ children }: { children: ReactNode }) {
+  // [Basis] Zustände: freigeschaltet, Eingabe, Fehlertext, Prüfung läuft, offene Dialoge.
   const [unlocked, setUnlocked] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -17,8 +28,10 @@ export function SiteGate({ children }: { children: ReactNode }) {
   const [impressumOpen, setImpressumOpen] = useState(false);
   const [datenschutzOpen, setDatenschutzOpen] = useState(false);
 
+  // [Basis] Schon freigeschaltet → direkt die App.
   if (unlocked) return <>{children}</>;
 
+  // [Basis] Formular absenden: Passwort hashen und mit dem gespeicherten Hash vergleichen.
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!password) {
@@ -35,11 +48,13 @@ export function SiteGate({ children }: { children: ReactNode }) {
     setUnlocked(true);
   }
 
+  // [Basis] Anmeldeseite.
   return (
     <div className="relative flex min-h-dvh flex-col px-6 py-6">
       <BlobBackground />
 
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
+        {/* [Basis] Logo, Schloss-Symbol, Überschrift und Hinweis. */}
         <div className="mb-8">
           <TrainerProLockup />
         </div>
@@ -51,6 +66,7 @@ export function SiteGate({ children }: { children: ReactNode }) {
           Dies ist eine private Website. Bitte gib das Zugangspasswort ein.
         </p>
 
+        {/* [Basis] Passwort-Formular. */}
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
           <div>
             <label className={labelClass} htmlFor="site-gate-password">
@@ -68,6 +84,7 @@ export function SiteGate({ children }: { children: ReactNode }) {
             />
           </div>
 
+          {/* [Basis] Fehlermeldung (leer oder falsch). */}
           {error && <p className="text-sm font-medium text-danger">{error}</p>}
 
           <PrimaryButton type="submit" fullWidth className="mt-2" disabled={checking}>
@@ -75,6 +92,7 @@ export function SiteGate({ children }: { children: ReactNode }) {
           </PrimaryButton>
         </form>
 
+        {/* [Basis] Links zu Datenschutz und Impressum. */}
         <div className="mt-6 flex items-center justify-center gap-3 text-[11px] text-muted-2">
           <button type="button" onClick={() => setDatenschutzOpen(true)} className="underline-offset-2 hover:underline">
             Datenschutz
@@ -86,6 +104,7 @@ export function SiteGate({ children }: { children: ReactNode }) {
         </div>
       </div>
 
+      {/* [Basis] Die beiden Rechtstext-Dialoge. */}
       <DatenschutzDialog open={datenschutzOpen} onClose={() => setDatenschutzOpen(false)} />
       <ImpressumDialog open={impressumOpen} onClose={() => setImpressumOpen(false)} />
     </div>

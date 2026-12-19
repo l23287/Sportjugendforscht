@@ -1,13 +1,21 @@
-// C14: Erweiterte Kennzahlen je Sportart („markante Werte“). Alle Berechnungen aus vorhandenen Daten:
+// ====================================================================================================
+// Datei: src/lib/insights.ts
+// Zweck: Rechnet die erweiterten Kennzahlen der Statistik-Seite aus (Zeiträume, Planerfüllung, Bestwerte,
+// Fortschritt).
+// Chunks in dieser Datei: C14
+// ====================================================================================================
+
+// [C14] Erweiterte Kennzahlen je Sportart („markante Werte“). Alle Berechnungen aus vorhandenen Daten:
 // Abschluss-Protokoll (C11), Pläne/Termine (C6/C7), Stoppuhr-Werte (C12), Kernziele (C8).
 // Grundsatz „ehrlich“: Werte, für die der Verlauf noch zu kurz ist, werden nicht geschätzt, sondern als „noch nicht
 // verfügbar ab …“ ausgewiesen.
+// [C14] Datentypen und Datums-/Streak-Helfer.
 import type { Exercise, ExerciseLogEntry, StopwatchValue, TrainingPlan } from '../types';
 import type { DateKey } from './dateKey';
 import { addDays, daysBetween, occurrencesInRange } from './recurrence';
 import { isoToDateKey } from './streak';
 
-/** C14: Beendete Übungen und Trainingszeit (Summe der Übungsdauern) im Zeitraum [from, to]. */
+/** [C14] Beendete Übungen und Trainingszeit (Summe der Übungsdauern) im Zeitraum [from, to]. */
 export function periodSummary(
   log: ExerciseLogEntry[],
   exercises: Exercise[],
@@ -26,7 +34,7 @@ export function periodSummary(
 }
 
 /**
- * C14: Planerfüllung – geplante Termine (inkl. Wiederholungen, ohne ausgetragene) im Zeitraum gegenüber Terminen, an
+ * [C14] Planerfüllung – geplante Termine (inkl. Wiederholungen, ohne ausgetragene) im Zeitraum gegenüber Terminen, an
  * denen mindestens eine Übung DIESES Plans beendet wurde.
  */
 export function planFulfillment(
@@ -35,11 +43,13 @@ export function planFulfillment(
   from: DateKey,
   to: DateKey,
 ): { scheduled: number; fulfilled: number } {
+  // [C14] Erledigte Kombinationen „Plan|Tag“ merken.
   const done = new Set<string>();
   for (const entry of log) {
     const day = isoToDateKey(entry.completedAt);
     if (day && entry.planId) done.add(`${entry.planId}|${day}`);
   }
+  // [C14] Alle geplanten Termine zählen und prüfen, ob sie erledigt sind.
   let scheduled = 0;
   let fulfilled = 0;
   for (const plan of plans) {
@@ -51,13 +61,14 @@ export function planFulfillment(
   return { scheduled, fulfilled };
 }
 
+// [C14] Bestwert eines Stoppuhr-Namens.
 export interface StopwatchBest {
   name: string;
   ms: number;
   count: number;
 }
 
-/** C14: Stoppuhr-Bestwerte je Name (gleiche Namen zusammengefasst, Groß-/Kleinschreibung egal), schnellste zuerst. */
+/** [C14] Stoppuhr-Bestwerte je Name (gleiche Namen zusammengefasst, Groß-/Kleinschreibung egal), schnellste zuerst. */
 export function stopwatchBests(values: StopwatchValue[]): StopwatchBest[] {
   const groups = new Map<string, StopwatchBest>();
   for (const value of values) {
@@ -69,6 +80,7 @@ export function stopwatchBests(values: StopwatchValue[]): StopwatchBest[] {
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 }
 
+// [C14] Fortschritt einer Gym-Übung.
 export interface GymProgress {
   exerciseId: string;
   name: string;
@@ -81,8 +93,9 @@ export interface GymProgress {
   sessions: number;
 }
 
-/** C14: Gym – Bestwert und Steigerung je Übung aus den TATSÄCHLICH trainierten Gewichten (Protokoll, C11). */
+/** [C14] Gym – Bestwert und Steigerung je Übung aus den TATSÄCHLICH trainierten Gewichten (Protokoll, C11). */
 export function gymProgress(log: ExerciseLogEntry[], exercises: Exercise[]): GymProgress[] {
+  // [C14] Für jede Übung das höchste Gewicht je Ausführung sammeln.
   const byExercise = new Map<string, { at: string; maxKg: number }[]>();
   for (const entry of log) {
     if (!entry.sets || entry.sets.length === 0) continue;
@@ -91,6 +104,7 @@ export function gymProgress(log: ExerciseLogEntry[], exercises: Exercise[]): Gym
     list.push({ at: entry.completedAt, maxKg });
     byExercise.set(entry.exerciseId, list);
   }
+  // [C14] Je Übung erste, letzte und beste Ausführung bestimmen; größte Steigerung zuerst.
   const result: GymProgress[] = [];
   for (const [exerciseId, list] of byExercise) {
     const exercise = exercises.find((e) => e.id === exerciseId);
@@ -108,14 +122,16 @@ export function gymProgress(log: ExerciseLogEntry[], exercises: Exercise[]): Gym
   return result.sort((a, b) => b.lastKg - b.firstKg - (a.lastKg - a.firstKg) || a.name.localeCompare(b.name, 'de'));
 }
 
+// [C14] Ab wie vielen Tagen eine Übung als „lange nicht trainiert“ gilt.
 export const STALE_DAYS = 30;
 
+// [C14] Ergebnis: noch nicht verfügbar (mit Datum) oder Liste der Übungen.
 export type StaleResult =
   | { available: false; availableFrom: DateKey | null }
   | { available: true; items: { exercise: Exercise; lastDone: DateKey | null; daysSince: number }[] };
 
 /**
- * C14: „Lange nicht trainiert“ – Übungen, die seit über 30 Tagen nicht beendet wurden. Erst verfügbar, wenn der Verlauf
+ * [C14] „Lange nicht trainiert“ – Übungen, die seit über 30 Tagen nicht beendet wurden. Erst verfügbar, wenn der Verlauf
  * mindestens 30 Tage zurückreicht; sonst würden alle älteren Übungen fälschlich als „nie trainiert“ erscheinen.
  */
 export function staleExercises(
@@ -127,6 +143,7 @@ export function staleExercises(
   if (!start || daysBetween(start, today) < STALE_DAYS) {
     return { available: false, availableFrom: start ? addDays(start, STALE_DAYS) : null };
   }
+  // [C14] Letzte Ausführung je Übung.
   const lastDone = new Map<string, DateKey>();
   for (const entry of log) {
     const day = isoToDateKey(entry.completedAt);

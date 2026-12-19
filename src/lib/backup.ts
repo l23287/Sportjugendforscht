@@ -1,17 +1,26 @@
-// C20: Backup aller Daten als JSON-Datei – Export und Wiederherstellen (Abstimmung im Team).
+// ====================================================================================================
+// Datei: src/lib/backup.ts
+// Zweck: Backup: alle Daten als JSON-Datei exportieren, Dateien prüfen und wiederherstellen, Backup-
+// Hinweis berechnen.
+// Chunks in dieser Datei: C20
+// ====================================================================================================
+
+// [C20] Backup aller Daten als JSON-Datei – Export und Wiederherstellen (Abstimmung im Team).
 // • Enthalten: alle Trainingsdaten und Einstellungen ALLER Sportarten. Nicht enthalten: Momentzustände des Geräts
 //   (laufende Stoppuhr, weggeklickte Erinnerungen, „Einführung gesehen“, Datum des letzten Backups).
 // • Kopf mit App-Name, Format-Version und Exportdatum – spätere Versionen erkennen alte Backups.
 // • Wiederherstellen ERSETZT die aktuellen Daten. Die Datei wird vorher streng geprüft; danach lädt die App neu, damit die
 //   bestehenden Migrationen/Prüfungen beim Laden (C4, C5, C7, C11 …) auch für das Backup greifen.
 // • Alles bleibt auf dem Gerät – nichts wird hochgeladen.
+// [C20] Speicher- und Datums-Helfer.
 import { loadJSON, saveJSON } from './storage';
 import { toDateKey } from './dateKey';
 
+// [C20] Kennung und Format-Version im Dateikopf.
 export const BACKUP_APP = 'TrainerPro';
 export const BACKUP_FORMAT = 1;
 
-/** C20: Gespeicherte Schlüssel (ohne Präfix „trainerpro:“), die ins Backup gehören. */
+/** [C20] Gespeicherte Schlüssel (ohne Präfix „trainerpro:“), die ins Backup gehören. */
 export const BACKUP_KEYS = [
   'plans',
   'exercises',
@@ -24,9 +33,11 @@ export const BACKUP_KEYS = [
   'sportId',
   'trainerFeatures',
 ] as const;
+// [C20] Typ eines Schlüssels; LIST_KEYS = alle Schlüssel, die Listen enthalten.
 export type BackupKey = (typeof BACKUP_KEYS)[number];
 const LIST_KEYS = BACKUP_KEYS.filter((k) => k !== 'sportId' && k !== 'trainerFeatures');
 
+// [C20] Aufbau einer Backup-Datei.
 export interface BackupFile {
   app: typeof BACKUP_APP;
   format: number;
@@ -34,6 +45,7 @@ export interface BackupFile {
   data: Partial<Record<BackupKey, unknown>>;
 }
 
+// [C20] Anzahl je Datenart.
 export interface BackupCounts {
   sports: number;
   plans: number;
@@ -45,13 +57,16 @@ export interface BackupCounts {
   stopwatch: number;
 }
 
+// [C20] Speicher-Schlüssel: letztes Backup und Hinweis nach Wiederherstellen.
 const LAST_BACKUP_KEY = 'lastBackupAt';
 const RESTORED_KEY = 'backupRestoredFrom';
 
+// [C20] Hilfsfunktion: kein Array → leere Liste.
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 
-/** C20: Anzahl je Datenart – für die Übersicht in den Einstellungen und im Bestätigungsdialog. */
+/** [C20] Anzahl je Datenart – für die Übersicht in den Einstellungen und im Bestätigungsdialog. */
 export function countBackup(data: BackupFile['data']): BackupCounts {
+  // [C20] Sportarten zählen, die in Plänen oder Übungen vorkommen.
   const sportIds = new Set<string>();
   for (const key of ['plans', 'exercises'] as const) {
     for (const item of arr(data[key])) {
@@ -71,7 +86,7 @@ export function countBackup(data: BackupFile['data']): BackupCounts {
   };
 }
 
-/** C20: Lesbare Aufzählung („3 Sportarten · 12 Pläne · …“) – nur Datenarten, die vorkommen. */
+/** [C20] Lesbare Aufzählung („3 Sportarten · 12 Pläne · …“) – nur Datenarten, die vorkommen. */
 export function describeCounts(c: BackupCounts): string {
   const part = (n: number, one: string, many: string) => (n === 0 ? null : `${n} ${n === 1 ? one : many}`);
   const parts = [
@@ -87,7 +102,7 @@ export function describeCounts(c: BackupCounts): string {
   return parts.length ? parts.join(' · ') : 'Noch keine Daten';
 }
 
-/** C20: Aktuelle Daten aus dem Speicher als Backup-Objekt. */
+/** [C20] Aktuelle Daten aus dem Speicher als Backup-Objekt. */
 export function createBackup(now: Date = new Date()): BackupFile {
   const data: BackupFile['data'] = {};
   for (const key of BACKUP_KEYS) {
@@ -97,11 +112,13 @@ export function createBackup(now: Date = new Date()): BackupFile {
   return { app: BACKUP_APP, format: BACKUP_FORMAT, exportedAt: now.toISOString(), data };
 }
 
+// [C20] Dateiname mit Datum, z. B. TrainerPro-Backup_2026-12-19.json.
 export const backupFileName = (now: Date = new Date()) => `TrainerPro-Backup_${toDateKey(now)}.json`;
 
-/** C20: Backup als Datei herunterladen und das Datum merken. */
+/** [C20] Backup als Datei herunterladen und das Datum merken. */
 export function downloadBackup(now: Date = new Date()): void {
   const backup = createBackup(now);
+  // [C20] Datei im Browser erzeugen und über einen unsichtbaren Link herunterladen.
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -114,11 +131,13 @@ export function downloadBackup(now: Date = new Date()): void {
   saveJSON(LAST_BACKUP_KEY, now.toISOString());
 }
 
+// [C20] Datum des letzten Backups (oder null).
 export function lastBackupAt(): string | null {
   const v = loadJSON<unknown>(LAST_BACKUP_KEY, null);
   return typeof v === 'string' && !Number.isNaN(new Date(v).getTime()) ? v : null;
 }
 
+// [C20] Kleine Typ-Prüfungen.
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === 'string';
 
@@ -132,14 +151,16 @@ const ITEM_CHECKS: Partial<Record<BackupKey, (item: Record<string, unknown>) => 
 
 export type ParseResult = { ok: true; backup: BackupFile; counts: BackupCounts } | { ok: false; error: string };
 
-/** C20: Datei-Inhalt streng prüfen. Bei jedem Fehler wird NICHTS verändert. */
+/** [C20] Datei-Inhalt streng prüfen. Bei jedem Fehler wird NICHTS verändert. */
 export function parseBackup(text: string): ParseResult {
+  // [C20] Ist es überhaupt JSON?
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
     return { ok: false, error: 'Diese Datei ist kein TrainerPro-Backup (kein gültiges JSON).' };
   }
+  // [C20] Kopf prüfen: richtige App, nicht zu neue Version, gültiges Exportdatum.
   if (!isObj(raw) || raw.app !== BACKUP_APP || !isObj(raw.data)) {
     return { ok: false, error: 'Diese Datei ist kein TrainerPro-Backup.' };
   }
@@ -149,6 +170,7 @@ export function parseBackup(text: string): ParseResult {
   if (!isStr(raw.exportedAt) || Number.isNaN(new Date(raw.exportedAt).getTime())) {
     return { ok: false, error: 'Das Backup ist beschädigt (Exportdatum fehlt).' };
   }
+  // [C20] Jede Datenart einzeln prüfen und übernehmen.
   const data: BackupFile['data'] = {};
   for (const key of BACKUP_KEYS) {
     const value = raw.data[key];
@@ -170,10 +192,11 @@ export function parseBackup(text: string): ParseResult {
 }
 
 /**
- * C20: Backup einspielen – ersetzt ALLE Daten (fehlende Datenarten werden geleert). Danach muss die App neu laden,
+ * [C20] Backup einspielen – ersetzt ALLE Daten (fehlende Datenarten werden geleert). Danach muss die App neu laden,
  * damit alle Bereiche die Daten über ihre üblichen Prüfungen/Migrationen einlesen.
  */
 export function restoreBackup(backup: BackupFile): void {
+  // [C20] Jede Datenart löschen und – falls im Backup – neu schreiben.
   for (const key of BACKUP_KEYS) {
     try {
       localStorage.removeItem(`trainerpro:${key}`);
@@ -194,7 +217,7 @@ export function restoreBackup(backup: BackupFile): void {
   saveJSON(RESTORED_KEY, backup.exportedAt);
 }
 
-/** C20: Einmaliger Hinweis nach dem Neuladen („Backup vom … wiederhergestellt“). */
+/** [C20] Einmaliger Hinweis nach dem Neuladen („Backup vom … wiederhergestellt“). */
 export function takeRestoredNotice(): string | null {
   const v = loadJSON<unknown>(RESTORED_KEY, null);
   if (v === null) return null;
@@ -207,7 +230,7 @@ export function takeRestoredNotice(): string | null {
 }
 
 /**
- * C20: Backup-Hinweis auf der Startseite: nach 30 Tagen ohne Backup (oder seit den ersten Daten, wenn es noch keins
+ * [C20] Backup-Hinweis auf der Startseite: nach 30 Tagen ohne Backup (oder seit den ersten Daten, wenn es noch keins
  * gibt). „Später“ verschiebt ihn um 7 Tage.
  */
 export const BACKUP_REMINDER_DAYS = 30;
@@ -228,6 +251,7 @@ export function firstDataAt(): number | null {
   return first;
 }
 
+// [C20] Ist der Backup-Hinweis fällig? (nicht wenn „Später“ noch gilt)
 export function backupReminderDue(now: Date = new Date()): { due: boolean; daysSince: number | null } {
   const snoozed = loadJSON<unknown>(SNOOZE_KEY, null);
   if (isStr(snoozed) && new Date(snoozed).getTime() > now.getTime()) return { due: false, daysSince: null };
@@ -238,6 +262,7 @@ export function backupReminderDue(now: Date = new Date()): { due: boolean; daysS
   return { due: days >= BACKUP_REMINDER_DAYS, daysSince: last ? days : null };
 }
 
+// [C20] „Später“: Hinweis um 7 Tage verschieben.
 export function snoozeBackupReminder(now: Date = new Date()): void {
   saveJSON(SNOOZE_KEY, new Date(now.getTime() + BACKUP_SNOOZE_DAYS * 86_400_000).toISOString());
 }

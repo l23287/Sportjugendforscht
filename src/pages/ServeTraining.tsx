@@ -1,7 +1,16 @@
-// C3: Wird jetzt als Reiter im Übungsbereich angezeigt (/uebungen/aufschlagtraining) und nur bei Tischtennis
+// ====================================================================================================
+// Datei: src/pages/ServeTraining.tsx
+// Zweck: Reiter „Aufschlagtraining“ (nur Tischtennis): Ziel festlegen, Aufschläge bewerten, Ergebnis mit
+// Verlauf.
+// Chunks in dieser Datei: Basis · C3
+// ====================================================================================================
+
+// [C3] Wird jetzt als Reiter im Übungsbereich angezeigt (/uebungen/aufschlagtraining) und nur bei Tischtennis
 // (Schutz über ServeTrainingGuard). Inhalt und Ablauf der Phasen sind unverändert.
+// [Basis] React-Bausteine und Symbole.
 import { useMemo, useState } from 'react';
 import { Crosshair, Flag, Play, Ruler, Tag, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+// [Basis] App-Daten und Bausteine der Seite.
 import { useAppData } from '../context/AppDataContext';
 import { EmptyState } from '../components/EmptyState';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -11,17 +20,23 @@ import { StatTile } from '../components/StatTile';
 import { LineChart } from '../components/LineChart';
 import { ServeSessionCard } from '../components/ServeSessionCard';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+// [Basis] Auswertung, Formular-Stile und Datentypen.
 import { computeServeProgress, computeServeSessionSummary } from '../lib/serveStats';
 import { inputClass, labelClass } from '../lib/formStyles';
 import { SERVE_LENGTHS, SERVE_PLACEMENTS, type ServeLength, type ServePlacement, type ServeSession } from '../types';
 
+// [Basis] Phasen: Übersicht, Ziel festlegen, laufende Session, Ergebnis.
 type Phase = 'idle' | 'goal' | 'active' | 'results';
 
+// [Basis] Die Seite; schaltet zwischen den Phasen um.
 export function ServeTraining() {
+  // [Basis] Sessions und Funktionen zum Ändern.
   const { serveSessions, startServeSession, addServeAttempt, endServeSession, deleteServeSession } = useAppData();
 
+  // [Basis] Noch nicht beendete Session (höchstens eine).
   const activeSession = serveSessions.find((session) => session.endedAt === null) ?? null;
 
+  // [Basis] Zustände: Phase, gewähltes Ziel, angezeigte Session, Sicherheitsabfragen.
   const [phase, setPhase] = useState<Phase>(activeSession ? 'active' : 'idle');
   const [length, setLength] = useState<ServeLength | null>(null);
   const [placement, setPlacement] = useState<ServePlacement | null>(null);
@@ -30,6 +45,7 @@ export function ServeTraining() {
   const [discardConfirmOpen, setDiscardConfirmOpen] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
+  // [Basis] Beendete Sessions für die Übersicht.
   const completedSessions = useMemo(
     () => serveSessions.filter((session) => session.endedAt !== null),
     [serveSessions],
@@ -37,6 +53,7 @@ export function ServeTraining() {
   const viewSession = serveSessions.find((session) => session.id === viewSessionId) ?? null;
   const pendingDeleteSession = serveSessions.find((session) => session.id === pendingDeleteId);
 
+  // [Basis] Zielauswahl leer öffnen.
   function openGoalPhase() {
     setLength(null);
     setPlacement(null);
@@ -44,12 +61,14 @@ export function ServeTraining() {
     setPhase('goal');
   }
 
+  // [Basis] Session mit dem gewählten Ziel starten.
   function handleStartSession() {
     if (!length || !placement) return;
     startServeSession({ length, placement, type: type.trim() });
     setPhase('active');
   }
 
+  // [Basis] Session beenden; ohne Aufschläge wird sie einfach gelöscht.
   function handleEndSession() {
     if (!activeSession) return;
     if (activeSession.attempts.length === 0) {
@@ -62,6 +81,7 @@ export function ServeTraining() {
     setPhase('results');
   }
 
+  // [Basis] Session verwerfen; mit Aufschlägen erst nachfragen.
   function handleDiscardSession() {
     if (!activeSession) return;
     if (activeSession.attempts.length > 0) {
@@ -72,6 +92,7 @@ export function ServeTraining() {
     setPhase('idle');
   }
 
+  // [Basis] Verwerfen bestätigt.
   function confirmDiscard() {
     if (!activeSession) return;
     deleteServeSession(activeSession.id);
@@ -79,11 +100,13 @@ export function ServeTraining() {
     setPhase('idle');
   }
 
+  // [Basis] Zurück zur Übersicht.
   function backToOverview() {
     setViewSessionId(null);
     setPhase('idle');
   }
 
+  // [Basis] Je nach Phase die passende Ansicht.
   if (phase === 'goal') {
     return (
       <GoalPhase
@@ -118,16 +141,18 @@ export function ServeTraining() {
     return <ResultsPhase session={viewSession} onDone={backToOverview} onRestart={openGoalPhase} />;
   }
 
+  // [Basis · C3] Übersicht: Kopf, beendete Sessions, Sicherheitsabfrage.
   return (
     <div className="flex flex-col gap-6 pb-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        {/* C3: h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
+        {/* [C3] h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
         <h2 className="font-display text-2xl font-extrabold text-ink">Aufschlagtraining</h2>
         <PrimaryButton icon={<Play size={18} />} onClick={openGoalPhase}>
           Session starten
         </PrimaryButton>
       </header>
 
+      {/* [Basis] Keine Sessions → Hinweis, sonst Kartenraster. */}
       {completedSessions.length === 0 ? (
         <EmptyState
           icon={<Crosshair size={28} />}
@@ -141,6 +166,7 @@ export function ServeTraining() {
         />
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {/* [Basis] Karte je Session. */}
           {completedSessions.map((session) => (
             <ServeSessionCard
               key={session.id}
@@ -155,6 +181,7 @@ export function ServeTraining() {
         </div>
       )}
 
+      {/* [Basis] Sicherheitsabfrage vor dem Löschen. */}
       <ConfirmDialog
         open={Boolean(pendingDeleteSession)}
         title="Session löschen?"
@@ -169,6 +196,7 @@ export function ServeTraining() {
   );
 }
 
+// [Basis] Eingaben der Zielauswahl.
 interface GoalPhaseProps {
   length: ServeLength | null;
   placement: ServePlacement | null;
@@ -180,6 +208,7 @@ interface GoalPhaseProps {
   onStart: () => void;
 }
 
+// [Basis] Phase „Ziel festlegen“.
 function GoalPhase({
   length,
   placement,
@@ -190,18 +219,20 @@ function GoalPhase({
   onCancel,
   onStart,
 }: GoalPhaseProps) {
+  // [Basis · C3] Starten erst, wenn Länge und Platzierung gewählt sind.
   const canStart = Boolean(length && placement);
 
   return (
     <div className="flex flex-col gap-6 pb-10">
       <header>
-        {/* C3: h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
+        {/* [C3] h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
         <h2 className="font-display text-2xl font-extrabold text-ink">Ziel festlegen</h2>
         <p className="mt-1 text-sm text-muted">
           Was nimmst du dir für diese Session vor? Länge und Platzierung geben dir eine klare Zielvision.
         </p>
       </header>
 
+      {/* [Basis] Auswahl Länge, Platzierung und Aufschlagart. */}
       <div className="flex flex-col gap-6 rounded-3xl border border-border bg-surface p-5">
         <PillSelect label="Länge" options={SERVE_LENGTHS} value={length} onChange={onLengthChange} />
         <PillSelect label="Platzierung" options={SERVE_PLACEMENTS} value={placement} onChange={onPlacementChange} />
@@ -219,6 +250,7 @@ function GoalPhase({
         </div>
       </div>
 
+      {/* [Basis] Abbrechen oder Starten. */}
       <div className="flex flex-col gap-3 md:flex-row">
         <PrimaryButton variant="ghost" className="w-full border border-border md:flex-1" onClick={onCancel}>
           Abbrechen
@@ -231,6 +263,7 @@ function GoalPhase({
   );
 }
 
+// [Basis] Eingaben der laufenden Session.
 interface ActivePhaseProps {
   session: ServeSession;
   onGood: () => void;
@@ -242,6 +275,7 @@ interface ActivePhaseProps {
   onCancelDiscard: () => void;
 }
 
+// [Basis] Phase „Laufende Session“.
 function ActivePhase({
   session,
   onGood,
@@ -252,19 +286,22 @@ function ActivePhase({
   onConfirmDiscard,
   onCancelDiscard,
 }: ActivePhaseProps) {
+  // [Basis] Zahlen der Session.
   const { total, good, bad, successRate } = computeServeSessionSummary(session);
 
   return (
     <div className="flex flex-col gap-6 pb-10">
+      {/* [Basis · C3] Kopf mit Verwerfen-Kreuz. */}
       <header className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-muted-2">Aktive Session</p>
-          {/* C3: h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
+          {/* [C3] h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
           <h2 className="font-display text-2xl font-extrabold text-ink">Aufschlagtraining</h2>
         </div>
         <IconButton icon={<X size={16} />} label="Session verwerfen" onClick={onDiscard} />
       </header>
 
+      {/* [Basis] Das gewählte Ziel. */}
       <div className="flex flex-wrap items-center gap-3 rounded-3xl border border-border bg-surface p-5">
         <span className="text-sm font-medium text-muted">Dein Ziel:</span>
         <span className="inline-flex items-center gap-1.5 rounded-2xl bg-primary-soft px-3 py-1.5 text-sm font-semibold text-accent">
@@ -280,6 +317,7 @@ function ActivePhase({
         )}
       </div>
 
+      {/* [Basis] Kennzahlen. */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatTile icon={<ThumbsUp size={20} />} label="Gut" value={good} />
         <StatTile icon={<ThumbsDown size={20} />} label="Schlecht" value={bad} />
@@ -287,6 +325,7 @@ function ActivePhase({
         <StatTile icon={<Flag size={20} />} label="Quote" value={total === 0 ? '–' : `${successRate}%`} />
       </div>
 
+      {/* [Basis] Große Knöpfe: gut / schlecht. */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <button
           type="button"
@@ -304,6 +343,7 @@ function ActivePhase({
         </button>
       </div>
 
+      {/* [Basis] Bisherige Aufschläge als nummerierte Punkte. */}
       {session.attempts.length > 0 && (
         <div className="flex flex-wrap gap-2 rounded-3xl border border-border bg-surface p-5">
           {session.attempts.map((attempt, index) => (
@@ -320,10 +360,12 @@ function ActivePhase({
         </div>
       )}
 
+      {/* [Basis] Session beenden. */}
       <PrimaryButton icon={<Flag size={18} />} onClick={onEnd}>
         Session beenden
       </PrimaryButton>
 
+      {/* [Basis] Sicherheitsabfrage beim Verwerfen. */}
       <ConfirmDialog
         open={discardConfirmOpen}
         title="Session verwerfen?"
@@ -336,13 +378,16 @@ function ActivePhase({
   );
 }
 
+// [Basis] Eingaben der Ergebnisansicht.
 interface ResultsPhaseProps {
   session: ServeSession;
   onDone: () => void;
   onRestart: () => void;
 }
 
+// [Basis] Phase „Ergebnis“.
 function ResultsPhase({ session, onDone, onRestart }: ResultsPhaseProps) {
+  // [Basis · C3] Zahlen und Verlauf der Trefferquote.
   const { total, good, bad, successRate } = computeServeSessionSummary(session);
   const progress = useMemo(() => computeServeProgress(session.attempts), [session.attempts]);
 
@@ -350,10 +395,11 @@ function ResultsPhase({ session, onDone, onRestart }: ResultsPhaseProps) {
     <div className="flex flex-col gap-6 pb-10">
       <header>
         <p className="text-sm font-medium text-muted-2">Session-Ergebnis</p>
-        {/* C3: h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
+        {/* [C3] h2 statt h1 – die Seitenüberschrift „Übungen“ kommt aus ExercisesLayout. */}
         <h2 className="font-display text-2xl font-extrabold text-ink">Aufschlagtraining</h2>
       </header>
 
+      {/* [Basis] Das Ziel der Session. */}
       <div className="flex flex-wrap items-center gap-3 rounded-3xl border border-border bg-surface p-5">
         <span className="text-sm font-medium text-muted">Ziel war:</span>
         <span className="inline-flex items-center gap-1.5 rounded-2xl bg-primary-soft px-3 py-1.5 text-sm font-semibold text-accent">
@@ -369,6 +415,7 @@ function ResultsPhase({ session, onDone, onRestart }: ResultsPhaseProps) {
         )}
       </div>
 
+      {/* [Basis] Kennzahlen. */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatTile icon={<Crosshair size={20} />} label="Gesamt" value={total} />
         <StatTile icon={<ThumbsUp size={20} />} label="Gut" value={good} />
@@ -376,11 +423,13 @@ function ResultsPhase({ session, onDone, onRestart }: ResultsPhaseProps) {
         <StatTile icon={<Flag size={20} />} label="Erfolgsquote" value={`${successRate}%`} />
       </div>
 
+      {/* [Basis] Liniendiagramm der Erfolgsquote. */}
       <div className="flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5">
         <h2 className="font-display text-lg font-bold text-ink">Verlauf der Erfolgsquote</h2>
         <LineChart points={progress} />
       </div>
 
+      {/* [Basis] Fertig oder neue Session. */}
       <div className="flex flex-col gap-3 md:flex-row">
         <PrimaryButton variant="ghost" className="w-full border border-border md:flex-1" onClick={onDone}>
           Fertig

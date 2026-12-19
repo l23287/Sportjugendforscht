@@ -1,16 +1,26 @@
-// C20a: Escape schließt den Dialog.
+// ====================================================================================================
+// Datei: src/components/DatenschutzDialog.tsx
+// Zweck: Dialog mit den Datenschutzhinweisen.
+// Chunks in dieser Datei: Basis · Nachtrag
+// ====================================================================================================
+
+// [C20a] Escape schließt den Dialog.
 import { useEscapeKey } from '../hooks/useEscapeKey';
 
+// [Basis] Eingaben: offen ja/nein und Schließen-Funktion.
 interface DatenschutzDialogProps {
   open: boolean;
   onClose: () => void;
 }
 
+// [Basis · Nachtrag] Baustein für den Dialog.
 export function DatenschutzDialog({ open, onClose }: DatenschutzDialogProps) {
-  // C20a: Escape wirkt wie „Schließen“ (vor dem frühen return – Hook-Regeln).
+  // [C20a] Escape wirkt wie „Schließen“ (vor dem frühen return – Hook-Regeln).
   useEscapeKey(open, onClose);
+  // [Basis] Geschlossen → nichts anzeigen.
   if (!open) return null;
 
+  // [Basis] Klick auf den dunklen Hintergrund schließt den Dialog.
   return (
     <div
       className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
@@ -24,9 +34,11 @@ export function DatenschutzDialog({ open, onClose }: DatenschutzDialogProps) {
         aria-modal="true"
         aria-labelledby="datenschutz-dialog-title"
       >
+        {/* [Basis] Titel. */}
         <h3 id="datenschutz-dialog-title" className="font-display text-xl font-bold text-ink">
           Datenschutz
         </h3>
+        {/* [Basis] Hinweistext: keine Server, kein Tracking, Kontakt. */}
         <div className="mt-3 flex flex-col gap-3 text-sm text-muted">
           <p>Diese Website ist ein privates, nicht-kommerzielles Testprojekt.</p>
           <p>
@@ -44,6 +56,7 @@ export function DatenschutzDialog({ open, onClose }: DatenschutzDialogProps) {
             .
           </p>
         </div>
+        {/* [Basis] Schließen-Knopf. */}
         <button
           type="button"
           onClick={onClose}

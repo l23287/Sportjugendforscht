@@ -1,16 +1,26 @@
-// C20a: Escape schließt den Dialog.
+// ====================================================================================================
+// Datei: src/components/ImpressumDialog.tsx
+// Zweck: Dialog mit dem Impressum (Name, Anschrift, Kontakt).
+// Chunks in dieser Datei: Basis · Nachtrag
+// ====================================================================================================
+
+// [C20a] Escape schließt den Dialog.
 import { useEscapeKey } from '../hooks/useEscapeKey';
 
+// [Basis] Eingaben: offen ja/nein und Schließen-Funktion.
 interface ImpressumDialogProps {
   open: boolean;
   onClose: () => void;
 }
 
+// [Basis · Nachtrag] Baustein für den Dialog.
 export function ImpressumDialog({ open, onClose }: ImpressumDialogProps) {
-  // C20a: Escape wirkt wie „Schließen“ (vor dem frühen return – Hook-Regeln).
+  // [C20a] Escape wirkt wie „Schließen“ (vor dem frühen return – Hook-Regeln).
   useEscapeKey(open, onClose);
+  // [Basis] Geschlossen → nichts anzeigen.
   if (!open) return null;
 
+  // [Basis] Klick auf den dunklen Hintergrund schließt den Dialog.
   return (
     <div
       className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
@@ -24,9 +34,11 @@ export function ImpressumDialog({ open, onClose }: ImpressumDialogProps) {
         aria-modal="true"
         aria-labelledby="impressum-dialog-title"
       >
+        {/* [Basis] Titel. */}
         <h3 id="impressum-dialog-title" className="font-display text-xl font-bold text-ink">
           Impressum
         </h3>
+        {/* [Basis] Anschrift und E-Mail-Adresse. */}
         <div className="mt-3 flex flex-col gap-1 text-sm text-muted">
           <p>Lorelei Hermann</p>
           <p>Rantzaustraße 52</p>
@@ -37,6 +49,7 @@ export function ImpressumDialog({ open, onClose }: ImpressumDialogProps) {
             </a>
           </p>
         </div>
+        {/* [Basis] Schließen-Knopf. */}
         <button
           type="button"
           onClick={onClose}

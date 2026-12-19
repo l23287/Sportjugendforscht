@@ -1,15 +1,25 @@
+// ====================================================================================================
+// Datei: src/components/ExerciseFormModal.tsx
+// Zweck: Formular-Dialog zum Anlegen und Bearbeiten einer Übung (Name, Beschreibung, Ziel, Dauer,
+// Schwierigkeit, Sätze).
+// Chunks in dieser Datei: Basis · C4 · C9 · C11
+// ====================================================================================================
+
+// [Basis · C11] React-Bausteine und Symbole.
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Plus, X } from 'lucide-react';
+// [Basis · C4] Dialog, Knöpfe und Formular-Stile.
 import { Modal } from './Modal';
 import { PrimaryButton } from './PrimaryButton';
 import { inputClass, labelClass, selectClass, textareaClass } from '../lib/formStyles';
-// C4: Sekundengenaue Dauer – Standardwert, Prüfung und Formatierung.
+// [C4] Sekundengenaue Dauer – Standardwert, Prüfung und Formatierung.
 import { DEFAULT_DURATION_SECONDS, parseDurationInput, splitSeconds } from '../lib/time';
+// [Basis · C9 · C11] Schwierigkeitsstufen und Datentypen.
 import { DIFFICULTIES } from '../types';
 import type { Difficulty, Exercise, ExerciseInput } from '../types';
-// C9: Schalter „Schwierigkeitsgrad“.
+// [C9] Schalter „Schwierigkeitsgrad“.
 import { useTrainerFeatures } from '../context/TrainerFeaturesContext';
-// C11: Sätze, Gewichte und Satzpause (nur bei Gym).
+// [C11] Sätze, Gewichte und Satzpause (nur bei Gym).
 import { useSport } from '../context/SportContext';
 import { hasStrengthTraining } from '../lib/sport';
 import {
@@ -23,13 +33,14 @@ import {
 } from '../lib/strength';
 import type { StrengthSpec } from '../types';
 
-// C11: Ein Satz im Formular – als Text, damit Felder leer sein dürfen und nichts still bereinigt wird (Lehre aus C4).
+// [C11] Ein Satz im Formular – als Text, damit Felder leer sein dürfen und nichts still bereinigt wird (Lehre aus C4).
 interface SetRow {
   reps: string;
   weight: string;
 }
 const toRows = (spec: StrengthSpec): SetRow[] => spec.sets.map((set) => ({ reps: String(set.reps), weight: weightToInput(set.weightKg) }));
 
+// [Basis] Eingaben: offen ja/nein, bearbeitete Übung (null = neu), Schließen, Absenden.
 interface ExerciseFormModalProps {
   open: boolean;
   exercise: Exercise | null;
@@ -37,38 +48,43 @@ interface ExerciseFormModalProps {
   onSubmit: (input: ExerciseInput) => void;
 }
 
+// [Basis] Das Übungsformular.
 export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: ExerciseFormModalProps) {
+  // [Basis · C4 · C9] Ein Zustand pro Formularfeld.
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [goal, setGoal] = useState('');
-  // C4: Zwei Felder (Min. / Sek.) statt einem Minutenfeld. Als Text gespeichert, damit ein Feld auch leer sein darf.
+  // [C4] Zwei Felder (Min. / Sek.) statt einem Minutenfeld. Als Text gespeichert, damit ein Feld auch leer sein darf.
   const [durationMin, setDurationMin] = useState('15');
   const [durationSec, setDurationSec] = useState('00');
-  // C9: null = „ohne Angabe“.
+  // [C9] null = „ohne Angabe“.
   const [difficulty, setDifficulty] = useState<Difficulty | null>('Anfänger');
   const { features } = useTrainerFeatures();
+  // [Basis · C11] Fehlermeldung des Formulars.
   const [error, setError] = useState('');
-  // C11: Sätze nur bei Gym erfassen; bei anderen Sportarten bleibt eine evtl. vorhandene Vorlage unverändert.
+  // [C11] Sätze nur bei Gym erfassen; bei anderen Sportarten bleibt eine evtl. vorhandene Vorlage unverändert.
   const { sport } = useSport();
   const showStrength = hasStrengthTraining(sport);
+  // [C11] Sätze und Satzpause als Text.
   const [setRows, setSetRows] = useState<SetRow[]>(toRows(DEFAULT_STRENGTH));
   const [restMin, setRestMin] = useState('1');
   const [restSec, setRestSec] = useState('30');
 
+  // [Basis · C4 · C9 · C11] Beim Öffnen alle Felder befüllen (bearbeiten) bzw. zurücksetzen (neu).
   useEffect(() => {
     if (!open) return;
     setName(exercise?.name ?? '');
     setDescription(exercise?.description ?? '');
     setGoal(exercise?.goal ?? '');
-    // C4: Beim Bearbeiten aus den gespeicherten Sekunden befüllen (z. B. 90 s → 1 Min. 30 Sek.).
+    // [C4] Beim Bearbeiten aus den gespeicherten Sekunden befüllen (z. B. 90 s → 1 Min. 30 Sek.).
     const { hours, minutes, seconds } = splitSeconds(exercise?.durationSeconds ?? DEFAULT_DURATION_SECONDS);
     setDurationMin(String(hours * 60 + minutes));
     setDurationSec(String(seconds).padStart(2, '0'));
-    // C9: Bearbeiten → gespeicherten Wert behalten (auch wenn ausgeblendet, damit nichts verloren geht).
+    // [C9] Bearbeiten → gespeicherten Wert behalten (auch wenn ausgeblendet, damit nichts verloren geht).
     //     Neue Übung → bei eingeschaltetem Schalter wie bisher „Anfänger“, sonst „ohne Angabe“ (null) –
     //     kein stilles „Anfänger“, das nach dem Wiedereinschalten falsch wäre.
     setDifficulty(exercise ? exercise.difficulty : features.difficulty ? 'Anfänger' : null);
-    // C11: Vorlage der Übung oder Standard (3 × 10, Körpergewicht, Pause 1:30).
+    // [C11] Vorlage der Übung oder Standard (3 × 10, Körpergewicht, Pause 1:30).
     const spec = exercise?.strength ?? DEFAULT_STRENGTH;
     setSetRows(toRows(spec));
     const rest = restToInputs(spec.restSeconds);
@@ -77,19 +93,20 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
     setError('');
   }, [open, exercise, features.difficulty]);
 
+  // [Basis · C4 · C11] Absenden: Felder prüfen und bei Erfolg die fertige Übung weitergeben.
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!name.trim()) {
       setError('Bitte gib einen Namen für die Übung ein.');
       return;
     }
-    // C4: Prüfung von Minuten/Sekunden (ganze Zahlen, Sek. 0–59, > 0, max. 3 Std.).
+    // [C4] Prüfung von Minuten/Sekunden (ganze Zahlen, Sek. 0–59, > 0, max. 3 Std.).
     const duration = parseDurationInput(durationMin, durationSec);
     if (!duration.ok) {
       setError(duration.error);
       return;
     }
-    // C11: Sätze prüfen – Fehlermeldung nennt den betroffenen Satz.
+    // [C11] Sätze prüfen – Fehlermeldung nennt den betroffenen Satz.
     let strength: StrengthSpec | null = exercise?.strength ?? null;
     if (showStrength) {
       const sets = [];
@@ -104,6 +121,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
       if (!rest.ok) return setError(rest.error);
       strength = { sets, restSeconds: rest.value };
     }
+    // [Basis · C4 · C11] Fertige Eingabe an die Seite weitergeben (Texte ohne Leerzeichen am Rand).
     onSubmit({
       name: name.trim(),
       description: description.trim(),
@@ -116,9 +134,10 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
 
   return (
     <Modal open={open} title={exercise ? 'Übung bearbeiten' : 'Neue Übung'} onClose={onClose}>
-      {/* C4: noValidate – sonst blockiert die Browser-Prüfung (pattern) das Absenden mit einer eigenen Sprechblase
+      {/* [C4] noValidate – sonst blockiert die Browser-Prüfung (pattern) das Absenden mit einer eigenen Sprechblase
           und unsere einheitlich gestaltete Fehlermeldung erscheint nicht. Geprüft wird in parseDurationInput. */}
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        {/* [Basis] Feld „Name“. */}
         <div>
           <label className={labelClass} htmlFor="exercise-name">
             Name
@@ -131,6 +150,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
             placeholder="z. B. Vorhand-Rückhand-Wechsel"
           />
         </div>
+        {/* [Basis] Feld „Beschreibung“. */}
         <div>
           <label className={labelClass} htmlFor="exercise-description">
             Beschreibung
@@ -144,6 +164,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
             placeholder="Wie läuft die Übung ab?"
           />
         </div>
+        {/* [Basis · C4 · C9] Feld „Ziel“. */}
         <div>
           <label className={labelClass} htmlFor="exercise-goal">
             Ziel
@@ -156,15 +177,16 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
             placeholder="z. B. Schlagpräzision"
           />
         </div>
-        {/* C4: Am Handy untereinander (Dauer braucht zwei Felder), ab sm wie bisher nebeneinander.
+        {/* [C4] Am Handy untereinander (Dauer braucht zwei Felder), ab sm wie bisher nebeneinander.
             C9: Ohne Schwierigkeitsgrad nimmt „Dauer“ die ganze Zeile ein (keine leere Spalte). */}
         <div className={`grid grid-cols-1 gap-4 ${features.difficulty ? 'sm:grid-cols-2' : ''}`}>
-          {/* C4: Dauer als zwei Felder „Min.“ und „Sek.“ – Zahlentastatur am Handy (inputMode="numeric").
+          {/* [C4] Dauer als zwei Felder „Min.“ und „Sek.“ – Zahlentastatur am Handy (inputMode="numeric").
               Eingaben werden bewusst NICHT still bereinigt: „1,5“ würde sonst unbemerkt zu „15“ Minuten.
               Ungültige Zeichen meldet stattdessen parseDurationInput beim Speichern. */}
           <fieldset>
             <legend className={labelClass}>Dauer</legend>
             <div className="flex items-center gap-2">
+              {/* [C4] Minutenfeld. */}
               <div className="relative flex-1">
                 <input
                   id="exercise-duration-min"
@@ -185,6 +207,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
               <span className="font-display text-xl font-bold text-muted-2" aria-hidden="true">
                 :
               </span>
+              {/* [Basis · C4 · C9 · C11] Sekundenfeld. */}
               <div className="relative flex-1">
                 <input
                   id="exercise-duration-sec"
@@ -196,7 +219,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
                   className={`${inputClass} pr-12 text-right tabular-nums`}
                   value={durationSec}
                   onChange={(event) => setDurationSec(event.target.value)}
-                  // C4: Einstellige Sekunden beim Verlassen auf zwei Stellen ergänzen (5 → 05), passend zur Uhrform.
+                  // [C4] Einstellige Sekunden beim Verlassen auf zwei Stellen ergänzen (5 → 05), passend zur Uhrform.
                   onBlur={() => setDurationSec((value) => (value.length === 1 ? value.padStart(2, '0') : value))}
                   placeholder="00"
                 />
@@ -206,7 +229,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
               </div>
             </div>
           </fieldset>
-          {/* C9: Nur bei eingeschalteter Trainer-Funktion; zusätzlich Option „Ohne Angabe“. */}
+          {/* [C9] Nur bei eingeschalteter Trainer-Funktion; zusätzlich Option „Ohne Angabe“. */}
           {features.difficulty && (
             <div>
               <label className={labelClass} htmlFor="exercise-difficulty">
@@ -229,7 +252,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
           )}
         </div>
 
-        {/* C11: Sätze & Gewichte – nur bei Gym. Aufbau wie die übrigen Felder (inputClass, Einheit grau im Feld),
+        {/* [C11] Sätze & Gewichte – nur bei Gym. Aufbau wie die übrigen Felder (inputClass, Einheit grau im Feld),
             Satznummer im Kreis wie bei „Ausgewählte Übungen“, „Satz hinzufügen“ als runder Sekundär-Button. */}
         {showStrength && (
           <fieldset className="flex flex-col gap-3">
@@ -237,6 +260,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
             <ol className="flex flex-col gap-2">
               {setRows.map((row, index) => (
                 <li key={index} className="flex items-center gap-2">
+                  {/* [C11] Eine Zeile je Satz: Nummer, Wiederholungen, Gewicht, Entfernen. */}
                   <span
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-accent"
                     aria-hidden="true"
@@ -282,6 +306,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
                 </li>
               ))}
             </ol>
+            {/* [C11] „Satz hinzufügen“ (kopiert den letzten Satz) und Hinweis. */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <button
                 type="button"
@@ -296,6 +321,7 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
                 {setRows.length >= MAX_SETS ? `Maximal ${MAX_SETS} Sätze.` : 'Gewicht leer = Körpergewicht'}
               </span>
             </div>
+            {/* [C11] Satzpause als Min. : Sek. */}
             <div className="sm:max-w-[calc(50%-0.5rem)]">
               <p className={labelClass} id="exercise-rest-label">
                 Satzpause
@@ -333,8 +359,10 @@ export function ExerciseFormModal({ open, exercise, onClose, onSubmit }: Exercis
           </fieldset>
         )}
 
+        {/* [Basis] Fehlermeldung. */}
         {error && <p className="text-sm font-medium text-danger">{error}</p>}
 
+        {/* [Basis] Speichern bzw. Erstellen und Abbrechen. */}
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <PrimaryButton type="submit" icon={<Check size={18} />} className="w-full sm:w-auto">
             {exercise ? 'Änderungen speichern' : 'Übung erstellen'}
