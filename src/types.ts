@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/types.ts
-// Zweck: Zentrale Datentypen der App (Sportart, Übung, Plan, Aufschlag, Kernziel, Protokoll, Stoppuhr,
-// Notiz).
-// Chunks in dieser Datei: Basis · C1 · C2 · C4 · C5 · C7 · C7a · C8 · C9 · C11 · C12 · C13
+// Dateiname: types.ts (Ordner: src)
+// Chunks:    Basis · C1 · C2 · C4 · C5 · C7 · C7a · C8 · C9 · C11 · C12 · C13
+// Aufgabe:   Zentrale Datentypen der App (Sportart, Übung, Plan, Aufschlag, Kernziel, Protokoll,
+//            Stoppuhr, Notiz).
+// Erklärung: Hier steht, wie die Daten aussehen müssen. Man kann es sich wie leere Formulare
+//            vorstellen: Ein Trainingsplan hat z. B. einen Namen, ein Datum und eine Liste von
+//            Übungen. TypeScript prüft damit schon beim Programmieren, ob etwas fehlt oder falsch
+//            ist. Die Datei rechnet nichts und zeigt nichts an.
 // ====================================================================================================
 
 // [Basis · C1 · C11] Schwierigkeitsgrad einer Übung und Liste der Stufen.

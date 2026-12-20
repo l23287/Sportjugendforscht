@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/OnboardingPreviews.tsx
-// Zweck: Kleine, nur dekorative Vorschauen echter App-Bausteine für die Schritte der Einführung.
-// Chunks in dieser Datei: C10
+// Dateiname: OnboardingPreviews.tsx (Ordner: src/components)
+// Chunks:    C10
+// Aufgabe:   Kleine, nur dekorative Vorschauen echter App-Bausteine für die Schritte der
+//            Einführung.
+// Erklärung: Kleine Beispielbilder für die Einführung, z. B. eine Übungskarte oder ein
+//            Mini-Kalender. Sie sehen aus wie in der echten App, man kann sie aber nicht bedienen.
+//            Die Daten darin sind ausgedacht.
 // ====================================================================================================
 
 // [C10] Neue Komponente – Mini-Vorschauen echter App-Bausteine für die Einführung (Entwurf: Claude Design, siehe

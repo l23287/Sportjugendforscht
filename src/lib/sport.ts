@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/sport.ts
-// Zweck: Alle Sportarten-Daten und -Regeln: Vorauswahl, eigene Sportarten, Namensprüfung, Migrationen.
-// Chunks in dieser Datei: C1 · C2 · C3 · C5 · C11
+// Dateiname: sport.ts (Ordner: src/lib)
+// Chunks:    C1 · C2 · C3 · C5 · C11
+// Aufgabe:   Alle Sportarten-Daten und -Regeln: Vorauswahl, eigene Sportarten, Namensprüfung,
+//            Migrationen.
+// Erklärung: Hier steht die Liste der vorgegebenen Sportarten mit Name, Symbol und Farbe. Dazu
+//            kommen die Regeln für eigene Sportarten, z. B. dass ein Name nicht doppelt vorkommen
+//            darf. Die Datei legt auch fest, dass es das Aufschlagtraining nur bei Tischtennis gibt
+//            und Sätze mit Gewichten nur bei Gym.
 // ====================================================================================================
 
 // [C11] Speicherzugriff für die Umleitung zusammengeführter eigener Sportarten.

@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/ExecutionNote.tsx
-// Zweck: Notizfeld während der Ausführung einer Übung (zugeklappt nur ein kleiner Knopf).
-// Chunks in dieser Datei: C13 · C14
+// Dateiname: ExecutionNote.tsx (Ordner: src/components)
+// Chunks:    C13 · C14
+// Aufgabe:   Notizfeld während der Ausführung einer Übung (zugeklappt nur ein kleiner Knopf).
+// Erklärung: Während einer Übung kann man sich etwas notieren. Zuerst sieht man nur einen kleinen
+//            Knopf, nach dem Klick ein Textfeld. Der Baustein zeigt nur das Feld an. Text merken
+//            und speichern übernimmt hooks/useExecutionNote.ts.
 // ====================================================================================================
 
 // [C13] Notiz-Bereich in der Ausführung (Timer und Satz-Ansicht). Zugeklappt nur ein dezenter, runder Button „Notiz“

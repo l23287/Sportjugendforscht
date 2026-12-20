@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/reminders.ts
-// Zweck: Berechnet die Erinnerungen auf der Startseite (Termin gleich / gerade begonnen / heute ohne
-// Uhrzeit).
-// Chunks in dieser Datei: C19
+// Dateiname: reminders.ts (Ordner: src/lib)
+// Chunks:    C19
+// Aufgabe:   Berechnet die Erinnerungen auf der Startseite (Termin gleich / gerade begonnen / heute
+//            ohne Uhrzeit).
+// Erklärung: Hier wird entschieden, ob gerade eine Erinnerung nötig ist. Das gilt von 15 Minuten
+//            vor bis 15 Minuten nach Beginn eines Trainings. Pläne ohne Uhrzeit erscheinen den
+//            ganzen Tag als Hinweis. Hat man schon angefangen, kommt keine Erinnerung. Die Karten
+//            dazu zeichnet components/ReminderCards.tsx.
 // ====================================================================================================
 
 // [C19] Erinnerungen in der App (Startseite). Abstimmung im Team:

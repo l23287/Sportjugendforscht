@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/PlanExerciseNotes.tsx
-// Zweck: Notizen einer Übung im Plandetail: aufklappbare Liste mit Bearbeiten und Löschen.
-// Chunks in dieser Datei: C13 · C15
+// Dateiname: PlanExerciseNotes.tsx (Ordner: src/components)
+// Chunks:    C13 · C15
+// Aufgabe:   Notizen einer Übung im Plandetail: aufklappbare Liste mit Bearbeiten und Löschen.
+// Erklärung: Unter jeder Übung im Plan stehen hier die Notizen, die man beim Training geschrieben
+//            hat. Man kann sie aufklappen, ändern und löschen. Gibt es keine Notizen, zeigt der
+//            Baustein nichts an.
 // ====================================================================================================
 
 // [C13] Notizen einer Übung im Plandetail – ruhige Zeilen im App-Stil (kein gelber „Zettel“-Look, keine extra Kästchen;

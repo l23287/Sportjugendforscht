@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/DatenschutzDialog.tsx
-// Zweck: Dialog mit den Datenschutzhinweisen.
-// Chunks in dieser Datei: Basis · Nachtrag
+// Dateiname: DatenschutzDialog.tsx (Ordner: src/components)
+// Chunks:    Basis · Nachtrag
+// Aufgabe:   Dialog mit den Datenschutzhinweisen.
+// Erklärung: Ein Fenster mit festem Text zum Datenschutz. Es bekommt von außen gesagt, ob es offen
+//            ist, und meldet, wenn man es schließen will. Es rechnet und speichert nichts.
 // ====================================================================================================
 
 // [C20a] Escape schließt den Dialog.

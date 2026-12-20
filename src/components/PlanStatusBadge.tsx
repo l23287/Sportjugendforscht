@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/PlanStatusBadge.tsx
-// Zweck: Status-Abzeichen eines Plans: „Heute“, „Ausstehend“ oder „Vergangen“, optional mit Datum und
-// Uhrzeit.
-// Chunks in dieser Datei: C6a · C7
+// Dateiname: PlanStatusBadge.tsx (Ordner: src/components)
+// Chunks:    C6a · C7
+// Aufgabe:   Status-Abzeichen eines Plans: „Heute“, „Ausstehend“ oder „Vergangen“, optional mit
+//            Datum und Uhrzeit.
+// Erklärung: Das kleine Schild, das „Heute“, „Ausstehend“ oder „Vergangen“ anzeigt. Welcher Status
+//            gilt und welche Farbe dazu gehört, steht in lib/planStatus.ts. Das Schild zeigt das
+//            Ergebnis nur an.
 // ====================================================================================================
 
 // [C6a] Neue Komponente – einheitliches Status-Badge für Pläne mit Datum („Heute“ / „Ausstehend“ / „Vergangen“).

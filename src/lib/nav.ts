@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/nav.ts
-// Zweck: Menüpunkte der Hauptnavigation, gemeinsam genutzt von Seitenleiste (Computer) und unterer Leiste
-// (Handy).
-// Chunks in dieser Datei: Basis · C6 · C6a
+// Dateiname: nav.ts (Ordner: src/lib)
+// Chunks:    Basis · C6 · C6a
+// Aufgabe:   Menüpunkte der Hauptnavigation, gemeinsam genutzt von Seitenleiste (Computer) und
+//            unterer Leiste (Handy).
+// Erklärung: Eine einfache Liste der Menüpunkte mit Adresse, Name und Symbol. Das Menü am Computer
+//            und das am Handy lesen beide diese Liste. Ein neuer Menüpunkt muss deshalb nur hier
+//            eingetragen werden.
 // ====================================================================================================
 
 // [Basis · C6] Symbole für die Menüpunkte.

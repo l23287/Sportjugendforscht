@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/Modal.tsx
-// Zweck: Grundform aller Dialogfenster: dunkler Hintergrund, Karte mit Titel und Schließen-Knopf.
-// Chunks in dieser Datei: Basis · C20a
+// Dateiname: Modal.tsx (Ordner: src/components)
+// Chunks:    Basis · C20a
+// Aufgabe:   Grundform aller Dialogfenster: dunkler Hintergrund, Karte mit Titel und
+//            Schließen-Knopf.
+// Erklärung: Ein Modal ist ein Fenster, das über der Seite liegt. Dieser Baustein liefert nur die
+//            Hülle: dunkler Hintergrund, Titel und Kreuz zum Schließen. Was darin steht, gibt die
+//            jeweilige Seite mit. So sehen fast alle Fenster der App gleich aus.
 // ====================================================================================================
 
 // [Basis · C20a] Typen, Escape-Taste und Kreuz-Symbol.

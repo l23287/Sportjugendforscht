@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/stopwatch.ts
-// Zweck: Rechenregeln der Stoppuhr: Zeit messen, formatieren, Namen prüfen, gespeicherte Daten prüfen.
-// Chunks in dieser Datei: C12
+// Dateiname: stopwatch.ts (Ordner: src/lib)
+// Chunks:    C12
+// Aufgabe:   Rechenregeln der Stoppuhr: Zeit messen, formatieren, Namen prüfen, gespeicherte Daten
+//            prüfen.
+// Erklärung: Die Stoppuhr zählt nicht einfach hoch, denn das wird im Browser schnell ungenau. Sie
+//            merkt sich den Startzeitpunkt und rechnet: jetzt minus Start. So stimmt die Zeit auch,
+//            wenn das Handy zwischendurch gesperrt war. Außerdem stehen hier die Grenzen, z. B.
+//            höchstens 10 gespeicherte Werte je Sportart.
 // ====================================================================================================
 
 // [C12] Stoppuhr-Logik. Die Zeit wird aus ZEITSTEMPELN berechnet (Startzeitpunkt + bereits gelaufene Zeit), nicht durch

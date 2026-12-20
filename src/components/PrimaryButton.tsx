@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/PrimaryButton.tsx
-// Zweck: Standard-Knopf der App in vier Varianten (blau, hellblau, schlicht, rot).
-// Chunks in dieser Datei: Basis
+// Dateiname: PrimaryButton.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Standard-Knopf der App in vier Varianten (blau, hellblau, schlicht, rot).
+// Erklärung: Alle normalen Knöpfe der App kommen aus dieser Datei. Es gibt vier Varianten, z. B.
+//            blau für das Wichtigste und rot zum Löschen. Ändert man hier etwas, ändern sich alle
+//            diese Knöpfe auf einmal.
 // ====================================================================================================
 
 // [Basis] Typen für Button-Eigenschaften und Inhalt.

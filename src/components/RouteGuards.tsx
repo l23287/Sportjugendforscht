@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/RouteGuards.tsx
-// Zweck: Weichen beim Aufruf einer Adresse: Einführung zuerst, Startadresse, Schutz des
-// Aufschlagtrainings.
-// Chunks in dieser Datei: Basis · C3 · C10
+// Dateiname: RouteGuards.tsx (Ordner: src/components)
+// Chunks:    Basis · C3 · C10
+// Aufgabe:   Weichen beim Aufruf einer Adresse: Einführung zuerst, Startadresse, Schutz des
+//            Aufschlagtrainings.
+// Erklärung: Diese Bausteine sind wie Türsteher. Bevor eine Seite erscheint, prüfen sie eine
+//            Bedingung, z. B. ob die Einführung schon gesehen wurde. Ist die Bedingung nicht
+//            erfüllt, leiten sie auf eine andere Seite um.
 // ====================================================================================================
 
 // [Basis · C3 · C10] Typen, Router-Weiterleitung, Einführungs-Status und Sportart-Prüfung.

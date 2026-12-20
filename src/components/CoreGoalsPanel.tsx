@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/CoreGoalsPanel.tsx
-// Zweck: Kernziele auf der Startseite: Liste zum Abhaken, Link zu den Einstellungen.
-// Chunks in dieser Datei: C8
+// Dateiname: CoreGoalsPanel.tsx (Ordner: src/components)
+// Chunks:    C8
+// Aufgabe:   Kernziele auf der Startseite: Liste zum Abhaken, Link zu den Einstellungen.
+// Erklärung: Auf der Startseite sieht man hier seine wichtigsten Ziele, höchstens drei. Ein Klick
+//            auf die Nummer hakt ein Ziel ab, indem die Datei toggleGoalAchieved() im
+//            AppDataContext aufruft. Gibt es noch keine Ziele, erscheint nur ein Hinweis mit Link
+//            zu den Einstellungen. Angelegt werden Ziele in CoreGoalsSettings.tsx.
 // ====================================================================================================
 
 // [C8] Neue Komponente – Kernziele auf der Startseite (Trainingspläne).

@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/ExerciseCard.tsx
-// Zweck: Karte einer Übung in der Übungsliste: Name, Beschreibung, Ziel, Dauer, Sätze, Bearbeiten/Löschen.
-// Chunks in dieser Datei: Basis · C4 · C11
+// Dateiname: ExerciseCard.tsx (Ordner: src/components)
+// Chunks:    Basis · C4 · C11
+// Aufgabe:   Karte einer Übung in der Übungsliste: Name, Beschreibung, Ziel, Dauer, Sätze,
+//            Bearbeiten/Löschen.
+// Erklärung: Die Karte bekommt eine Übung und zeigt sie an. Klickt man auf Bearbeiten oder Löschen,
+//            meldet sie das nur an die Seite Exercises.tsx, und die erledigt es. So bleibt die
+//            Karte einfach und verändert selbst keine Daten.
 // ====================================================================================================
 
 // [Basis · C11] Symbole, Bausteine, Datentyp und Formatierung der Dauer.

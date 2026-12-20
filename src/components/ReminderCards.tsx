@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/components/ReminderCards.tsx
-// Zweck: Erinnerungs-Karten oben auf der Startseite: Termin gleich/gerade begonnen, heute ohne Uhrzeit,
-// Backup fällig.
-// Chunks in dieser Datei: C19 · C20
+// Dateiname: ReminderCards.tsx (Ordner: src/components)
+// Chunks:    C19 · C20
+// Aufgabe:   Erinnerungs-Karten oben auf der Startseite: Termin gleich/gerade begonnen, heute ohne
+//            Uhrzeit, Backup fällig.
+// Erklärung: Diese Karten erinnern an ein Training, das gleich beginnt, und an ein fälliges Backup.
+//            Alle 30 Sekunden wird die Uhrzeit neu geprüft, deshalb erscheinen und verschwinden sie
+//            von selbst. Ob eine Erinnerung nötig ist, berechnet lib/reminders.ts. Es sind Karten
+//            in der App, keine Nachrichten auf dem Handy.
 // ====================================================================================================
 
 // [C19] Neue Komponente – Erinnerungen oben auf der Startseite (über alle Sportarten).

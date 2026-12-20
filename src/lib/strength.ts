@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/strength.ts
-// Zweck: Regeln für Krafttraining: Sätze, Wiederholungen, Gewichte und Satzpausen prüfen und anzeigen.
-// Chunks in dieser Datei: C11 · C11a
+// Dateiname: strength.ts (Ordner: src/lib)
+// Chunks:    C11 · C11a
+// Aufgabe:   Regeln für Krafttraining: Sätze, Wiederholungen, Gewichte und Satzpausen prüfen und
+//            anzeigen.
+// Erklärung: Hier stehen die Regeln für Krafttraining: höchstens 10 Sätze, 100 Wiederholungen und
+//            500 kg. Eingaben wie „42,5“ werden geprüft und in Zahlen umgewandelt. Außerdem macht
+//            die Datei aus den Sätzen einen kurzen Text wie „3 × 10 · 40 kg“.
 // ====================================================================================================
 
 // [C11] Regeln und Anzeige für Sätze, Gewichte und Satzpausen (Gym).

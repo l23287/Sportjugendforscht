@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/trainerFeatures.ts
-// Zweck: Liste der abschaltbaren Trainer-Funktionen (Zielgruppe, Schwierigkeitsgrad) mit Standardwerten.
-// Chunks in dieser Datei: C9
+// Dateiname: trainerFeatures.ts (Ordner: src/lib)
+// Chunks:    C9
+// Aufgabe:   Liste der abschaltbaren Trainer-Funktionen (Zielgruppe, Schwierigkeitsgrad) mit
+//            Standardwerten.
+// Erklärung: Eine Liste der Funktionen, die man ein- und ausschalten kann, mit Titel, Erklärung und
+//            Symbol. Am Anfang ist alles eingeschaltet. Die Einstellungen lesen diese Liste, ein
+//            neuer Schalter muss also nur hier ergänzt werden.
 // ====================================================================================================
 
 // [C9] Ein-/ausschaltbare Trainer-Funktionen. Eine zentrale Liste – neue Schalter werden nur hier ergänzt,

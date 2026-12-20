@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/notes.ts
-// Zweck: Regeln für Notizen zu Übungen: Länge, Prüfung, Sortierung, sicheres Einlesen.
-// Chunks in dieser Datei: C13
+// Dateiname: notes.ts (Ordner: src/lib)
+// Chunks:    C13
+// Aufgabe:   Regeln für Notizen zu Übungen: Länge, Prüfung, Sortierung, sicheres Einlesen.
+// Erklärung: Hier stehen die Regeln für Notizen: Sie dürfen nicht leer und höchstens 500 Zeichen
+//            lang sein. Die Datei sucht auch die Notizen zu einer bestimmten Übung in einem Plan
+//            heraus, die neueste zuerst.
 // ====================================================================================================
 
 // [C13] Regeln für Notizen zu Übungen (Ausführung → Plandetail).

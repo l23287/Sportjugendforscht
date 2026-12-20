@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/onboarding.ts
-// Zweck: Merkt sich, ob die Einführung (Onboarding) schon gesehen wurde.
-// Chunks in dieser Datei: Basis · C10
+// Dateiname: onboarding.ts (Ordner: src/lib)
+// Chunks:    Basis · C10
+// Aufgabe:   Merkt sich, ob die Einführung (Onboarding) schon gesehen wurde.
+// Erklärung: Die Einführung soll nur einmal erscheinen. Deshalb wird im Browser gemerkt, welche
+//            Version der Einführung man schon gesehen hat. Gibt es später eine neue Version,
+//            erscheint sie noch einmal.
 // ====================================================================================================
 
 // [C10] Gesehen-Markierung mit Versionsnummer. Version 2 = neue Einführung aus C10.

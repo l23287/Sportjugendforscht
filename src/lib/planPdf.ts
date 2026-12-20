@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/planPdf.ts
-// Zweck: Erzeugt einen Trainingsplan als druckfreundliche A4-PDF direkt im Browser.
-// Chunks in dieser Datei: C16
+// Dateiname: planPdf.ts (Ordner: src/lib)
+// Chunks:    C16
+// Aufgabe:   Erzeugt einen Trainingsplan als druckfreundliche A4-PDF direkt im Browser.
+// Erklärung: Die Datei zeichnet einen Plan Stück für Stück auf ein A4-Blatt: erst den Kopf, dann
+//            die Eckdaten, dann die Übungstabelle. Passt eine Übung nicht mehr auf die Seite,
+//            beginnt eine neue. Das passiert im Browser, der Plan wird nirgendwohin geschickt. Das
+//            nötige Paket jsPDF wird erst beim Klick geladen, damit die App schnell startet.
 // ====================================================================================================
 
 // [C16] Trainingsplan als PDF (A4 hochkant) – komplett im Browser erzeugt, nichts wird hochgeladen.

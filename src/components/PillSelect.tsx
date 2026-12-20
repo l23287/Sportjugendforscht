@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/PillSelect.tsx
-// Zweck: Auswahl aus wenigen Möglichkeiten als Reihe runder Knöpfe (z. B. Wiederholung, Länge,
-// Platzierung).
-// Chunks in dieser Datei: Basis
+// Dateiname: PillSelect.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Auswahl aus wenigen Möglichkeiten als Reihe runder Knöpfe (z. B. Wiederholung, Länge,
+//            Platzierung).
+// Erklärung: Wenn es nur wenige Möglichkeiten gibt, sind Knöpfe nebeneinander einfacher als eine
+//            Aufklappliste. Der Baustein bekommt die Möglichkeiten und den gewählten Wert. Bei
+//            einem Klick meldet er die neue Auswahl an die Seite zurück.
 // ====================================================================================================
 
 // [Basis] Gemeinsames Aussehen der Beschriftung.

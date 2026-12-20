@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/MobileTopBar.tsx
-// Zweck: Kopfzeile am Handy: Logo, App-Name und Sportart-Anzeige.
-// Chunks in dieser Datei: Basis · C2a
+// Dateiname: MobileTopBar.tsx (Ordner: src/components)
+// Chunks:    Basis · C2a
+// Aufgabe:   Kopfzeile am Handy: Logo, App-Name und Sportart-Anzeige.
+// Erklärung: Die Kopfzeile auf dem Handy. Sie zeigt links das Logo und rechts die gewählte
+//            Sportart. Am Computer wird sie ausgeblendet, dort gibt es die Seitenleiste.
 // ====================================================================================================
 
 // [Basis · C2a] Logo und Sportart-Anzeige einbinden.

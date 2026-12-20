@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/context/TrainerFeaturesContext.tsx
-// Zweck: Stellt allen Seiten die Schalter der Trainer-Funktionen bereit und speichert sie.
-// Chunks in dieser Datei: C9 · C9a
+// Dateiname: TrainerFeaturesContext.tsx (Ordner: src/context)
+// Chunks:    C9 · C9a
+// Aufgabe:   Stellt allen Seiten die Schalter der Trainer-Funktionen bereit und speichert sie.
+// Erklärung: Nicht jeder braucht Angaben wie Zielgruppe oder Schwierigkeitsgrad. Diese Datei merkt
+//            sich, welche davon eingeschaltet sind, und sagt es allen Seiten. Ausschalten versteckt
+//            die Angaben nur, gelöscht wird nichts.
 // ====================================================================================================
 
 // [C9] Neuer Context – Trainer-Funktionen (Zielgruppe, Schwierigkeitsgrad) app-weit ein-/ausschalten.

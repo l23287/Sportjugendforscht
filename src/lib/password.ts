@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/password.ts
-// Zweck: Wandelt ein Passwort in seinen SHA-256-Prüfwert um.
-// Chunks in dieser Datei: Basis
+// Dateiname: password.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Wandelt ein Passwort in seinen SHA-256-Prüfwert um.
+// Erklärung: Ein Passwort wird hier in einen langen Prüfwert umgerechnet, den man Hash nennt. Das
+//            ist wie ein Fingerabdruck: Gleiches Passwort ergibt immer denselben Wert, aber aus dem
+//            Wert lässt sich das Passwort nicht direkt zurückrechnen. Verglichen werden nur diese
+//            Prüfwerte.
 // ====================================================================================================
 
 // [Basis] Gibt den Prüfwert als Hex-Text zurück, damit nur Prüfwerte verglichen werden.

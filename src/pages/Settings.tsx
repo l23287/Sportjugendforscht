@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/pages/Settings.tsx
-// Zweck: Seite „Einstellungen“: Kernziele, Trainer-Funktionen, Sportart, Backup, Einführung und
-// Rechtstexte.
-// Chunks in dieser Datei: Basis · C1 · C8 · C9 · C10 · C15 · C20
+// Dateiname: Settings.tsx (Ordner: src/pages)
+// Chunks:    Basis · C1 · C8 · C9 · C10 · C15 · C20
+// Aufgabe:   Seite „Einstellungen“: Kernziele, Trainer-Funktionen, Sportart, Backup, Einführung und
+//            Rechtstexte.
+// Erklärung: Diese Seite ist vor allem ein Behälter. Sie reiht aufklappbare Karten untereinander,
+//            und jede Karte ist ein eigener Baustein, z. B. SportPicker oder BackupSettings. Ein
+//            Link auf der Startseite kann eine bestimmte Karte gleich geöffnet anzeigen.
 // ====================================================================================================
 
 // [C1 · C8 · C9 · C10] React-Zustand und Router (Adresse lesen, Seite wechseln).

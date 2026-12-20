@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/TrainerFeaturesSettings.tsx
-// Zweck: Einstellungs-Karte „Trainer-Funktionen“: Hauptschalter plus je ein Schalter pro Funktion.
-// Chunks in dieser Datei: C9 · C9a · C15
+// Dateiname: TrainerFeaturesSettings.tsx (Ordner: src/components)
+// Chunks:    C9 · C9a · C15
+// Aufgabe:   Einstellungs-Karte „Trainer-Funktionen“: Hauptschalter plus je ein Schalter pro
+//            Funktion.
+// Erklärung: Die Karte zeigt für jede Trainer-Funktion einen Schalter und oben einen Hauptschalter
+//            für alle. Welche Funktionen es gibt, steht in lib/trainerFeatures.ts. Änderungen
+//            gelten sofort, einen Speichern-Knopf gibt es nicht.
 // ====================================================================================================
 
 // [C9] Neue Komponente – Karte „Trainer-Funktionen“ in den Einstellungen.

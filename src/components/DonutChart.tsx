@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/DonutChart.tsx
-// Zweck: Ringdiagramm (Donut) für Statistiken, mit Legende und Hervorhebung beim Überfahren.
-// Chunks in dieser Datei: Basis
+// Dateiname: DonutChart.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Ringdiagramm (Donut) für Statistiken, mit Legende und Hervorhebung beim Überfahren.
+// Erklärung: Das Diagramm ist ein Ring aus farbigen Stücken. Je größer der Anteil, desto länger das
+//            Stück. Der Baustein bekommt fertige Zahlen und berechnet daraus, wo jedes Stück
+//            anfängt und wie lang es ist. Gezeichnet wird mit SVG, also mit Formen direkt im
+//            Browser, ohne Zusatzpaket.
 // ====================================================================================================
 
 // [Basis] Zustand für das gerade überfahrene Segment.

@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/AppShell.tsx
-// Zweck: Grundgerüst jeder App-Seite: Hintergrund, Menü, Kopfzeile, Inhaltsbereich.
-// Chunks in dieser Datei: Basis · C2a · Nachtrag
+// Dateiname: AppShell.tsx (Ordner: src/components)
+// Chunks:    Basis · C2a · Nachtrag
+// Aufgabe:   Grundgerüst jeder App-Seite: Hintergrund, Menü, Kopfzeile, Inhaltsbereich.
+// Erklärung: Menü und Kopfzeile sollen auf jeder Seite gleich sein. Deshalb stehen sie einmal hier
+//            und nicht in jeder Seite. In der Mitte ist ein Platzhalter (Outlet), in den die gerade
+//            geöffnete Seite eingesetzt wird. Man kann es sich wie einen Bilderrahmen vorstellen:
+//            Der Rahmen bleibt, das Bild wechselt.
 // ====================================================================================================
 
 // [Basis · C2a] Platzhalter für die jeweilige Seite und die Rahmen-Bausteine.

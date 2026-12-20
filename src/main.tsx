@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/main.tsx
-// Zweck: Einstiegspunkt: lädt React und das globale CSS und zeichnet die App.
-// Chunks in dieser Datei: Basis
+// Dateiname: main.tsx (Ordner: src)
+// Chunks:    Basis
+// Aufgabe:   Einstiegspunkt: lädt React und das globale CSS und zeichnet die App.
+// Erklärung: Das ist der Startknopf der App. Die Datei sucht in index.html das leere Feld „root“
+//            und lässt React dort die Komponente App hineinzeichnen. Danach übernimmt App.tsx.
 // ====================================================================================================
 
 // [Basis] React, das globale Styling (index.css) und die App laden.

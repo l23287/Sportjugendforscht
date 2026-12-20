@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/SportBadge.tsx
-// Zweck: Symbol der Sportart in einer leuchtenden Kachel, in vier Größen.
-// Chunks in dieser Datei: C2 · C15
+// Dateiname: SportBadge.tsx (Ordner: src/components)
+// Chunks:    C2 · C15
+// Aufgabe:   Symbol der Sportart in einer leuchtenden Kachel, in vier Größen.
+// Erklärung: Eine kleine Kachel mit dem Symbol der Sportart, die in deren Farbe leuchtet. Es gibt
+//            sie in vier Größen. Weil mehrere Seiten denselben Baustein benutzen, sieht das Symbol
+//            dort gleich aus.
 // ====================================================================================================
 
 // [C2] Neue Komponente – einheitliches Sporticon mit farblicher Umrandung in der Farbe der Sportart.

@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/id.ts
-// Zweck: Erzeugt eindeutige IDs für neue Einträge (Pläne, Übungen, Notizen …).
-// Chunks in dieser Datei: Basis
+// Dateiname: id.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Erzeugt eindeutige IDs für neue Einträge (Pläne, Übungen, Notizen …).
+// Erklärung: Jeder Plan und jede Übung braucht eine eindeutige Nummer, denn zwei Pläne dürfen
+//            gleich heißen. Diese Funktion erzeugt so eine zufällige Kennung. Ältere Browser
+//            bekommen einen Ersatz aus Uhrzeit und Zufallszahl.
 // ====================================================================================================
 
 // [Basis] Liefert eine neue, eindeutige ID als Text.

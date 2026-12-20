@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/SportPill.tsx
-// Zweck: Anzeige der aktiven Sportart oben rechts; ein Klick führt zu den Einstellungen.
-// Chunks in dieser Datei: C2a · C2b · C15
+// Dateiname: SportPill.tsx (Ordner: src/components)
+// Chunks:    C2a · C2b · C15
+// Aufgabe:   Anzeige der aktiven Sportart oben rechts; ein Klick führt zu den Einstellungen.
+// Erklärung: Oben rechts sieht man immer, welche Sportart gerade gewählt ist. Ein Klick führt zu
+//            den Einstellungen, wo man sie wechseln kann. Handy und Computer benutzen denselben
+//            Baustein.
 // ====================================================================================================
 
 // [C2a] Neue Komponente – Sportart-Anzeige (Sporticon mit farbiger Umrandung + Name) für die Ecke oben rechts.

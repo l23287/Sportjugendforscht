@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/pages/Stopwatch.tsx
-// Zweck: Reiter „Stoppuhr“: Zeit messen und bis zu 10 benannte Werte je Sportart speichern.
-// Chunks in dieser Datei: C12
+// Dateiname: Stopwatch.tsx (Ordner: src/pages)
+// Chunks:    C12
+// Aufgabe:   Reiter „Stoppuhr“: Zeit messen und bis zu 10 benannte Werte je Sportart speichern.
+// Erklärung: Die Seite zeigt die Zeit groß an und hat Knöpfe für Start, Stopp und Zurücksetzen. Die
+//            laufende Uhr selbst liegt im StopwatchContext, deshalb läuft sie auch weiter, wenn man
+//            die Seite verlässt. Gemessene Zeiten kann man mit einem Namen speichern, die beste
+//            wird markiert.
 // ====================================================================================================
 
 // [C12] Neue Seite – Stoppuhr im Übungsbereich (Reiter „Stoppuhr“, alle Sportarten).

@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/App.tsx
-// Zweck: Wurzel der App: Provider (Datenquellen) und alle Routen (Adressen → Seiten).
-// Chunks in dieser Datei: Basis · C3 · C6 · C9 · C10 · C12
+// Dateiname: App.tsx (Ordner: src)
+// Chunks:    Basis · C3 · C6 · C9 · C10 · C12
+// Aufgabe:   Wurzel der App: Provider (Datenquellen) und alle Routen (Adressen → Seiten).
+// Erklärung: Hier wird alles zusammengesteckt. Außen liegen die Provider: Das sind Datenquellen,
+//            aus denen sich alle Seiten darin bedienen können. Dazwischen sitzt die
+//            Passwort-Sperre. Innen steht die Liste der Routen, also welche Adresse welche Seite
+//            zeigt (z. B. /kalender → Calendar.tsx).
 // ====================================================================================================
 
 // [Basis] Router-Bausteine.

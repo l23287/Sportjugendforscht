@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/pages/ServeTraining.tsx
-// Zweck: Reiter „Aufschlagtraining“ (nur Tischtennis): Ziel festlegen, Aufschläge bewerten, Ergebnis mit
-// Verlauf.
-// Chunks in dieser Datei: Basis · C3
+// Dateiname: ServeTraining.tsx (Ordner: src/pages)
+// Chunks:    Basis · C3
+// Aufgabe:   Reiter „Aufschlagtraining“ (nur Tischtennis): Ziel festlegen, Aufschläge bewerten,
+//            Ergebnis mit Verlauf.
+// Erklärung: Die Seite hat vier Ansichten: Übersicht, Ziel festlegen, Training läuft und Ergebnis.
+//            Eine Variable merkt sich, welche gerade dran ist. Während des Trainings tippt man nach
+//            jedem Aufschlag auf gut oder schlecht. Die Quote wird in lib/serveStats.ts berechnet.
 // ====================================================================================================
 
 // [C3] Wird jetzt als Reiter im Übungsbereich angezeigt (/uebungen/aufschlagtraining) und nur bei Tischtennis

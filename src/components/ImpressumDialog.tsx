@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/ImpressumDialog.tsx
-// Zweck: Dialog mit dem Impressum (Name, Anschrift, Kontakt).
-// Chunks in dieser Datei: Basis · Nachtrag
+// Dateiname: ImpressumDialog.tsx (Ordner: src/components)
+// Chunks:    Basis · Nachtrag
+// Aufgabe:   Dialog mit dem Impressum (Name, Anschrift, Kontakt).
+// Erklärung: Ein Fenster mit festem Text: wer für die App verantwortlich ist und wie man diese
+//            Person erreicht. Es funktioniert genauso wie der DatenschutzDialog.
 // ====================================================================================================
 
 // [C20a] Escape schließt den Dialog.

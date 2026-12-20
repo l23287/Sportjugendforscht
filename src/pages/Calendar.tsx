@@ -1,8 +1,13 @@
 // ====================================================================================================
-// Datei: src/pages/Calendar.tsx
-// Zweck: Seite „Kalender“: Monatsansicht, gewählter Tag mit Plänen, Pläne auf Tage legen und Serien-
-// Termine austragen.
-// Chunks in dieser Datei: C6 · C6a · C7 · C7a
+// Dateiname: Calendar.tsx (Ordner: src/pages)
+// Chunks:    C6 · C6a · C7 · C7a
+// Aufgabe:   Seite „Kalender“: Monatsansicht, gewählter Tag mit Plänen, Pläne auf Tage legen und
+//            Serien- Termine austragen.
+// Erklärung: Die Seite zeigt einen Monat und darunter oder daneben den gewählten Tag. Sie hat keine
+//            eigene Terminliste, sondern zeigt die Pläne an ihrem Datum. Dadurch passen Kalender
+//            und Pläne immer zusammen. Man kann Pläne auf einen Tag legen und einzelne Termine
+//            einer Serie austragen. Die Berechnungen kommen aus lib/calendar.ts und
+//            lib/recurrence.ts.
 // ====================================================================================================
 
 // [C6] Neue Seite – Kalender mit Monatsansicht, um Trainings konkret zu planen.

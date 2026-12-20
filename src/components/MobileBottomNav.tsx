@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/MobileBottomNav.tsx
-// Zweck: Untere Menüleiste am Handy (am Computer ausgeblendet).
-// Chunks in dieser Datei: Basis · Nachtrag
+// Dateiname: MobileBottomNav.tsx (Ordner: src/components)
+// Chunks:    Basis · Nachtrag
+// Aufgabe:   Untere Menüleiste am Handy (am Computer ausgeblendet).
+// Erklärung: Auf dem Handy liegt das Menü unten, weil man es dort gut mit dem Daumen erreicht. Die
+//            Menüpunkte kommen aus lib/nav.ts, genau wie bei der Seitenleiste am Computer.
 // ====================================================================================================
 
 // [Basis] Router-Link und Liste der Menüpunkte.

@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/pages/PlansOverview.tsx
-// Zweck: Startseite „Trainingspläne“: Begrüßung, Erinnerungen, Suche, Kernziele und Pläne nach Status.
-// Chunks in dieser Datei: Basis · C2 · C5 · C6a · C7 · C8 · C8a · C14 · C17 · C19
+// Dateiname: PlansOverview.tsx (Ordner: src/pages)
+// Chunks:    Basis · C2 · C5 · C6a · C7 · C8 · C8a · C14 · C17 · C19
+// Aufgabe:   Startseite „Trainingspläne“: Begrüßung, Erinnerungen, Suche, Kernziele und Pläne nach
+//            Status.
+// Erklärung: Das ist die Startseite. Sie sortiert die Pläne in Gruppen: heute, ausstehend,
+//            vergangen und ohne Datum. Vieles darauf sind fertige Bausteine, z. B. PlanCard für
+//            jeden Plan oder ReminderCards für Erinnerungen. Die Seite setzt sie nur zusammen.
 // ====================================================================================================
 
 // [Basis] React-Bausteine, Seitenwechsel und Symbole.

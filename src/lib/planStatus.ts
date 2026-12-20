@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/planStatus.ts
-// Zweck: Status eines Plans (Heute / Ausstehend / Vergangen) samt Farben, Texten und Reihenfolge.
-// Chunks in dieser Datei: C6a · C7
+// Dateiname: planStatus.ts (Ordner: src/lib)
+// Chunks:    C6a · C7
+// Aufgabe:   Status eines Plans (Heute / Ausstehend / Vergangen) samt Farben, Texten und
+//            Reihenfolge.
+// Erklärung: Die Datei vergleicht das Datum eines Plans mit heute. Daraus ergibt sich „Heute“,
+//            „Ausstehend“ oder „Vergangen“. Auch die passenden Farben stehen hier, damit ein Status
+//            auf allen Seiten gleich aussieht.
 // ====================================================================================================
 
 // [C6a] Zeitlicher Status eines Plans – ersetzt die Einteilung „überfällig / nicht überfällig“.

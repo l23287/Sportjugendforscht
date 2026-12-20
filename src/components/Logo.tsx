@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/Logo.tsx
-// Zweck: Logo der App: Bildmarke (SVG) und Wortmarke mit Schriftzug.
-// Chunks in dieser Datei: Basis · C1
+// Dateiname: Logo.tsx (Ordner: src/components)
+// Chunks:    Basis · C1
+// Aufgabe:   Logo der App: Bildmarke (SVG) und Wortmarke mit Schriftzug.
+// Erklärung: Das Logo ist kein Bild, sondern wird aus Formen gezeichnet (SVG). So bleibt es in
+//            jeder Größe scharf. Es gibt das Zeichen allein und das Zeichen mit Schriftzug.
 // ====================================================================================================
 
 // [Basis] SVG-Typen und aktive Sportart (für die Unterzeile der Wortmarke).

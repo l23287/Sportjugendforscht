@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/Sidebar.tsx
-// Zweck: Seitenleiste mit Logo und Menü am Computer (am Handy ausgeblendet).
-// Chunks in dieser Datei: Basis
+// Dateiname: Sidebar.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Seitenleiste mit Logo und Menü am Computer (am Handy ausgeblendet).
+// Erklärung: Das Menü am linken Rand, sichtbar am Computer. Die Menüpunkte kommen aus lib/nav.ts.
+//            Der Punkt der gerade geöffneten Seite wird blau hervorgehoben.
 // ====================================================================================================
 
 // [Basis] Router-Link, Menüpunkte und Logo.

@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/SearchInput.tsx
-// Zweck: Suchfeld mit Lupe und Knopf zum Leeren.
-// Chunks in dieser Datei: Basis
+// Dateiname: SearchInput.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Suchfeld mit Lupe und Knopf zum Leeren.
+// Erklärung: Das Suchfeld zeigt nur die Eingabe an und meldet jeden Buchstaben an die Seite. Das
+//            eigentliche Suchen macht die Seite selbst. Deshalb passt das Feld für Pläne, Übungen
+//            und Sportarten.
 // ====================================================================================================
 
 // [Basis] Symbole Lupe und Kreuz.

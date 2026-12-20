@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/sportStyle.ts
-// Zweck: Styling: dezentes Leuchten in der Farbe der Sportart für Sport-Elemente (Anzeige, Auswahl,
-// Abzeichen).
-// Chunks in dieser Datei: C2c · C15
+// Dateiname: sportStyle.ts (Ordner: src/lib)
+// Chunks:    C2c · C15
+// Aufgabe:   Styling: dezentes Leuchten in der Farbe der Sportart für Sport-Elemente (Anzeige,
+//            Auswahl, Abzeichen).
+// Erklärung: Jede Sportart hat eine eigene Farbe. Diese Funktion macht daraus einen feinen Rand,
+//            einen leicht gefärbten Hintergrund und ein sanftes Leuchten. Es gibt drei Stärken, die
+//            stärkste zeigt die ausgewählte Sportart.
 // ====================================================================================================
 
 // [C2c · C15] Typ für Inline-Styles.

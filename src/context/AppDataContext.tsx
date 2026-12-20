@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/context/AppDataContext.tsx
-// Zweck: Zentraler Datenspeicher der App: lädt, prüft, speichert und filtert alle Daten und bietet
-// Funktionen zum Ändern.
-// Chunks in dieser Datei: Basis · C4 · C5 · C7 · C8 · C9 · C11 · C12 · C13 · C14 · C19 · C20
+// Dateiname: AppDataContext.tsx (Ordner: src/context)
+// Chunks:    Basis · C4 · C5 · C7 · C8 · C9 · C11 · C12 · C13 · C14 · C19 · C20
+// Aufgabe:   Zentraler Datenspeicher der App: lädt, prüft, speichert und filtert alle Daten und
+//            bietet Funktionen zum Ändern.
+// Erklärung: Das ist das Gedächtnis der App. Beim Start holt die Datei alle gespeicherten Daten aus
+//            dem Browser und prüft sie. Seiten lesen Daten nur von hier und ändern sie nur über
+//            Funktionen wie addPlan(). Nach jeder Änderung wird automatisch gespeichert. Seiten
+//            bekommen normalerweise nur die Daten der gerade gewählten Sportart.
 // ====================================================================================================
 
 // [Basis · C9] React-Bausteine.

@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/pages/Exercises.tsx
-// Zweck: Reiter „Übungen“: Liste aller Übungen der Sportart mit Suche, Anlegen, Bearbeiten und Löschen.
-// Chunks in dieser Datei: Basis · C3 · C5
+// Dateiname: Exercises.tsx (Ordner: src/pages)
+// Chunks:    Basis · C3 · C5
+// Aufgabe:   Reiter „Übungen“: Liste aller Übungen der Sportart mit Suche, Anlegen, Bearbeiten und
+//            Löschen.
+// Erklärung: Die Seite holt die Übungen aus dem AppDataContext, filtert sie nach dem Suchtext und
+//            zeigt für jede eine Karte. Für Anlegen und Bearbeiten öffnet sie dasselbe Formular,
+//            einmal leer und einmal ausgefüllt. Vor dem Löschen fragt sie nach.
 // ====================================================================================================
 
 // [Basis · C5] React-Bausteine, Symbole und App-Daten.

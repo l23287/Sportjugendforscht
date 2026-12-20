@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/serveStats.ts
-// Zweck: Auswertung des Aufschlagtrainings (Quote und Verlauf).
-// Chunks in dieser Datei: Basis
+// Dateiname: serveStats.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Auswertung des Aufschlagtrainings (Quote und Verlauf).
+// Erklärung: Beim Aufschlagtraining wird jeder Aufschlag als gut oder schlecht gezählt. Hier wird
+//            daraus die Trefferquote: gute Aufschläge geteilt durch alle Aufschläge. Für das
+//            Diagramm wird die Quote nach jedem einzelnen Aufschlag neu berechnet.
 // ====================================================================================================
 
 // [Basis] Datentypen der Aufschläge und des Liniendiagramms.

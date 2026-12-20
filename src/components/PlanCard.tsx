@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/PlanCard.tsx
-// Zweck: Karte eines Trainingsplans in der Pläne-Übersicht: Status, Name, Kennzahlen und Aktionen.
-// Chunks in dieser Datei: Basis · C4 · C6a · C7 · C9 · C17
+// Dateiname: PlanCard.tsx (Ordner: src/components)
+// Chunks:    Basis · C4 · C6a · C7 · C9 · C17
+// Aufgabe:   Karte eines Trainingsplans in der Pläne-Übersicht: Status, Name, Kennzahlen und
+//            Aktionen.
+// Erklärung: Die Karte zeigt einen Plan in Kurzform. Im Plan stehen nur die IDs der Übungen,
+//            deshalb sucht die Karte die echten Übungen dazu und zählt ihre Dauer zusammen. Klicks
+//            auf Bearbeiten, Duplizieren oder Löschen meldet sie an die Startseite.
 // ====================================================================================================
 
 // [Basis · C17] Link zur Detailseite und Symbole.

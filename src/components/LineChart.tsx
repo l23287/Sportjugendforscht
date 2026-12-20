@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/components/LineChart.tsx
-// Zweck: Liniendiagramm für das Aufschlagtraining: Trefferquote im Verlauf, Punkte grün/rot je Aufschlag.
-// Chunks in dieser Datei: Basis
+// Dateiname: LineChart.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Liniendiagramm für das Aufschlagtraining: Trefferquote im Verlauf, Punkte blau/rot je
+//            Aufschlag.
+// Erklärung: Das Diagramm zeigt, wie sich die Trefferquote mit jedem Aufschlag verändert. Aus jeder
+//            Zahl wird ein Punkt berechnet: weiter rechts heißt später, weiter oben heißt besser.
+//            Die Punkte werden mit einer glatten Linie verbunden. Blau war ein guter Aufschlag, rot
+//            ein schlechter.
 // ====================================================================================================
 
 // [Basis] Zustand für den überfahrenen Punkt.

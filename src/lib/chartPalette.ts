@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/chartPalette.ts
-// Zweck: Styling: Farben für Diagramme (Donut-Diagramm in den Statistiken).
-// Chunks in dieser Datei: Basis
+// Dateiname: chartPalette.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Styling: Farben für Diagramme (Donut-Diagramm in den Statistiken).
+// Erklärung: Eine kurze Liste von Farben für das Ringdiagramm. Sie sind so gewählt, dass man sie
+//            auf dunklem Grund gut unterscheiden kann, auch bei einer Farbsehschwäche. Grau steht
+//            für alles Übrige.
 // ====================================================================================================
 
 // Validierte kategoriale Palette (dunkler Modus) aus der dataviz-Skill-Referenzpalette,

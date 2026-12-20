@@ -19,9 +19,10 @@ Abschnitt. Diese Kommentare erklären, wofür der Code da ist, und nennen die Ch
 
 ```ts
 // ====================================================================================================
-// Datei: src/lib/backup.ts
-// Zweck: Backup: alle Daten als JSON-Datei exportieren, Dateien prüfen und wiederherstellen, …
-// Chunks in dieser Datei: C20
+// Dateiname: backup.ts (Ordner: src/lib)
+// Chunks:    C20
+// Aufgabe:   Backup: alle Daten als JSON-Datei exportieren, Dateien prüfen und wiederherstellen, …
+// Erklärung: Alle Daten liegen nur im Browser. Löscht jemand den Browser-Speicher, sind sie weg. …
 // ====================================================================================================
 ```
 

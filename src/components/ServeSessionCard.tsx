@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/ServeSessionCard.tsx
-// Zweck: Karte einer abgeschlossenen Aufschlag-Session im Verlauf.
-// Chunks in dieser Datei: Basis
+// Dateiname: ServeSessionCard.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Karte einer abgeschlossenen Aufschlag-Session im Verlauf.
+// Erklärung: Die Karte fasst ein abgeschlossenes Aufschlagtraining zusammen: Datum, Ziel, Anzahl
+//            der Aufschläge und Trefferquote. Die Quote lässt sie von lib/serveStats.ts berechnen.
 // ====================================================================================================
 
 // [Basis] Symbole, Datentyp, Auswertung, Datumsformat und Icon-Knopf.

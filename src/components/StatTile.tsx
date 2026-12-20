@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/StatTile.tsx
-// Zweck: Kennzahl-Kachel (z. B. in den Statistiken): Symbol, großer Wert, Beschriftung.
-// Chunks in dieser Datei: Basis
+// Dateiname: StatTile.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Kennzahl-Kachel (z. B. in den Statistiken): Symbol, großer Wert, Beschriftung.
+// Erklärung: Eine Kachel für eine einzelne Zahl, z. B. die Anzahl der Pläne. Sie bekommt Symbol,
+//            Wert und Beschriftung fertig geliefert und rechnet nichts selbst.
 // ====================================================================================================
 
 // [Basis] Typ für beliebigen anzeigbaren Inhalt.

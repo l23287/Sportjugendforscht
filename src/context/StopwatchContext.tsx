@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/context/StopwatchContext.tsx
-// Zweck: Stellt allen Seiten eine gemeinsame Stoppuhr bereit, die beim Seitenwechsel und Neuladen
-// weiterläuft.
-// Chunks in dieser Datei: C12
+// Dateiname: StopwatchContext.tsx (Ordner: src/context)
+// Chunks:    C12
+// Aufgabe:   Stellt allen Seiten eine gemeinsame Stoppuhr bereit, die beim Seitenwechsel und
+//            Neuladen weiterläuft.
+// Erklärung: Würde die Stoppuhr nur in ihrer Seite leben, wäre sie beim Seitenwechsel weg. Deshalb
+//            liegt sie hier, oberhalb aller Seiten. Der Zustand wird zusätzlich im Browser
+//            gespeichert und übersteht so auch ein Neuladen. Das Rechnen selbst steht in
+//            lib/stopwatch.ts.
 // ====================================================================================================
 
 // [C12] Neuer Context – EINE Stoppuhr für die ganze App. Sie läuft weiter bei Reiter- oder Seitenwechsel und nach dem

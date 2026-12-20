@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/SportAppearancePicker.tsx
-// Zweck: Auswahl von Symbol und Farbe für eine eigene Sportart.
-// Chunks in dieser Datei: C2
+// Dateiname: SportAppearancePicker.tsx (Ordner: src/components)
+// Chunks:    C2
+// Aufgabe:   Auswahl von Symbol und Farbe für eine eigene Sportart.
+// Erklärung: Wer eine eigene Sportart anlegt, wählt hier Symbol und Farbe aus. Es gibt nur feste
+//            Vorschläge, damit alles gut lesbar bleibt. Die Auswahl wird an den SportPicker
+//            gemeldet, gespeichert wird hier nichts.
 // ====================================================================================================
 
 // [C2] Neue Komponente – Auswahl von Symbol und Farbe für eigene Sportarten.

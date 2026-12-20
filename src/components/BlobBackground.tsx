@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/BlobBackground.tsx
-// Zweck: Hintergrund: drei weichgezeichnete, langsam schwebende Farbflecken hinter allen Seiten.
-// Chunks in dieser Datei: Basis
+// Dateiname: BlobBackground.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Hintergrund: drei weichgezeichnete, langsam schwebende Farbflecken hinter allen
+//            Seiten.
+// Erklärung: Reine Dekoration: drei unscharfe Farbflecken, die sich langsam bewegen. Sie liegen
+//            hinter dem Inhalt. Vorleseprogramme überspringen sie.
 // ====================================================================================================
 
 // [Basis] Baustein für den Hintergrund.

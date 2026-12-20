@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/StrengthSummary.tsx
-// Zweck: Kurzbeschreibung der Sätze einer Gym-Übung, z. B. „3 Sätze · 8–12 Wdh. · 30–40 kg“.
-// Chunks in dieser Datei: C11
+// Dateiname: StrengthSummary.tsx (Ordner: src/components)
+// Chunks:    C11
+// Aufgabe:   Kurzbeschreibung der Sätze einer Gym-Übung, z. B. „3 Sätze · 8–12 Wdh. · 30–40 kg“.
+// Erklärung: Zeigt die Sätze einer Kraftübung als kurze Zeile an. Den Text dafür baut
+//            lib/strength.ts. Dieser Baustein sorgt nur dafür, dass die Zeile auf dem Handy an
+//            einer passenden Stelle umbricht.
 // ====================================================================================================
 
 // [C11] Kurzbeschreibung der Sätze („3 Sätze · 8–12 Wdh. · 30–40 kg · Pause 1:30 Min.“) als gemeinsamer Baustein für

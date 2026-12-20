@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/dateKey.ts
-// Zweck: Zeitzonensichere Datumshilfen: ein Tag als Text „JJJJ-MM-TT“.
-// Chunks in dieser Datei: C6
+// Dateiname: dateKey.ts (Ordner: src/lib)
+// Chunks:    C6
+// Aufgabe:   Zeitzonensichere Datumshilfen: ein Tag als Text „JJJJ-MM-TT“.
+// Erklärung: Ein Datum kann im Computer durch Zeitzonen um einen Tag verrutschen. Um das zu
+//            vermeiden, wird ein Tag hier als einfacher Text gespeichert, z. B. 2026-12-20. Die
+//            Datei wandelt zwischen diesem Text und einem echten Datum um und prüft, ob es den Tag
+//            wirklich gibt.
 // ====================================================================================================
 
 // [C6] Zeitzonensichere Datums-Helfer. Ein Kalendertag wird als reiner Text „JJJJ-MM-TT“ (DateKey) behandelt –

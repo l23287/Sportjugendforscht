@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/coreGoals.ts
-// Zweck: Regeln für Kernziele: Obergrenze, Textlänge, Prüfung, sicheres Einlesen.
-// Chunks in dieser Datei: C8
+// Dateiname: coreGoals.ts (Ordner: src/lib)
+// Chunks:    C8
+// Aufgabe:   Regeln für Kernziele: Obergrenze, Textlänge, Prüfung, sicheres Einlesen.
+// Erklärung: Hier stehen die Regeln für Kernziele: höchstens drei je Sportart und höchstens 80
+//            Zeichen. Die Datei prüft einen eingegebenen Text und liefert eine Fehlermeldung, wenn
+//            etwas nicht passt, z. B. wenn es das Ziel schon gibt.
 // ====================================================================================================
 
 // [C8] Regeln für Kernziele – Obergrenze, Textlänge, Prüfung und defensives Einlesen aus dem Speicher.

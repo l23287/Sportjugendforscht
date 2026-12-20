@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/pages/PlanForm.tsx
-// Zweck: Formular zum Anlegen und Bearbeiten eines Plans: Angaben, Termin mit Wiederholung und
-// Übungsauswahl.
-// Chunks in dieser Datei: Basis · C4 · C5 · C6 · C7 · C7a · C9 · C18
+// Dateiname: PlanForm.tsx (Ordner: src/pages)
+// Chunks:    Basis · C4 · C5 · C6 · C7 · C7a · C9 · C18
+// Aufgabe:   Formular zum Anlegen und Bearbeiten eines Plans: Angaben, Termin mit Wiederholung und
+//            Übungsauswahl.
+// Erklärung: Ein Formular für zwei Aufgaben: Ohne Plan in der Adresse ist es leer und legt einen
+//            neuen an, mit Plan ist es schon ausgefüllt. Links sucht man Übungen aus, rechts stehen
+//            die gewählten in ihrer Reihenfolge. Beim Absenden werden die Eingaben geprüft. Erst
+//            wenn alles stimmt, wird über addPlan() oder updatePlan() gespeichert.
 // ====================================================================================================
 
 // [Basis · C6 · C7 · C9] React-Bausteine.

@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/Disclaimer.tsx
-// Zweck: Fester Hinweis-Streifen unten auf jeder Seite (Testphase, KI, kein Datenschutz).
-// Chunks in dieser Datei: Basis · Nachtrag
+// Dateiname: Disclaimer.tsx (Ordner: src/components)
+// Chunks:    Basis · Nachtrag
+// Aufgabe:   Fester Hinweis-Streifen unten auf jeder Seite (Testphase, KI, kein Datenschutz).
+// Erklärung: Ein kleiner Streifen mit einem festen Hinweistext, der immer am unteren Rand steht. Er
+//            liegt in App.tsx außerhalb der Passwort-Sperre und ist deshalb schon vor der Anmeldung
+//            zu sehen.
 // ====================================================================================================
 
 // [Basis] Baustein für den Hinweis-Streifen.

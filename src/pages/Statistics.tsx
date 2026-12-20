@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/pages/Statistics.tsx
-// Zweck: Seite „Statistiken“: Streak, Zeiträume, Kennzahlen, Planerfüllung, Bestwerte und Verteilungen der
-// aktiven Sportart.
-// Chunks in dieser Datei: Basis · C1 · C2 · C5 · C9 · C14
+// Dateiname: Statistics.tsx (Ordner: src/pages)
+// Chunks:    Basis · C1 · C2 · C5 · C9 · C14
+// Aufgabe:   Seite „Statistiken“: Streak, Zeiträume, Kennzahlen, Planerfüllung, Bestwerte und
+//            Verteilungen der aktiven Sportart.
+// Erklärung: Die Seite holt Pläne, Übungen und Protokoll, lässt daraus Kennzahlen berechnen und
+//            zeigt sie als Kacheln, Balken und Ringdiagramm. Gerechnet wird in lib (stats,
+//            insights, streak), gezeichnet in components. Die Zahlen gelten für die gewählte
+//            Sportart, nur der Streak zählt über alle.
 // ====================================================================================================
 
 // [Basis] React-Bausteine, Symbole und App-Daten.

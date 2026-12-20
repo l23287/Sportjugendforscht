@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/storage.ts
-// Zweck: Speichern und Laden im Browser (localStorage); alle Schlüssel beginnen mit „trainerpro:“.
-// Chunks in dieser Datei: Basis
+// Dateiname: storage.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Speichern und Laden im Browser (localStorage); alle Schlüssel beginnen mit
+//            „trainerpro:“.
+// Erklärung: Der Browser hat einen kleinen eigenen Speicher, den localStorage. Er kann nur Text
+//            speichern. saveJSON macht aus Daten einen Text und legt ihn ab, loadJSON holt den Text
+//            und macht wieder Daten daraus. Ist nichts da oder etwas kaputt, kommt ein Ersatzwert
+//            zurück, damit die App nicht abstürzt.
 // ====================================================================================================
 
 // [Basis] Vorsilbe für alle Speicher-Schlüssel der App.

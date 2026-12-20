@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/ConfirmDialog.tsx
-// Zweck: Bestätigungsdialog für Löschen und ähnliche Aktionen („Wirklich …?“).
-// Chunks in dieser Datei: Basis · C20a
+// Dateiname: ConfirmDialog.tsx (Ordner: src/components)
+// Chunks:    Basis · C20a
+// Aufgabe:   Bestätigungsdialog für Löschen und ähnliche Aktionen („Wirklich …?“).
+// Erklärung: Vor dem Löschen soll die App nachfragen. Dieser Dialog bekommt Titel und Text von der
+//            Seite und zeigt zwei Knöpfe. Was beim Bestätigen passiert, entscheidet die Seite, die
+//            ihn benutzt. Deshalb passt er für Pläne, Übungen und alles andere.
 // ====================================================================================================
 
 // [Basis · C20a] Typen, Escape-Taste und Knopf-Baustein.

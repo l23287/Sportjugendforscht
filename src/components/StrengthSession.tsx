@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/components/StrengthSession.tsx
-// Zweck: Satz-Ansicht für Gym-Übungen: Satz für Satz mit Gewicht, automatischer Satzpause und Abschluss.
-// Chunks in dieser Datei: C11 · C11a · C13
+// Dateiname: StrengthSession.tsx (Ordner: src/components)
+// Chunks:    C11 · C11a · C13
+// Aufgabe:   Satz-Ansicht für Gym-Übungen: Satz für Satz mit Gewicht, automatischer Satzpause und
+//            Abschluss.
+// Erklärung: Das ist die Trainingsansicht für Kraftübungen. Sie wechselt zwischen drei Phasen: Satz
+//            machen, Pause, fertig. Nach jedem Satz startet die Pause automatisch und zählt
+//            herunter. Das Gewicht kann man unterwegs ändern. Am Ende wird die Übung ins Protokoll
+//            geschrieben, daraus entstehen später Statistik und Streak.
 // ====================================================================================================
 
 // [C11] Neue Komponente – Ausführung einer Gym-Übung Satz für Satz.

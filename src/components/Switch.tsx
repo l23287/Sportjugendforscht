@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/Switch.tsx
-// Zweck: Ein/Aus-Schalter im App-Design (mit Zwischenzustand für den Hauptschalter).
-// Chunks in dieser Datei: C9 · C9a
+// Dateiname: Switch.tsx (Ordner: src/components)
+// Chunks:    C9 · C9a
+// Aufgabe:   Ein/Aus-Schalter im App-Design (mit Zwischenzustand für den Hauptschalter).
+// Erklärung: Ein Schalter zum Ein- und Ausschalten, wie man ihn vom Handy kennt. Er kann auch
+//            „teilweise an“ anzeigen, wenn bei einem Hauptschalter nur ein Teil der Funktionen
+//            aktiv ist. Den neuen Zustand meldet er an den Baustein, der ihn benutzt.
 // ====================================================================================================
 
 // [C9] Neue Komponente – Ein/Aus-Schalter im App-Design.

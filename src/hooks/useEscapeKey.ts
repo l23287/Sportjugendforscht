@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/hooks/useEscapeKey.ts
-// Zweck: Escape-Taste schließt Dialoge (genutzt von Modal, ConfirmDialog und weiteren Dialogen).
-// Chunks in dieser Datei: C20a
+// Dateiname: useEscapeKey.ts (Ordner: src/hooks)
+// Chunks:    C20a
+// Aufgabe:   Escape-Taste schließt Dialoge (genutzt von Modal, ConfirmDialog und weiteren
+//            Dialogen).
+// Erklärung: Ein Hook ist eine wiederverwendbare Fähigkeit für Bausteine. Dieser hier wartet auf
+//            die Escape-Taste und ruft dann die Schließen-Funktion auf, aber nur solange der Dialog
+//            offen ist. So muss das nicht in jedem Dialog neu programmiert werden.
 // ====================================================================================================
 
 // [C20a] Escape schließt Dialoge – zentral für alle `Modal`- und `ConfirmDialog`-Dialoge der App (beim erneuten Test von

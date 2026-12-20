@@ -1,7 +1,11 @@
 /* ================================================================================================== */
-/* Datei: src/index.css
-   Zweck: Globale Stile: Schriften, Farbpalette (Design-Tokens), Grundstile und Animationen.
-   Chunks in dieser Datei: Basis · C10 · C14 */
+/* Dateiname: index.css (Ordner: src)
+   Chunks:    Basis · C10 · C14
+   Aufgabe:   Globale Stile: Schriften, Farbpalette (Design-Tokens), Grundstile und Animationen.
+   Erklärung: Hier wird das Aussehen der ganzen App festgelegt. Farben und Schriften bekommen einmal
+              einen Namen und werden dann überall über diesen Namen benutzt. Ändert man hier eine
+              Farbe, ändert sie sich in der ganzen App. Dazu kommen einfache Animationen wie das
+              sanfte Einblenden. */
 /* ================================================================================================== */
 
 /* [Basis] Schriften und Tailwind laden. */

@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/IconButton.tsx
-// Zweck: Runder Knopf nur mit Symbol (z. B. Bearbeiten, Löschen).
-// Chunks in dieser Datei: Basis
+// Dateiname: IconButton.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Runder Knopf nur mit Symbol (z. B. Bearbeiten, Löschen).
+// Erklärung: Ein runder Knopf, auf dem nur ein Symbol ist. Weil dort kein Text steht, muss man
+//            immer eine Beschriftung mitgeben. Sie erscheint beim Darüberfahren und wird von
+//            Vorleseprogrammen gelesen.
 // ====================================================================================================
 
 // [Basis] Typen für Button-Eigenschaften und Inhalt.

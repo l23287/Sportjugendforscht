@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/pages/Onboarding.tsx
-// Zweck: Einführung beim ersten Start: sechs Schritte von der Sportart-Wahl bis „Los geht's“.
-// Chunks in dieser Datei: Basis · C10 · C15
+// Dateiname: Onboarding.tsx (Ordner: src/pages)
+// Chunks:    Basis · C10 · C15
+// Aufgabe:   Einführung beim ersten Start: sechs Schritte von der Sportart-Wahl bis „Los geht's“.
+// Erklärung: Wer die App zum ersten Mal öffnet, wird hier in sechs Schritten herumgeführt. Die
+//            Seite merkt sich, bei welchem Schritt man ist, und zeigt dazu Text und eine kleine
+//            Vorschau. Am Ende wird gespeichert, dass die Einführung gesehen wurde.
 // ====================================================================================================
 
 // [C10] Neue App-Einführung – ersetzt die alte dreiteilige Tischtennis-Einführung (Abstimmung im Team).

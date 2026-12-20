@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/DuplicatePlanDialog.tsx
-// Zweck: Dialog „Plan duplizieren“: Kopie mit neuem Namen/Datum anlegen, optional mit Wiederholung.
-// Chunks in dieser Datei: C17
+// Dateiname: DuplicatePlanDialog.tsx (Ordner: src/components)
+// Chunks:    C17
+// Aufgabe:   Dialog „Plan duplizieren“: Kopie mit neuem Namen/Datum anlegen, optional mit
+//            Wiederholung.
+// Erklärung: Hier gibt man Name und Datum für die Kopie eines Plans ein. Die Felder sind schon
+//            sinnvoll ausgefüllt. Nach dem Klick auf Duplizieren wird ein neuer Plan angelegt und
+//            gleich geöffnet. Welche Angaben übernommen werden, steht in lib/planCopy.ts.
 // ====================================================================================================
 
 // [C17] Neue Komponente – Dialog „Plan duplizieren“ (gleich auf der Plankarte und im Plandetail).

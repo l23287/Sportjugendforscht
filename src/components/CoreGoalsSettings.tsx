@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/CoreGoalsSettings.tsx
-// Zweck: Einstellungs-Karte „Kernziele“: bis zu drei Ziele je Sportart anlegen, sortieren, abhaken,
-// bearbeiten, löschen.
-// Chunks in dieser Datei: C8 · C15
+// Dateiname: CoreGoalsSettings.tsx (Ordner: src/components)
+// Chunks:    C8 · C15
+// Aufgabe:   Einstellungs-Karte „Kernziele“: bis zu drei Ziele je Sportart anlegen, sortieren,
+//            abhaken, bearbeiten, löschen.
+// Erklärung: Hier legt man Kernziele an, ändert sie, sortiert sie und löscht sie. Sind schon drei
+//            vorhanden, erscheint statt des Formulars ein Hinweis. Die Regeln dafür stehen in
+//            lib/coreGoals.ts, angezeigt werden die Ziele auf der Startseite in CoreGoalsPanel.tsx.
 // ====================================================================================================
 
 // [C8] Neue Komponente – Kernziele in den Einstellungen festlegen (bis zu drei je Sportart).

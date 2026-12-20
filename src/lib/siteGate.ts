@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/siteGate.ts
-// Zweck: Prüfwert (Hash) des Zugangspassworts für die Passwortabfrage.
-// Chunks in dieser Datei: Basis
+// Dateiname: siteGate.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Prüfwert (Hash) des Zugangspassworts für die Passwortabfrage.
+// Erklärung: Hier steht nur der Prüfwert (Hash) des richtigen Passworts. Die Passwort-Sperre
+//            rechnet die Eingabe ebenfalls in einen Prüfwert um und vergleicht beide. Die Sperre
+//            läuft im Browser und ist deshalb nur ein einfacher Schutz, keine echte Sicherheit.
 // ====================================================================================================
 
 // [Basis] Erwarteter SHA-256-Prüfwert; SiteGate vergleicht den Prüfwert der Eingabe damit.

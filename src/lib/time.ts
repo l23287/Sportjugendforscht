@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/time.ts
-// Zweck: Helfer für Dauer und Datum: Umrechnen, Formatieren und Prüfen von Zeitangaben.
-// Chunks in dieser Datei: Basis · C4 · C6 · C6a
+// Dateiname: time.ts (Ordner: src/lib)
+// Chunks:    Basis · C4 · C6 · C6a
+// Aufgabe:   Helfer für Dauer und Datum: Umrechnen, Formatieren und Prüfen von Zeitangaben.
+// Erklärung: Die App speichert jede Dauer in Sekunden, weil sich damit genau rechnen lässt. Für
+//            Menschen wird daraus hier ein lesbarer Text, z. B. 90 → „1:30 Min.“. Umgekehrt werden
+//            die Eingaben in Minuten und Sekunden geprüft und umgerechnet.
 // ====================================================================================================
 
 // [C6] Zeitzonensichere Datums-Helfer.

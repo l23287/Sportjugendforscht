@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/Collapsible.tsx
-// Zweck: Bausteine zum Auf- und Zuklappen: animierter Bereich, Pfeil und aufklappbare Karte.
-// Chunks in dieser Datei: C15
+// Dateiname: Collapsible.tsx (Ordner: src/components)
+// Chunks:    C15
+// Aufgabe:   Bausteine zum Auf- und Zuklappen: animierter Bereich, Pfeil und aufklappbare Karte.
+// Erklärung: Damit lassen sich Bereiche auf- und zuklappen. Der Baustein merkt sich, ob er offen
+//            ist, und zeigt oder versteckt den Inhalt mit einer kurzen Bewegung. Auf der
+//            Einstellungsseite benutzen ihn mehrere Karten, deshalb klappen alle gleich.
 // ====================================================================================================
 
 // [C15] Neue Komponenten – einheitliches Ein-/Ausklappen in der ganzen App.

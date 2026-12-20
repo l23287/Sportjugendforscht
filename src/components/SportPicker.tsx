@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/SportPicker.tsx
-// Zweck: Sportart-Auswahl in den Einstellungen: aktuelle Sportart, Suche, Liste nach Kategorien, eigene
-// Sportarten.
-// Chunks in dieser Datei: C1 · C2 · C2c · C5 · C8 · C12 · C13 · C15
+// Dateiname: SportPicker.tsx (Ordner: src/components)
+// Chunks:    C1 · C2 · C2c · C5 · C8 · C12 · C13 · C15
+// Aufgabe:   Sportart-Auswahl in den Einstellungen: aktuelle Sportart, Suche, Liste nach
+//            Kategorien, eigene Sportarten.
+// Erklärung: Hier wählt man die Sportart, für die man gerade plant. Man kann suchen, aus Gruppen
+//            wählen oder eine eigene anlegen. Löscht man eine eigene Sportart, werden auch ihre
+//            Pläne und Übungen gelöscht. Deshalb nennt die Abfrage vorher genau, was verloren geht.
 // ====================================================================================================
 
 // [C1] Neue Komponente – Sportart-Auswahl für die Einstellungen.

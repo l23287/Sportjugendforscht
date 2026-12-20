@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/insights.ts
-// Zweck: Rechnet die erweiterten Kennzahlen der Statistik-Seite aus (Zeiträume, Planerfüllung, Bestwerte,
-// Fortschritt).
-// Chunks in dieser Datei: C14
+// Dateiname: insights.ts (Ordner: src/lib)
+// Chunks:    C14
+// Aufgabe:   Rechnet die erweiterten Kennzahlen der Statistik-Seite aus (Zeiträume, Planerfüllung,
+//            Bestwerte, Fortschritt).
+// Erklärung: Hier werden die genaueren Statistiken ausgerechnet, z. B. wie viel diese Woche
+//            trainiert wurde oder welche Übung lange nicht dran war. Grundlage ist das Protokoll
+//            der beendeten Übungen. Gibt es noch zu wenig Daten, sagt die App das ehrlich, statt zu
+//            schätzen. Angezeigt werden die Werte in components/StatisticsInsights.tsx.
 // ====================================================================================================
 
 // [C14] Erweiterte Kennzahlen je Sportart („markante Werte“). Alle Berechnungen aus vorhandenen Daten:

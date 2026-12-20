@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/StreakBadge.tsx
-// Zweck: Kleine Flamme mit der Zahl der Tage in Folge auf der Startseite; führt zur Statistik.
-// Chunks in dieser Datei: C14 · C14a
+// Dateiname: StreakBadge.tsx (Ordner: src/components)
+// Chunks:    C14 · C14a
+// Aufgabe:   Kleine Flamme mit der Zahl der Tage in Folge auf der Startseite; führt zur Statistik.
+// Erklärung: Die kleine Flamme auf der Startseite. Sie zeigt, wie viele Tage in Folge man aktiv
+//            war. Läuft eine Serie, ist sie orange, sonst grau. Ein Klick führt zur Statistik.
+//            Gezählt wird in lib/streak.ts.
 // ====================================================================================================
 
 // [C14a] Zahl = Tage in Folge.

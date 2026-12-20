@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/context/SportContext.tsx
-// Zweck: Verwaltet die aktive Sportart und die eigenen Sportarten und stellt sie allen Seiten bereit.
-// Chunks in dieser Datei: Basis · C1 · C2 · C11
+// Dateiname: SportContext.tsx (Ordner: src/context)
+// Chunks:    Basis · C1 · C2 · C11
+// Aufgabe:   Verwaltet die aktive Sportart und die eigenen Sportarten und stellt sie allen Seiten
+//            bereit.
+// Erklärung: Die App muss überall wissen, welche Sportart gerade gewählt ist. Diese Datei merkt
+//            sich das an einer Stelle und gibt es an alle Seiten weiter. Sie kann auch eigene
+//            Sportarten anlegen, ändern und löschen. Jede Sportart hat eine feste ID, damit Daten
+//            auch bei gleichem oder geändertem Namen richtig zugeordnet bleiben.
 // ====================================================================================================
 
 // [Basis · C1 · C2 · C11] React-Bausteine, Datentypen und Sportart-Helfer.

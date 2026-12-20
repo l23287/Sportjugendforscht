@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/Timer.tsx
-// Zweck: Countdown-Timer für eine Übung (Vollbild-Dialog) mit Pause, Neustart, „Als erledigt“ und Notiz.
-// Chunks in dieser Datei: Basis · C4 · C11 · C13 · C14
+// Dateiname: Timer.tsx (Ordner: src/components)
+// Chunks:    Basis · C4 · C11 · C13 · C14
+// Aufgabe:   Countdown-Timer für eine Übung (Vollbild-Dialog) mit Pause, Neustart, „Als erledigt“
+//            und Notiz.
+// Erklärung: Der Timer startet mit der Dauer der Übung und zieht jede Sekunde eins ab. Der Ring
+//            zeigt, wie viel Zeit noch übrig ist. Bei 0 wird die Übung als erledigt ins Protokoll
+//            geschrieben. Für Kraftübungen mit Sätzen gibt es stattdessen StrengthSession.tsx.
 // ====================================================================================================
 
 // [C4 · C11 · C14] React-Bausteine und Symbole.

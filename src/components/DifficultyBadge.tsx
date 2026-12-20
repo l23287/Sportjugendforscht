@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/DifficultyBadge.tsx
-// Zweck: Abzeichen „Anfänger“ / „Fortgeschritten“ an Übungen.
-// Chunks in dieser Datei: Basis · C9
+// Dateiname: DifficultyBadge.tsx (Ordner: src/components)
+// Chunks:    Basis · C9
+// Aufgabe:   Abzeichen „Anfänger“ / „Fortgeschritten“ an Übungen.
+// Erklärung: Das kleine Schild mit dem Schwierigkeitsgrad einer Übung. Ist die Funktion in den
+//            Einstellungen ausgeschaltet oder kein Grad gewählt, zeigt der Baustein einfach nichts.
+//            Weil er das selbst prüft, müssen die Seiten sich nicht darum kümmern.
 // ====================================================================================================
 
 // [Basis · C9] Typ des Schwierigkeitsgrads.

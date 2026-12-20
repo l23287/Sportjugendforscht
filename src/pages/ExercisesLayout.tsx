@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/pages/ExercisesLayout.tsx
-// Zweck: Rahmen des Übungsbereichs: Überschrift, Reiterleiste und Platz für den Inhalt des Reiters.
-// Chunks in dieser Datei: C3 · C12
+// Dateiname: ExercisesLayout.tsx (Ordner: src/pages)
+// Chunks:    C3 · C12
+// Aufgabe:   Rahmen des Übungsbereichs: Überschrift, Reiterleiste und Platz für den Inhalt des
+//            Reiters.
+// Erklärung: Das ist nur der Rahmen um drei Seiten: Übungen, Aufschlagtraining und Stoppuhr.
+//            Überschrift und Reiter bleiben stehen, darunter wechselt der Inhalt. Der Reiter für
+//            das Aufschlagtraining erscheint nur bei Tischtennis.
 // ====================================================================================================
 
 // [C3] Neue Seite – gemeinsamer Rahmen für den Übungsbereich mit Reitern „Übungen | Aufschlagtraining“.

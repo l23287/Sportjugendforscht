@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/hooks/useExecutionNote.ts
-// Zweck: Zustand und Speichern einer Notiz während der Ausführung einer Übung (Timer, Satzansicht).
-// Chunks in dieser Datei: C13
+// Dateiname: useExecutionNote.ts (Ordner: src/hooks)
+// Chunks:    C13
+// Aufgabe:   Zustand und Speichern einer Notiz während der Ausführung einer Übung (Timer,
+//            Satzansicht).
+// Erklärung: Beim Training kann man eine Notiz schreiben. Dieser Hook merkt sich den angefangenen
+//            Text und speichert ihn beim Schließen, damit nichts verloren geht. Timer und
+//            Satz-Ansicht benutzen beide denselben Hook und verhalten sich deshalb gleich.
 // ====================================================================================================
 
 // [C13] Zustand einer Notiz während der Ausführung (Timer / Satz-Ansicht).

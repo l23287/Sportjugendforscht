@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/BackupSettings.tsx
-// Zweck: Einstellungs-Karte „Daten & Backup“: Daten als Datei sichern und wiederherstellen.
-// Chunks in dieser Datei: C20
+// Dateiname: BackupSettings.tsx (Ordner: src/components)
+// Chunks:    C20
+// Aufgabe:   Einstellungs-Karte „Daten & Backup“: Daten als Datei sichern und wiederherstellen.
+// Erklärung: Diese Karte ist die Bedienung für das Backup. Ein Knopf lädt die Daten als Datei
+//            herunter, ein anderer liest eine Datei wieder ein. Vor dem Einlesen warnt ein Dialog,
+//            weil die aktuellen Daten ersetzt werden. Die eigentliche Arbeit macht lib/backup.ts.
 // ====================================================================================================
 
 // [C20] Neue Komponente – Bereich „Daten & Backup“ in den Einstellungen (Klapp-Karte aus C15, anfangs zu).

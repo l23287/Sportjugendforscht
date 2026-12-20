@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/stats.ts
-// Zweck: Rechenregeln für die Statistik: Nutzung der Übungen und durchschnittliche Plandauer.
-// Chunks in dieser Datei: Basis · C4
+// Dateiname: stats.ts (Ordner: src/lib)
+// Chunks:    Basis · C4
+// Aufgabe:   Rechenregeln für die Statistik: Nutzung der Übungen und durchschnittliche Plandauer.
+// Erklärung: Zwei einfache Rechnungen für die Statistik. Die erste zählt, wie oft jede Übung in
+//            Plänen vorkommt. Die zweite berechnet, wie lange ein Plan im Durchschnitt dauert: alle
+//            Dauern zusammenzählen und durch die Anzahl der Pläne teilen.
 // ====================================================================================================
 
 // [Basis] Datentypen für Übungen und Pläne.

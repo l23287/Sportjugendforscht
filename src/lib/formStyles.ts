@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/formStyles.ts
-// Zweck: Styling: gemeinsame Tailwind-Klassen für Formularfelder, damit alle Formulare gleich aussehen.
-// Chunks in dieser Datei: Basis
+// Dateiname: formStyles.ts (Ordner: src/lib)
+// Chunks:    Basis
+// Aufgabe:   Styling: gemeinsame Tailwind-Klassen für Formularfelder, damit alle Formulare gleich
+//            aussehen.
+// Erklärung: Alle Eingabefelder sollen gleich aussehen. Deshalb steht ihr Aussehen einmal hier und
+//            wird von den Formularen übernommen. Es sind nur Texte mit Tailwind-Klassen, also
+//            kurzen Namen für Farben, Abstände und Formen.
 // ====================================================================================================
 
 // [Basis] Einzeiliges Textfeld.

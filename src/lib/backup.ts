@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/backup.ts
-// Zweck: Backup: alle Daten als JSON-Datei exportieren, Dateien prüfen und wiederherstellen, Backup-
-// Hinweis berechnen.
-// Chunks in dieser Datei: C20
+// Dateiname: backup.ts (Ordner: src/lib)
+// Chunks:    C20
+// Aufgabe:   Backup: alle Daten als JSON-Datei exportieren, Dateien prüfen und wiederherstellen,
+//            Backup- Hinweis berechnen.
+// Erklärung: Alle Daten liegen nur im Browser. Löscht jemand den Browser-Speicher, sind sie weg.
+//            Deshalb kann man sie hier als Datei herunterladen und später wieder einlesen. Vor dem
+//            Einlesen wird die Datei streng geprüft. Beim Wiederherstellen werden die aktuellen
+//            Daten ersetzt, nicht ergänzt.
 // ====================================================================================================
 
 // [C20] Backup aller Daten als JSON-Datei – Export und Wiederherstellen (Abstimmung im Team).

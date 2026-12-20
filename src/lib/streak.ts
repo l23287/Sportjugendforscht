@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/streak.ts
-// Zweck: Berechnet den Flammenstreak (Tage in Folge mit Aktivität) und die Daten des Aktivitäts-Kalenders.
-// Chunks in dieser Datei: C14 · C14a
+// Dateiname: streak.ts (Ordner: src/lib)
+// Chunks:    C14 · C14a
+// Aufgabe:   Berechnet den Flammenstreak (Tage in Folge mit Aktivität) und die Daten des
+//            Aktivitäts-Kalenders.
+// Erklärung: Der Streak zählt, wie viele Tage in Folge man aktiv war. Die Funktion geht vom
+//            heutigen Tag rückwärts und zählt, bis ein Tag ohne Aktivität kommt. Heute darf noch
+//            leer sein, der Tag ist ja noch nicht vorbei. Die Zahl wird immer neu berechnet und nie
+//            gespeichert.
 // ====================================================================================================
 
 // [C14a] Umgestellt auf einen TAGES-Streak (Abstimmung im Team nach C14): Ein Tag zählt als aktiv, wenn darin mindestens

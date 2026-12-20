@@ -1,7 +1,9 @@
 // ====================================================================================================
-// Datei: src/components/CoreGoalBadge.tsx
-// Zweck: Abzeichen an einem Kernziel: „Erreicht“ oder das Zieldatum.
-// Chunks in dieser Datei: C8
+// Dateiname: CoreGoalBadge.tsx (Ordner: src/components)
+// Chunks:    C8
+// Aufgabe:   Abzeichen an einem Kernziel: „Erreicht“ oder das Zieldatum.
+// Erklärung: Das kleine Schild neben einem Kernziel. Ist das Ziel geschafft, steht dort „Erreicht“,
+//            sonst das Zieldatum. Ohne Datum wird nichts angezeigt.
 // ====================================================================================================
 
 // [C8] Badge für ein Kernziel – „Erreicht“ oder das Zieldatum in den Statusfarben aus C6a

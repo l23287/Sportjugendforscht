@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/EmptyState.tsx
-// Zweck: Platzhalter für leere Listen: Symbol, Titel, Text und optional ein Button.
-// Chunks in dieser Datei: Basis
+// Dateiname: EmptyState.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Platzhalter für leere Listen: Symbol, Titel, Text und optional ein Button.
+// Erklärung: Eine leere Seite wirkt schnell wie ein Fehler. Deshalb zeigt dieser Baustein ein
+//            Symbol, einen Text und auf Wunsch einen Knopf, z. B. wenn es noch keine Übungen gibt.
+//            Die Texte kommen von der Seite, die ihn benutzt.
 // ====================================================================================================
 
 // [Basis] Typ für beliebigen anzeigbaren Inhalt.

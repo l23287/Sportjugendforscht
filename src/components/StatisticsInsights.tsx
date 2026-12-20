@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/StatisticsInsights.tsx
-// Zweck: Karten der erweiterten Statistik: Zeiträume, Planerfüllung, Kernziele, Bestwerte, lange nicht
-// trainiert.
-// Chunks in dieser Datei: C14 · C14a
+// Dateiname: StatisticsInsights.tsx (Ordner: src/components)
+// Chunks:    C14 · C14a
+// Aufgabe:   Karten der erweiterten Statistik: Zeiträume, Planerfüllung, Kernziele, Bestwerte,
+//            lange nicht trainiert.
+// Erklärung: Hier liegen mehrere Karten für die Statistik-Seite, z. B. Planerfüllung und Bestwerte.
+//            Sie zeigen fertige Ergebnisse an, gerechnet wird in lib/insights.ts. Fehlen noch
+//            Daten, steht dort ein Hinweis statt einer falschen Zahl.
 // ====================================================================================================
 
 // [C14] Neue Statistik-Bereiche („markante Werte“) für die aktive Sportart. Alle im bestehenden Statistik-Stil:

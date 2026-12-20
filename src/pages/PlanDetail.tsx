@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/pages/PlanDetail.tsx
-// Zweck: Detailseite eines Plans: Kopf mit Aktionen, Infos, Übungsliste mit Start, Notizen und Dialoge.
-// Chunks in dieser Datei: Basis · C4 · C5 · C6a · C7 · C9 · C11 · C13 · C15 · C16 · C17
+// Dateiname: PlanDetail.tsx (Ordner: src/pages)
+// Chunks:    Basis · C4 · C5 · C6a · C7 · C9 · C11 · C13 · C15 · C16 · C17
+// Aufgabe:   Detailseite eines Plans: Kopf mit Aktionen, Infos, Übungsliste mit Start, Notizen und
+//            Dialoge.
+// Erklärung: Die Seite liest aus der Adresse, welcher Plan gemeint ist, und sucht ihn heraus. Dann
+//            zeigt sie alle Angaben und Übungen. Von hier startet man das Training: Gym-Übungen mit
+//            Sätzen öffnen die Satz-Ansicht, alle anderen den Timer. Man kann den Plan auch
+//            bearbeiten, duplizieren, löschen oder als PDF laden.
 // ====================================================================================================
 
 // [Basis · C17] React-Zustand.

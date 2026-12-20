@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/lib/calendar.ts
-// Zweck: Kalenderlogik ohne Oberfläche: Monatsraster, Termine je Tag, deutsche Beschriftungen.
-// Chunks in dieser Datei: C6 · C7
+// Dateiname: calendar.ts (Ordner: src/lib)
+// Chunks:    C6 · C7
+// Aufgabe:   Kalenderlogik ohne Oberfläche: Monatsraster, Termine je Tag, deutsche Beschriftungen.
+// Erklärung: Diese Datei rechnet aus, welche Tage in der Monatsansicht stehen. Es sind immer 42
+//            Tage (6 Wochen), damit die Ansicht beim Blättern nicht springt. Außerdem ordnet sie
+//            jedem Tag die passenden Pläne zu. Gezeichnet wird der Kalender in pages/Calendar.tsx.
 // ====================================================================================================
 
 // [C6] Kalenderlogik (ohne UI) – Monatsraster, Termine je Tag und deutsche Beschriftungen.

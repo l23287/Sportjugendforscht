@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/StreakCard.tsx
-// Zweck: Karte „Flammenstreak“ oben auf der Statistik-Seite, mit Aktivitäts-Kalender der letzten 12
-// Wochen.
-// Chunks in dieser Datei: C14 · C14a
+// Dateiname: StreakCard.tsx (Ordner: src/components)
+// Chunks:    C14 · C14a
+// Aufgabe:   Karte „Flammenstreak“ oben auf der Statistik-Seite, mit Aktivitäts-Kalender der
+//            letzten 12 Wochen.
+// Erklärung: Die große Karte zum Streak auf der Statistik-Seite. Neben der Zahl gibt es einen
+//            kleinen Kalender der letzten 12 Wochen. Jedes Kästchen ist ein Tag, und je kräftiger
+//            die Farbe, desto mehr wurde gemacht. Die Werte kommen aus lib/streak.ts.
 // ====================================================================================================
 
 // [C14] Neue Komponente – Flammenstreak oben auf der Statistik-Seite.

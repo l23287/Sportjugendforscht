@@ -1,8 +1,11 @@
 // ====================================================================================================
-// Datei: src/components/ExerciseFormModal.tsx
-// Zweck: Formular-Dialog zum Anlegen und Bearbeiten einer Übung (Name, Beschreibung, Ziel, Dauer,
-// Schwierigkeit, Sätze).
-// Chunks in dieser Datei: Basis · C4 · C9 · C11
+// Dateiname: ExerciseFormModal.tsx (Ordner: src/components)
+// Chunks:    Basis · C4 · C9 · C11
+// Aufgabe:   Formular-Dialog zum Anlegen und Bearbeiten einer Übung (Name, Beschreibung, Ziel,
+//            Dauer, Schwierigkeit, Sätze).
+// Erklärung: Ein Fenster mit allen Feldern einer Übung. Beim Bearbeiten ist es ausgefüllt, beim
+//            Anlegen leer. Beim Absenden prüft es die Eingaben und zeigt bei Fehlern eine Meldung.
+//            Felder für Sätze und Gewichte gibt es nur bei der Sportart Gym.
 // ====================================================================================================
 
 // [Basis · C11] React-Bausteine und Symbole.

@@ -1,7 +1,10 @@
 // ====================================================================================================
-// Datei: src/components/SiteGate.tsx
-// Zweck: Passwort-Sperre vor der ganzen App: erst nach richtigem Passwort wird die App gezeigt.
-// Chunks in dieser Datei: Basis
+// Dateiname: SiteGate.tsx (Ordner: src/components)
+// Chunks:    Basis
+// Aufgabe:   Passwort-Sperre vor der ganzen App: erst nach richtigem Passwort wird die App gezeigt.
+// Erklärung: Die Datei zeigt zuerst nur ein Passwortfeld. Die Eingabe wird in einen Prüfwert
+//            umgerechnet und mit dem gespeicherten verglichen. Stimmen beide, erscheint die App.
+//            Das merkt sie sich nur bis zum Neuladen, danach muss man das Passwort wieder eingeben.
 // ====================================================================================================
 
 // [Basis] React-Bausteine und Symbol.

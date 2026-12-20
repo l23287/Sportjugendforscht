@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/recurrence.ts
-// Zweck: Wiederholungs-Regeln für Pläne: berechnet alle Termine einer Serie und beschreibt sie lesbar.
-// Chunks in dieser Datei: C7 · C7a
+// Dateiname: recurrence.ts (Ordner: src/lib)
+// Chunks:    C7 · C7a
+// Aufgabe:   Wiederholungs-Regeln für Pläne: berechnet alle Termine einer Serie und beschreibt sie
+//            lesbar.
+// Erklärung: Ein Plan kann sich wiederholen, z. B. jeden Montag. Gespeichert wird nur die Regel,
+//            nicht jeder einzelne Termin. Braucht die App die Termine eines Monats, rechnet sie sie
+//            hier aus. So kann eine Serie auch ohne Ende laufen, und ausgetragene Termine werden
+//            übersprungen.
 // ====================================================================================================
 
 // [C7] Wiederholungen – Termine werden nur BERECHNET (für einen Zeitraum), nie gespeichert.

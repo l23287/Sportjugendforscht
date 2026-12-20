@@ -1,7 +1,11 @@
 // ====================================================================================================
-// Datei: src/lib/favorites.ts
-// Zweck: Berechnet die Favoriten (häufig genutzte Übungen) für die Planerstellung.
-// Chunks in dieser Datei: C18
+// Dateiname: favorites.ts (Ordner: src/lib)
+// Chunks:    C18
+// Aufgabe:   Berechnet die Favoriten (häufig genutzte Übungen) für die Planerstellung.
+// Erklärung: Beim Erstellen eines Plans stehen oft genutzte Übungen oben. Dafür bekommt jede Übung
+//            Punkte: einen je Plan, in dem sie vorkommt, und einen je Ausführung in den letzten 8
+//            Wochen. Ab 3 Punkten ist sie Favorit, höchstens 5 werden gezeigt. Man muss also nichts
+//            selbst markieren.
 // ====================================================================================================
 
 // [C18] Favoriten – häufig genutzte Übungen erscheinen in der Planerstellung oben und leicht hervorgehoben.

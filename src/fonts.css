@@ -1,8 +1,11 @@
 /* ================================================================================================== */
-/* Datei: src/fonts.css
-   Zweck: Lädt die Schriften lokal: Baloo 2 (Überschriften), Plus Jakarta Sans (Fließtext), Kanit (nur
-   Logo-Schriftzug).
-   Chunks in dieser Datei: Basis */
+/* Dateiname: fonts.css (Ordner: src)
+   Chunks:    Basis
+   Aufgabe:   Lädt die Schriften lokal: Baloo 2 (Überschriften), Plus Jakarta Sans (Fließtext),
+              Kanit (nur Logo-Schriftzug).
+   Erklärung: Die Schriften liegen in der App selbst und werden nicht bei Google geladen. So erfährt
+              Google nichts über die Besucher. Jede Zeile lädt eine Schrift in einer bestimmten
+              Dicke. */
 /* ================================================================================================== */
 
 /* Self-gehostete Google Fonts (statt Live-Laden von fonts.googleapis.com) */

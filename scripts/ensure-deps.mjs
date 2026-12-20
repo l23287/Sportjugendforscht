@@ -1,8 +1,12 @@
 // ====================================================================================================
-// Datei: scripts/ensure-deps.mjs
-// Zweck: Prüft vor „npm run dev“ und „npm run build“, ob alle Pakete installiert sind, und installiert
-// fehlende nach.
-// Chunks in dieser Datei: C16a
+// Dateiname: ensure-deps.mjs (Ordner: scripts)
+// Chunks:    C16a
+// Aufgabe:   Prüft vor „npm run dev“ und „npm run build“, ob alle Pakete installiert sind, und
+//            installiert fehlende nach.
+// Erklärung: Die App benutzt fremde Pakete, z. B. React. Fehlt eines davon auf dem Computer,
+//            startet sie nicht. Dieses Skript vergleicht die Liste in package.json mit dem Ordner
+//            node_modules und installiert Fehlendes automatisch. Es läuft auf dem Computer der
+//            Entwickler, nicht im Browser.
 // ====================================================================================================
 
 // [C16a] Vor `npm run dev` / `npm run build` prüfen, ob alle Pakete aus package.json installiert sind.

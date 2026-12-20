@@ -1,7 +1,12 @@
 // ====================================================================================================
-// Datei: src/lib/planCopy.ts
-// Zweck: Regeln zum Duplizieren eines Plans: Name der Kopie, vorgeschlagenes Datum, übernommene Felder.
-// Chunks in dieser Datei: C17
+// Dateiname: planCopy.ts (Ordner: src/lib)
+// Chunks:    C17
+// Aufgabe:   Regeln zum Duplizieren eines Plans: Name der Kopie, vorgeschlagenes Datum, übernommene
+//            Felder.
+// Erklärung: Wer einen Plan dupliziert, braucht einen neuen Namen. copyName hängt „(Kopie)“ an.
+//            Gibt es den Namen schon, probiert die Funktion „(Kopie 2)“, „(Kopie 3)“ und so weiter,
+//            bis einer frei ist. copyPlanInput legt fest, was übernommen wird, z. B. die Übungen,
+//            aber nicht die Notizen. Den Dialog dazu zeigt components/DuplicatePlanDialog.tsx.
 // ====================================================================================================
 
 // [C17] Pläne duplizieren – reine Regeln ohne React (testbar).
